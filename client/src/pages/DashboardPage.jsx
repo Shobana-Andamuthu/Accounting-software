@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import {
   TrendingUp,
   FileText,
@@ -12,6 +13,10 @@ import {
   Shield,
   Clock,
   Zap,
+  ArrowRight,
+  Package,
+  Truck,
+  Landmark,
 } from 'lucide-react'
 import DashboardLayout from '../layouts/DashboardLayout'
 import RoleBadge from '../components/common/RoleBadge'
@@ -53,12 +58,61 @@ const statCards = [
 ]
 
 const modules = [
-  { label: 'Invoicing', icon: Receipt, desc: 'Create and manage client invoices' },
-  { label: 'Reports', icon: BarChart2, desc: 'Financial statements and analytics' },
-  { label: 'Payroll', icon: Briefcase, desc: 'Employee salary and payslip management' },
-  { label: 'Budget', icon: PieChart, desc: 'Track budgets and expenses' },
-  { label: 'Accounts', icon: DollarSign, desc: 'Chart of accounts and ledgers' },
-  { label: 'Compliance', icon: CheckCircle, desc: 'Tax filings and regulatory reports' },
+  {
+    label: 'Customers',
+    path: '/customers',
+    active: true,
+    icon: Users,
+    desc: 'Name, contact, billing address, GSTIN, credit limit, opening balance',
+  },
+  {
+    label: 'Suppliers',
+    active: false,
+    icon: Truck,
+    desc: 'Vendor details, GSTIN, terms, opening balance, ledger',
+  },
+  {
+    label: 'Products / Services',
+    active: false,
+    icon: Package,
+    desc: 'Item name, SKU, HSN/SAC, pricing, GST rate, stock tracking',
+  },
+  {
+    label: 'Sales & Invoicing',
+    active: false,
+    icon: Receipt,
+    desc: 'Quotation, sales invoice, receipts, sales return, credit note',
+  },
+  {
+    label: 'Purchases',
+    active: false,
+    icon: Briefcase,
+    desc: 'Purchase invoice, supplier payment, purchase return, debit note',
+  },
+  {
+    label: 'Cash & Bank',
+    active: false,
+    icon: Landmark,
+    desc: 'Cash accounts, bank accounts, receipts, payments, reconciliation',
+  },
+  {
+    label: 'Accounting',
+    active: false,
+    icon: DollarSign,
+    desc: 'Chart of accounts, journal entries, ledger, trial balance',
+  },
+  {
+    label: 'GST',
+    active: false,
+    icon: PieChart,
+    desc: 'CGST/SGST/IGST calculations, tax summaries, return reports',
+  },
+  {
+    label: 'Reports',
+    active: false,
+    icon: BarChart2,
+    desc: 'Profit & loss, balance sheet, cash flow, aging & dues',
+  },
 ]
 
 const DashboardPage = () => {
@@ -132,29 +186,55 @@ const DashboardPage = () => {
 
         {/* Module cards */}
         <div>
-          <h3 className="text-base font-semibold text-slate-700 mb-4">Modules</h3>
+          <h3 className="text-base font-semibold text-slate-700 mb-4">Accounting Modules</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {modules.map(({ label, icon: Icon, desc }) => (
-              <div
-                key={label}
-                className="card hover:shadow-md hover:border-navy-200 transition-all duration-200 cursor-pointer group"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="h-11 w-11 rounded-xl bg-navy-50 border border-navy-100 flex items-center justify-center group-hover:bg-navy-800 transition-colors duration-200 flex-shrink-0">
-                    <Icon className="h-5 w-5 text-navy-700 group-hover:text-teal-400 transition-colors duration-200" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="font-semibold text-slate-900">{label}</h4>
-                      <span className="flex-shrink-0 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
-                        Soon
-                      </span>
+            {modules.map(({ label, path, active, icon: Icon, desc }) => {
+              const CardWrapper = active && path ? Link : 'div'
+              const wrapperProps = active && path ? { to: path } : {}
+              return (
+                <CardWrapper
+                  key={label}
+                  {...wrapperProps}
+                  className={`card transition-all duration-200 group ${
+                    active
+                      ? 'border-teal-300 ring-1 ring-teal-100 hover:shadow-md hover:border-navy-400 cursor-pointer'
+                      : 'opacity-80 cursor-default'
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`h-11 w-11 rounded-xl flex items-center justify-center transition-colors duration-200 flex-shrink-0 ${
+                        active
+                          ? 'bg-navy-800 text-teal-400'
+                          : 'bg-navy-50 border border-navy-100 text-navy-700'
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <p className="text-sm text-slate-500 mt-1">{desc}</p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="font-semibold text-slate-900 flex items-center gap-1.5">
+                          {label}
+                          {active && (
+                            <ArrowRight className="h-4 w-4 text-navy-700 group-hover:translate-x-0.5 transition-transform" />
+                          )}
+                        </h4>
+                        {active ? (
+                          <span className="flex-shrink-0 text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
+                            Active
+                          </span>
+                        ) : (
+                          <span className="flex-shrink-0 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                            Soon
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm text-slate-500 mt-1">{desc}</p>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </CardWrapper>
+              )
+            })}
           </div>
         </div>
       </div>

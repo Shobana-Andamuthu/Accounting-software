@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const seedDefaultAdmin = require('./seed');
 
 const connectDB = async () => {
   // Skip connecting in test environment — tests manage their own connection
@@ -13,6 +14,7 @@ const connectDB = async () => {
   try {
     const conn = await mongoose.connect(process.env.MONGO_URI);
     console.log(`MongoDB Connected: ${conn.connection.host}`);
+    await seedDefaultAdmin();
   } catch (error) {
     console.error(`MongoDB connection error: ${error.message}`);
     process.exit(1);

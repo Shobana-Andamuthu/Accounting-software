@@ -14,6 +14,7 @@ const {
 } = require('../controllers/authController');
 
 const { authenticate } = require('../middleware/auth');
+const { authorize } = require('../middleware/authorize');
 const { loginLimiter, forgotPasswordLimiter, registerLimiter } = require('../middleware/rateLimiter');
 const {
   registerValidator,
@@ -24,8 +25,8 @@ const {
   changePasswordValidator,
 } = require('../validators/authValidators');
 
-// POST /api/auth/register
-router.post('/register', registerLimiter, registerValidator, register);
+// POST /api/auth/register (Admin only — public registration disabled)
+router.post('/register', authenticate, authorize('super_admin', 'admin'), registerLimiter, registerValidator, register);
 
 // POST /api/auth/login
 router.post('/login', loginLimiter, loginValidator, login);

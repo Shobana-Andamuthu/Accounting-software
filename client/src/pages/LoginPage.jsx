@@ -6,7 +6,7 @@ import FormField from '../components/common/FormField'
 import PasswordInput from '../components/common/PasswordInput'
 import Alert from '../components/common/Alert'
 import { useAuth } from '../context/AuthContext'
-import { validateEmail, validatePassword } from '../utils/validators'
+import { validateEmail } from '../utils/validators'
 
 const LoginPage = () => {
   const navigate = useNavigate()
@@ -45,7 +45,9 @@ const LoginPage = () => {
       const msg =
         err?.response?.data?.message ||
         err?.response?.data?.error ||
-        'Invalid email or password. Please try again.'
+        (err?.response?.status >= 500 || !err?.response
+          ? 'Unable to connect to the server. Please ensure the backend and database are running.'
+          : 'Invalid email or password. Please try again.')
       setServerError(msg)
     } finally {
       setIsLoading(false)
@@ -119,16 +121,6 @@ const LoginPage = () => {
             )}
           </button>
         </form>
-
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Don&apos;t have an account?{' '}
-          <Link
-            to="/register"
-            className="font-semibold text-navy-800 hover:text-navy-900 transition-colors"
-          >
-            Create account
-          </Link>
-        </p>
       </div>
     </AuthLayout>
   )

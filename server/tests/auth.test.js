@@ -97,13 +97,20 @@ beforeEach(() => {
 // =============================================================================
 
 describe('POST /api/auth/register', () => {
+  const adminDoc = () => buildUserDoc({ _id: 'admin_id_1', role: 'super_admin' });
 
-  it('registers a new user and returns 201 with safe user data', async () => {
+  it('rejects unauthenticated registration with 401', async () => {
+    const res = await request(app).post('/api/auth/register').send(validUser);
+    expect(res.status).toBe(401);
+  });
+
+  it('registers a new user when called by an admin and returns 201 with safe user data', async () => {
     const doc = buildUserDoc();
+    jest.spyOn(User, 'findById').mockResolvedValue(adminDoc());
     jest.spyOn(User, 'findOne').mockResolvedValue(null);     // email not taken
     jest.spyOn(User, 'create').mockResolvedValue(doc);
 
-    const res = await request(app).post('/api/auth/register').send(validUser);
+    const res = await withAuth(request(app).post('/api/auth/register'), adminDoc()).send(validUser);
 
     expect(res.status).toBe(201);
     expect(res.body.success).toBe(true);
@@ -118,17 +125,18 @@ describe('POST /api/auth/register', () => {
   });
 
   it('returns 409 when email is already registered', async () => {
+    jest.spyOn(User, 'findById').mockResolvedValue(adminDoc());
     jest.spyOn(User, 'findOne').mockResolvedValue(buildUserDoc()); // email exists
 
-    const res = await request(app).post('/api/auth/register').send(validUser);
+    const res = await withAuth(request(app).post('/api/auth/register'), adminDoc()).send(validUser);
 
     expect(res.status).toBe(409);
     expect(res.body.success).toBe(false);
   });
 
   it('returns 400 for a weak password (missing special character)', async () => {
-    const res = await request(app)
-      .post('/api/auth/register')
+    jest.spyOn(User, 'findById').mockResolvedValue(adminDoc());
+    const res = await withAuth(request(app).post('/api/auth/register'), adminDoc())
       .send({ ...validUser, password: 'Password1', confirmPassword: 'Password1' });
 
     expect(res.status).toBe(400);
@@ -137,8 +145,8 @@ describe('POST /api/auth/register', () => {
   });
 
   it('returns 400 when required fields are missing', async () => {
-    const res = await request(app)
-      .post('/api/auth/register')
+    jest.spyOn(User, 'findById').mockResolvedValue(adminDoc());
+    const res = await withAuth(request(app).post('/api/auth/register'), adminDoc())
       .send({ email: 'x@x.com' }); // name, phone, password missing
 
     expect(res.status).toBe(400);
@@ -146,8 +154,8 @@ describe('POST /api/auth/register', () => {
   });
 
   it('returns 400 when confirmPassword does not match', async () => {
-    const res = await request(app)
-      .post('/api/auth/register')
+    jest.spyOn(User, 'findById').mockResolvedValue(adminDoc());
+    const res = await withAuth(request(app).post('/api/auth/register'), adminDoc())
       .send({ ...validUser, confirmPassword: 'DifferentPass1!' });
 
     expect(res.status).toBe(400);
@@ -156,11 +164,11 @@ describe('POST /api/auth/register', () => {
 
   it('always assigns role=staff regardless of role field in body', async () => {
     const doc = buildUserDoc({ role: 'staff' });
+    jest.spyOn(User, 'findById').mockResolvedValue(adminDoc());
     jest.spyOn(User, 'findOne').mockResolvedValue(null);
     jest.spyOn(User, 'create').mockResolvedValue(doc);
 
-    const res = await request(app)
-      .post('/api/auth/register')
+    const res = await withAuth(request(app).post('/api/auth/register'), adminDoc())
       .send({ ...validUser, role: 'super_admin' });
 
     expect(res.status).toBe(201);

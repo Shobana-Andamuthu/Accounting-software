@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import {
   BookOpen,
   LayoutDashboard,
+  Users,
   User,
   LogOut,
   Menu,
@@ -15,6 +16,7 @@ import { getInitials } from '../utils/helpers'
 
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+  { label: 'Customers', path: '/customers', icon: Users },
   { label: 'Profile', path: '/profile', icon: User },
 ]
 
