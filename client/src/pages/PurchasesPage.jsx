@@ -926,38 +926,38 @@ const PurchasesPage = () => {
                     {/* Desktop View (>= 768px: 768, 960, 1032, 1280px) */}
                     <div className="hidden md:block bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
                       <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                        <table className="w-full min-w-[950px] text-left border-collapse text-xs sm:text-sm">
                           <thead>
                             <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                              <th className="py-3 px-4">Bill # / Ref</th>
-                              <th className="py-3 px-4">Supplier</th>
-                              <th className="py-3 px-4">Dates</th>
-                              <th className="py-3 px-4 text-right">Taxable</th>
-                              <th className="py-3 px-4 text-right">Total (₹)</th>
-                              <th className="py-3 px-4 text-right">Balance Due</th>
-                              <th className="py-3 px-4 text-center">Payment</th>
-                              <th className="py-3 px-4 text-center w-36">Actions</th>
+                              <th className="py-3 px-4 whitespace-nowrap">Bill # / Ref</th>
+                              <th className="py-3 px-4 min-w-[190px] whitespace-nowrap">Supplier</th>
+                              <th className="py-3 px-4 whitespace-nowrap">Dates</th>
+                              <th className="py-3 px-4 text-right whitespace-nowrap">Taxable</th>
+                              <th className="py-3 px-4 text-right whitespace-nowrap">Total (₹)</th>
+                              <th className="py-3 px-4 text-right whitespace-nowrap">Balance Due</th>
+                              <th className="py-3 px-4 text-center whitespace-nowrap">Payment</th>
+                              <th className="py-3 px-4 text-center w-36 whitespace-nowrap">Actions</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100">
                             {purchases.map((bill) => (
                               <tr key={bill._id} className="hover:bg-slate-50/70 transition">
-                                <td className="py-3 px-4">
-                                  <div className="font-semibold text-slate-900 font-mono">
+                                <td className="py-3 px-4 whitespace-nowrap align-middle">
+                                  <div className="font-semibold text-slate-900 font-mono whitespace-nowrap">
                                     {bill.billNumber}
                                   </div>
                                   {bill.vendorInvoiceNo && (
-                                    <span className="text-xs text-slate-500 block">
+                                    <span className="text-xs text-slate-500 block whitespace-nowrap">
                                       Ref: {bill.vendorInvoiceNo}
                                     </span>
                                   )}
                                 </td>
 
-                                <td className="py-3 px-4">
-                                  <div className="font-semibold text-slate-800">
+                                <td className="py-3 px-4 align-middle">
+                                  <div className="font-semibold text-slate-800 whitespace-nowrap">
                                     {bill.supplierName}
                                   </div>
-                                  <div className="text-xs text-slate-400 flex items-center gap-1.5">
+                                  <div className="text-xs text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
                                     {bill.supplierGstin && (
                                       <span className="font-mono text-[10px] text-purple-700 bg-purple-50 px-1 rounded">
                                         {bill.supplierGstin}
@@ -967,7 +967,7 @@ const PurchasesPage = () => {
                                   </div>
                                 </td>
 
-                                <td className="py-3 px-4 text-xs text-slate-600">
+                                <td className="py-3 px-4 text-xs text-slate-600 align-middle whitespace-nowrap">
                                   <div>
                                     Bill: {new Date(bill.billDate).toLocaleDateString('en-IN')}
                                   </div>
@@ -976,15 +976,15 @@ const PurchasesPage = () => {
                                   </div>
                                 </td>
 
-                                <td className="py-3 px-4 text-right font-medium text-slate-600">
+                                <td className="py-3 px-4 text-right font-medium text-slate-600 align-middle whitespace-nowrap">
                                   {formatINR(bill.subtotal - bill.totalDiscount)}
                                 </td>
 
-                                <td className="py-3 px-4 text-right font-bold text-slate-900">
+                                <td className="py-3 px-4 text-right font-bold text-slate-900 align-middle whitespace-nowrap">
                                   {formatINR(bill.grandTotal)}
                                 </td>
 
-                                <td className="py-3 px-4 text-right">
+                                <td className="py-3 px-4 text-right align-middle whitespace-nowrap">
                                   <span
                                     className={`font-bold ${
                                       bill.balanceAmount > 0 ? 'text-rose-700' : 'text-emerald-700'
@@ -994,9 +994,9 @@ const PurchasesPage = () => {
                                   </span>
                                 </td>
 
-                                <td className="py-3 px-4 text-center">
+                                <td className="py-3 px-4 text-center align-middle whitespace-nowrap">
                                   <span
-                                    className={`inline-block px-2 py-0.5 text-xs font-semibold rounded-full ${
+                                    className={`inline-block px-2 py-0.5 text-xs font-semibold rounded-full whitespace-nowrap ${
                                       bill.paymentStatus === 'paid'
                                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                         : bill.paymentStatus === 'partially_paid'
@@ -1012,7 +1012,7 @@ const PurchasesPage = () => {
                                   </span>
                                 </td>
 
-                                <td className="py-3 px-4 text-center">
+                                <td className="py-3 px-4 text-center align-middle whitespace-nowrap">
                                   <div className="flex items-center justify-center gap-1">
                                     <button
                                       onClick={() => handleViewDoc(bill)}
@@ -1080,49 +1080,49 @@ const PurchasesPage = () => {
                 ) : (
                   <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <table className="w-full min-w-[950px] text-left border-collapse text-xs sm:text-sm">
                         <thead>
                           <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                            <th className="py-3 px-4">Payment Voucher #</th>
-                            <th className="py-3 px-4">Payment Date</th>
-                            <th className="py-3 px-4">Supplier</th>
-                            <th className="py-3 px-4">Mode & Reference</th>
-                            <th className="py-3 px-4 text-right">Amount Paid (₹)</th>
-                            <th className="py-3 px-4 text-center">Allocated Bills</th>
+                            <th className="py-3 px-4 whitespace-nowrap">Payment Voucher #</th>
+                            <th className="py-3 px-4 whitespace-nowrap">Payment Date</th>
+                            <th className="py-3 px-4 min-w-[190px] whitespace-nowrap">Supplier</th>
+                            <th className="py-3 px-4 min-w-[180px] whitespace-nowrap">Mode & Reference</th>
+                            <th className="py-3 px-4 text-right whitespace-nowrap">Amount Paid (₹)</th>
+                            <th className="py-3 px-4 text-center min-w-[150px] whitespace-nowrap">Allocated Bills</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                           {payments.map((pmt) => (
                             <tr key={pmt._id} className="hover:bg-slate-50/70 transition">
-                              <td className="py-3 px-4 font-mono font-bold text-slate-900">
+                              <td className="py-3 px-4 font-mono font-bold text-slate-900 whitespace-nowrap align-middle">
                                 {pmt.paymentNumber}
                               </td>
-                              <td className="py-3 px-4 text-slate-600">
+                              <td className="py-3 px-4 text-slate-600 whitespace-nowrap align-middle">
                                 {new Date(pmt.paymentDate).toLocaleDateString('en-IN')}
                               </td>
-                              <td className="py-3 px-4 font-semibold text-slate-800">
+                              <td className="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap align-middle">
                                 {pmt.supplierName}
                               </td>
-                              <td className="py-3 px-4">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700">
+                              <td className="py-3 px-4 align-middle whitespace-nowrap">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 whitespace-nowrap">
                                   {pmt.paymentMode}
                                 </span>
                                 {pmt.reference && (
-                                  <span className="text-xs text-slate-500 block font-mono mt-0.5">
+                                  <span className="text-xs text-slate-500 block font-mono mt-0.5 whitespace-nowrap">
                                     Ref: {pmt.reference}
                                   </span>
                                 )}
                               </td>
-                              <td className="py-3 px-4 text-right font-extrabold text-emerald-700 text-sm">
+                              <td className="py-3 px-4 text-right font-extrabold text-emerald-700 text-sm whitespace-nowrap align-middle">
                                 {formatINR(pmt.amount)}
                               </td>
-                              <td className="py-3 px-4 text-center">
+                              <td className="py-3 px-4 text-center whitespace-nowrap align-middle">
                                 {pmt.allocatedInvoices && pmt.allocatedInvoices.length > 0 ? (
-                                  <span className="text-xs text-slate-600 font-mono">
+                                  <span className="text-xs text-slate-600 font-mono whitespace-nowrap">
                                     {pmt.allocatedInvoices.map((a) => a.billNumber).join(', ')}
                                   </span>
                                 ) : (
-                                  <span className="text-xs text-slate-400 italic">On Account</span>
+                                  <span className="text-xs text-slate-400 italic whitespace-nowrap">On Account</span>
                                 )}
                               </td>
                             </tr>
@@ -1158,42 +1158,42 @@ const PurchasesPage = () => {
                 ) : (
                   <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <table className="w-full min-w-[850px] text-left border-collapse text-xs sm:text-sm">
                         <thead>
                           <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                            <th className="py-3 px-4">Debit Note #</th>
-                            <th className="py-3 px-4">Date</th>
-                            <th className="py-3 px-4">Supplier</th>
-                            <th className="py-3 px-4">Return Reason</th>
-                            <th className="py-3 px-4">Original Bill Ref</th>
-                            <th className="py-3 px-4 text-right">Credit Amount (₹)</th>
-                            <th className="py-3 px-4 text-center">Actions</th>
+                            <th className="py-3 px-4 whitespace-nowrap">Debit Note #</th>
+                            <th className="py-3 px-4 whitespace-nowrap">Date</th>
+                            <th className="py-3 px-4 min-w-[190px] whitespace-nowrap">Supplier</th>
+                            <th className="py-3 px-4 whitespace-nowrap">Return Reason</th>
+                            <th className="py-3 px-4 whitespace-nowrap">Original Bill Ref</th>
+                            <th className="py-3 px-4 text-right whitespace-nowrap">Credit Amount (₹)</th>
+                            <th className="py-3 px-4 text-center whitespace-nowrap">Actions</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                           {purchases.map((dn) => (
                             <tr key={dn._id} className="hover:bg-slate-50/70 transition">
-                              <td className="py-3 px-4 font-mono font-bold text-amber-800">
+                              <td className="py-3 px-4 font-mono font-bold text-amber-800 whitespace-nowrap align-middle">
                                 {dn.billNumber}
                               </td>
-                              <td className="py-3 px-4 text-slate-600">
+                              <td className="py-3 px-4 text-slate-600 whitespace-nowrap align-middle">
                                 {new Date(dn.billDate).toLocaleDateString('en-IN')}
                               </td>
-                              <td className="py-3 px-4 font-semibold text-slate-800">
+                              <td className="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap align-middle">
                                 {dn.supplierName}
                               </td>
-                              <td className="py-3 px-4">
-                                <span className="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                              <td className="py-3 px-4 align-middle whitespace-nowrap">
+                                <span className="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">
                                   {dn.returnReason || 'Purchase Return'}
                                 </span>
                               </td>
-                              <td className="py-3 px-4 font-mono text-slate-600 text-xs">
+                              <td className="py-3 px-4 font-mono text-slate-600 text-xs whitespace-nowrap align-middle">
                                 {dn.originalBillNumber || dn.vendorInvoiceNo || 'Direct Return'}
                               </td>
-                              <td className="py-3 px-4 text-right font-extrabold text-amber-800 text-sm">
+                              <td className="py-3 px-4 text-right font-extrabold text-amber-800 text-sm whitespace-nowrap align-middle">
                                 {formatINR(dn.grandTotal)}
                               </td>
-                              <td className="py-3 px-4 text-center">
+                              <td className="py-3 px-4 text-center whitespace-nowrap align-middle">
                                 <div className="flex items-center justify-center gap-2">
                                   <button
                                     onClick={() => handleViewDoc(dn)}
@@ -1250,16 +1250,16 @@ const PurchasesPage = () => {
               </div>
 
               <form onSubmit={handleSubmitBill} className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-4 sm:space-y-5">
-                {/* Supplier & Header Info */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                {/* Supplier & Header Info - Even 4-Column Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Select Supplier *
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Select Supplier <span className="text-rose-500">*</span>
                     </label>
                     <select
                       value={billForm.supplierId}
                       onChange={(e) => handleBillSupplierChange(e.target.value)}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs font-medium"
                       required
                     >
                       <option value="">-- Choose Supplier --</option>
@@ -1272,63 +1272,79 @@ const PurchasesPage = () => {
                   </div>
 
                   <div>
-                    <FormField
-                      label="Vendor Invoice Ref #"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Vendor Invoice Ref #
+                    </label>
+                    <input
+                      type="text"
                       placeholder="e.g. BYM/0842"
                       value={billForm.vendorInvoiceNo}
                       onChange={(e) => setBillForm({ ...billForm, vendorInvoiceNo: e.target.value })}
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
 
                   <div>
-                    <FormField
-                      label="Bill / Internal Voucher #"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Bill / Internal Voucher #
+                    </label>
+                    <input
+                      type="text"
                       placeholder="Auto (BILL-2627-XXX)"
                       value={billForm.billNumber}
                       onChange={(e) => setBillForm({ ...billForm, billNumber: e.target.value })}
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Bill Date</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Bill Date <span className="text-rose-500">*</span>
+                    </label>
                     <input
                       type="date"
                       value={billForm.billDate}
                       onChange={(e) => setBillForm({ ...billForm, billDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs font-medium"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Due Date</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">Due Date</label>
                     <input
                       type="date"
                       value={billForm.dueDate}
                       onChange={(e) => setBillForm({ ...billForm, dueDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs font-medium"
                     />
                   </div>
 
                   <div>
-                    <FormField
-                      label="Payment Terms"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Payment Terms
+                    </label>
+                    <input
+                      type="text"
                       value={billForm.paymentTerms}
                       onChange={(e) => setBillForm({ ...billForm, paymentTerms: e.target.value })}
                       placeholder="Net 30 Days"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs"
                     />
                   </div>
 
-                  <div className="flex items-center self-end pb-2">
-                    <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
-                      <input
-                        type="checkbox"
-                        checked={billForm.isInterstate}
-                        onChange={(e) => setBillForm({ ...billForm, isInterstate: e.target.checked })}
-                        className="rounded border-slate-300 text-teal-600 focus:ring-teal-500 h-4 w-4"
-                      />
-                      <span>Interstate (IGST Tax)</span>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      GST Supply Type
                     </label>
+                    <select
+                      value={billForm.isInterstate ? 'interstate' : 'intrastate'}
+                      onChange={(e) => setBillForm({ ...billForm, isInterstate: e.target.value === 'interstate' })}
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 focus:outline-none shadow-xs font-medium"
+                    >
+                      <option value="intrastate">Intrastate (CGST + SGST)</option>
+                      <option value="interstate">Interstate (IGST Tax)</option>
+                    </select>
                   </div>
                 </div>
 
@@ -1493,11 +1509,15 @@ const PurchasesPage = () => {
                 {/* Summary & Calculations Section */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   <div>
-                    <FormField
-                      label="Purchase Notes & Gate Entry Details"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Purchase Notes & Gate Entry Details
+                    </label>
+                    <input
+                      type="text"
                       value={billForm.notes}
                       onChange={(e) => setBillForm({ ...billForm, notes: e.target.value })}
                       placeholder="e.g. Inward Gate Entry #109, Goods verified against PO"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition shadow-xs"
                     />
                   </div>
 
@@ -1588,11 +1608,13 @@ const PurchasesPage = () => {
 
               <form onSubmit={handleSubmitPayment} className="overflow-y-auto flex-1 p-5 space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Supplier *</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Supplier <span className="text-rose-500">*</span>
+                  </label>
                   <select
                     value={paymentForm.supplierId}
                     onChange={(e) => handlePaymentSupplierChange(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-medium"
                     required
                   >
                     <option value="">-- Choose Supplier --</option>
@@ -1604,43 +1626,46 @@ const PurchasesPage = () => {
                   </select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <FormField
-                      label="Amount Paid (₹) *"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Amount Paid (₹) <span className="text-rose-500">*</span>
+                    </label>
+                    <input
                       type="number"
                       min="0.01"
                       step="any"
                       placeholder="0.00"
                       value={paymentForm.amount}
                       onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-bold text-emerald-700"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Payment Date
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Payment Date <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="date"
                       value={paymentForm.paymentDate}
                       onChange={(e) => setPaymentForm({ ...paymentForm, paymentDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-medium"
                       required
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Payment Mode
                     </label>
                     <select
                       value={paymentForm.paymentMode}
                       onChange={(e) => setPaymentForm({ ...paymentForm, paymentMode: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-purple-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-medium"
                     >
                       <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
                       <option value="UPI / QR">UPI / QR</option>
@@ -1651,30 +1676,42 @@ const PurchasesPage = () => {
                   </div>
 
                   <div>
-                    <FormField
-                      label="UTR / Cheque / Ref #"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      UTR / Cheque / Ref #
+                    </label>
+                    <input
+                      type="text"
                       placeholder="e.g. UTR-SBIN202611094"
                       value={paymentForm.reference}
                       onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })}
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <FormField
-                    label="Paid From Bank Account"
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Paid From Bank Account
+                  </label>
+                  <input
+                    type="text"
                     value={paymentForm.bankAccount}
                     onChange={(e) => setPaymentForm({ ...paymentForm, bankAccount: e.target.value })}
                     placeholder="e.g. HDFC Bank - 50200012839401"
+                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs"
                   />
                 </div>
 
                 <div>
-                  <FormField
-                    label="Notes & Remarks"
+                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                    Notes & Remarks
+                  </label>
+                  <input
+                    type="text"
                     value={paymentForm.notes}
                     onChange={(e) => setPaymentForm({ ...paymentForm, notes: e.target.value })}
                     placeholder="e.g. Settled against October inward bills"
+                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs"
                   />
                 </div>
 
@@ -1727,13 +1764,15 @@ const PurchasesPage = () => {
               </div>
 
               <form onSubmit={handleSubmitDebitNote} className="overflow-y-auto flex-1 p-5 space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Supplier *</label>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Supplier <span className="text-rose-500">*</span>
+                    </label>
                     <select
                       value={debitForm.supplierId}
                       onChange={(e) => setDebitForm({ ...debitForm, supplierId: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-medium"
                       required
                     >
                       <option value="">-- Choose Supplier --</option>
@@ -1746,13 +1785,13 @@ const PurchasesPage = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Return Reason *
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Return Reason <span className="text-rose-500">*</span>
                     </label>
                     <select
                       value={debitForm.returnReason}
                       onChange={(e) => setDebitForm({ ...debitForm, returnReason: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-medium"
                     >
                       {RETURN_REASONS.map((r) => (
                         <option key={r} value={r}>
@@ -1763,25 +1802,29 @@ const PurchasesPage = () => {
                   </div>
 
                   <div>
-                    <FormField
-                      label="Original Bill / Invoice Ref #"
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Original Bill / Invoice Ref #
+                    </label>
+                    <input
+                      type="text"
                       placeholder="e.g. BILL-2627-001"
                       value={debitForm.originalBillNumber}
                       onChange={(e) =>
                         setDebitForm({ ...debitForm, originalBillNumber: e.target.value })
                       }
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      Debit Note Date
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Debit Note Date <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="date"
                       value={debitForm.billDate}
                       onChange={(e) => setDebitForm({ ...debitForm, billDate: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-medium"
                       required
                     />
                   </div>

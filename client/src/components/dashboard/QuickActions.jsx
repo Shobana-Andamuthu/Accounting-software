@@ -4,10 +4,22 @@ import { Link } from 'react-router-dom'
 
 const actions = [
   {
+    label: 'Sales Invoices',
+    icon: Receipt,
+    color: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-200',
+    path: '/sales',
+  },
+  {
     label: 'Purchases & Bills',
     icon: ShoppingBag,
     color: 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-200',
     path: '/purchases',
+  },
+  {
+    label: 'Customers & Ledger',
+    icon: UserPlus,
+    color: 'bg-navy-800 hover:bg-navy-900 text-white shadow-navy-200',
+    path: '/customers',
   },
   {
     label: 'Suppliers & Vendors',
@@ -20,12 +32,6 @@ const actions = [
     icon: Package,
     color: 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-200',
     path: '/products',
-  },
-  {
-    label: 'Customers & Ledger',
-    icon: UserPlus,
-    color: 'bg-navy-800 hover:bg-navy-900 text-white shadow-navy-200',
-    path: '/customers',
   },
   {
     label: 'Company Setup',

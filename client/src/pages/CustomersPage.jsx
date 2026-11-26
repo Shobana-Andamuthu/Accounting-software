@@ -480,103 +480,104 @@ const CustomersPage = () => {
           <div>
             {/* Desktop Table View (>= 768px) */}
             <div className="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                  <tr>
-                    <th className="py-3 px-4">Customer Details</th>
-                    <th className="py-3 px-3">GSTIN & State</th>
-                    <th className="py-3 px-3">Location</th>
-                    <th className="py-3 px-3 text-right">Credit Limit</th>
-                    <th className="py-3 px-3 text-right">Opening Balance</th>
-                    <th className="py-3 px-4 text-center">Ledger & Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {customers.map((c) => {
-                    const isRec = c.balanceType === 'receivable'
-                    const creditPct =
-                      c.creditLimit > 0
-                        ? Math.min(100, Math.round(((c.openingBalance || 0) / c.creditLimit) * 100))
-                        : 0
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[850px] text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                    <tr>
+                      <th className="py-3 px-4 min-w-[200px] whitespace-nowrap">Customer Details</th>
+                      <th className="py-3 px-3 min-w-[160px] whitespace-nowrap">GSTIN & State</th>
+                      <th className="py-3 px-3 min-w-[140px] whitespace-nowrap">Location</th>
+                      <th className="py-3 px-3 text-right whitespace-nowrap">Credit Limit</th>
+                      <th className="py-3 px-3 text-right whitespace-nowrap">Opening Balance</th>
+                      <th className="py-3 px-4 text-center whitespace-nowrap">Ledger & Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {customers.map((c) => {
+                      const isRec = c.balanceType === 'receivable'
+                      const creditPct =
+                        c.creditLimit > 0
+                          ? Math.min(100, Math.round(((c.openingBalance || 0) / c.creditLimit) * 100))
+                          : 0
 
-                    return (
-                      <tr key={c._id} className="hover:bg-slate-50/80 transition-colors group">
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2.5">
-                            <div className="h-9 w-9 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
-                              {c.name.charAt(0).toUpperCase()}
-                            </div>
-                            <div className="min-w-0">
-                              <span className="font-bold text-slate-900 block truncate">
-                                {c.name}
-                              </span>
-                              <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                                <a href={`tel:${c.phone}`} className="hover:underline text-slate-600">
-                                  {c.phone}
-                                </a>
-                                {c.email && (
-                                  <>
-                                    <span>•</span>
-                                    <span className="truncate max-w-[140px]">{c.email}</span>
-                                  </>
-                                )}
+                      return (
+                        <tr key={c._id} className="hover:bg-slate-50/80 transition-colors group">
+                          <td className="py-3 px-4 align-middle">
+                            <div className="flex items-center gap-2.5">
+                              <div className="h-9 w-9 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                {c.name.charAt(0).toUpperCase()}
+                              </div>
+                              <div className="min-w-0">
+                                <span className="font-bold text-slate-900 block truncate whitespace-nowrap">
+                                  {c.name}
+                                </span>
+                                <div className="flex items-center gap-2 text-[11px] text-slate-500 whitespace-nowrap">
+                                  <a href={`tel:${c.phone}`} className="hover:underline text-slate-600">
+                                    {c.phone}
+                                  </a>
+                                  {c.email && (
+                                    <>
+                                      <span>•</span>
+                                      <span className="truncate max-w-[140px]">{c.email}</span>
+                                    </>
+                                  )}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </td>
+                          </td>
 
-                        <td className="py-3 px-3">
-                          {c.gstin ? (
-                            <div>
-                              <span className="font-mono font-semibold text-slate-900 text-[11px] block">
-                                {c.gstin}
-                              </span>
-                              <span className="text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
-                                {c.billingAddress?.state || 'State Registered'}
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="text-slate-400 italic text-[11px]">Unregistered (B2C)</span>
-                          )}
-                        </td>
+                          <td className="py-3 px-3 align-middle whitespace-nowrap">
+                            {c.gstin ? (
+                              <div className="whitespace-nowrap">
+                                <span className="font-mono font-semibold text-slate-900 text-[11px] block">
+                                  {c.gstin}
+                                </span>
+                                <span className="text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
+                                  {c.billingAddress?.state || 'State Registered'}
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="text-slate-400 italic text-[11px]">Unregistered (B2C)</span>
+                            )}
+                          </td>
 
-                        <td className="py-3 px-3 text-slate-600">
-                          <span className="block font-medium">
-                            {c.billingAddress?.city || '—'}
-                          </span>
-                          <span className="text-[10px] text-slate-400">
-                            {c.billingAddress?.state} {c.billingAddress?.pincode}
-                          </span>
-                        </td>
+                          <td className="py-3 px-3 text-slate-600 align-middle whitespace-nowrap">
+                            <span className="block font-medium">
+                              {c.billingAddress?.city || '—'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">
+                              {c.billingAddress?.state} {c.billingAddress?.pincode}
+                            </span>
+                          </td>
 
-                        <td className="py-3 px-3 text-right">
-                          <span className="font-bold text-slate-900">
-                            {formatINR(c.creditLimit)}
-                          </span>
-                          {c.creditLimit > 0 && (
-                            <div className="mt-1 w-20 ml-auto h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                              <div
-                                className={`h-full rounded-full ${
-                                  creditPct > 80
-                                    ? 'bg-rose-500'
-                                    : creditPct > 50
-                                    ? 'bg-amber-500'
-                                    : 'bg-emerald-500'
-                                }`}
-                                style={{ width: `${creditPct}%` }}
-                              />
-                            </div>
-                          )}
-                        </td>
+                          <td className="py-3 px-3 text-right align-middle whitespace-nowrap">
+                            <span className="font-bold text-slate-900">
+                              {formatINR(c.creditLimit)}
+                            </span>
+                            {c.creditLimit > 0 && (
+                              <div className="mt-1 w-20 ml-auto h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div
+                                  className={`h-full rounded-full ${
+                                    creditPct > 80
+                                      ? 'bg-rose-500'
+                                      : creditPct > 50
+                                      ? 'bg-amber-500'
+                                      : 'bg-emerald-500'
+                                  }`}
+                                  style={{ width: `${creditPct}%` }}
+                                />
+                              </div>
+                            )}
+                          </td>
 
-                        <td className="py-3 px-3 text-right">
-                          <span
-                            className={`font-bold ${
-                              isRec ? 'text-amber-700' : 'text-emerald-700'
-                            }`}
-                          >
-                            {formatINR(c.openingBalance)}
-                          </span>
+                          <td className="py-3 px-3 text-right align-middle whitespace-nowrap">
+                            <span
+                              className={`font-bold ${
+                                isRec ? 'text-amber-700' : 'text-emerald-700'
+                              }`}
+                            >
+                              {formatINR(c.openingBalance)}
+                            </span>
                           <span
                             className={`text-[10px] ml-1 font-semibold px-1 py-0.2 rounded ${
                               isRec
@@ -622,6 +623,7 @@ const CustomersPage = () => {
                   })}
                 </tbody>
               </table>
+              </div>
             </div>
 
             {/* Mobile Cards View (< 768px: 360, 375, 393, 412, 427, 440px) */}

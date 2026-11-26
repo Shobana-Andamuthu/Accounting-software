@@ -6,6 +6,7 @@ import {
   Users,
   Truck,
   ShoppingBag,
+  Receipt,
   User,
   Building2,
   Package,
@@ -20,6 +21,7 @@ import { getInitials } from '../utils/helpers'
 
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+  { label: 'Sales', path: '/sales', icon: Receipt },
   { label: 'Customers', path: '/customers', icon: Users },
   { label: 'Suppliers', path: '/suppliers', icon: Truck },
   { label: 'Purchases', path: '/purchases', icon: ShoppingBag },

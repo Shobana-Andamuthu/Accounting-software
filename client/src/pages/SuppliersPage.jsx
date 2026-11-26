@@ -727,15 +727,15 @@ const SuppliersPage = () => {
                 ══════════════════════════════════════════════════════════════ */}
             <div className="hidden md:block bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full min-w-[850px] text-left border-collapse">
                   <thead>
                     <tr className="bg-slate-50/80 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                      <th className="py-3 px-4">Vendor Details</th>
-                      <th className="py-3 px-4">Tax & Location</th>
-                      <th className="py-3 px-4">Terms</th>
-                      <th className="py-3 px-4">Bank Account</th>
-                      <th className="py-3 px-4 text-right">Current Balance</th>
-                      <th className="py-3 px-4 text-center w-28">Actions</th>
+                      <th className="py-3 px-4 min-w-[190px] whitespace-nowrap">Vendor Details</th>
+                      <th className="py-3 px-4 min-w-[160px] whitespace-nowrap">Tax & Location</th>
+                      <th className="py-3 px-4 min-w-[120px] whitespace-nowrap">Terms</th>
+                      <th className="py-3 px-4 min-w-[160px] whitespace-nowrap">Bank Account</th>
+                      <th className="py-3 px-4 text-right min-w-[140px] whitespace-nowrap">Current Balance</th>
+                      <th className="py-3 px-4 text-center w-28 whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -749,8 +749,8 @@ const SuppliersPage = () => {
                           className="hover:bg-slate-50/80 transition duration-150"
                         >
                           {/* Vendor Details */}
-                          <td className="py-3 px-4">
-                            <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                          <td className="py-3 px-4 align-middle">
+                            <div className="font-semibold text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
                               <span>{supplier.name}</span>
                               {!supplier.isActive && (
                                 <span className="px-1.5 py-0.2 text-[10px] bg-slate-100 text-slate-500 rounded font-normal">
@@ -758,13 +758,13 @@ const SuppliersPage = () => {
                                 </span>
                               )}
                             </div>
-                            <div className="text-xs text-slate-500 space-y-0.5 mt-0.5">
+                            <div className="text-xs text-slate-500 space-y-0.5 mt-0.5 whitespace-nowrap">
                               {supplier.contactPerson && (
-                                <p className="text-slate-600 font-medium">
+                                <p className="text-slate-600 font-medium whitespace-nowrap">
                                   Attn: {supplier.contactPerson}
                                 </p>
                               )}
-                              <div className="flex items-center gap-3 text-slate-500">
+                              <div className="flex items-center gap-3 text-slate-500 whitespace-nowrap">
                                 <a
                                   href={`tel:${supplier.phone}`}
                                   className="hover:text-teal-600 flex items-center gap-1"
@@ -786,14 +786,14 @@ const SuppliersPage = () => {
                           </td>
 
                           {/* Tax & Location */}
-                          <td className="py-3 px-4">
+                          <td className="py-3 px-4 align-middle whitespace-nowrap">
                             {supplier.gstin ? (
                               <div className="space-y-0.5">
-                                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-mono text-[11px] font-semibold border border-purple-100">
+                                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-mono text-[11px] font-semibold border border-purple-100 whitespace-nowrap">
                                   <span>{supplier.gstin}</span>
                                 </div>
                                 {supplier.pan && (
-                                  <p className="text-[11px] text-slate-500 font-mono">
+                                  <p className="text-[11px] text-slate-500 font-mono whitespace-nowrap">
                                     PAN: {supplier.pan}
                                   </p>
                                 )}
@@ -801,7 +801,7 @@ const SuppliersPage = () => {
                             ) : (
                               <span className="text-xs text-slate-400 italic">Unregistered</span>
                             )}
-                            <div className="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                            <div className="text-xs text-slate-500 mt-1 flex items-center gap-1 whitespace-nowrap">
                               <MapPin className="h-3 w-3 text-slate-400 flex-shrink-0" />
                               <span className="truncate max-w-[140px]">
                                 {supplier.address?.city || 'City N/A'}
@@ -811,17 +811,17 @@ const SuppliersPage = () => {
                           </td>
 
                           {/* Payment Terms */}
-                          <td className="py-3 px-4">
-                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200">
+                          <td className="py-3 px-4 align-middle whitespace-nowrap">
+                            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
                               <Clock className="h-3 w-3 mr-1" />
                               {supplier.paymentTerms || 'Net 30 Days'}
                             </span>
                           </td>
 
                           {/* Bank details */}
-                          <td className="py-3 px-4">
+                          <td className="py-3 px-4 align-middle whitespace-nowrap">
                             {supplier.bankDetails?.bankName || supplier.bankDetails?.accountNumber ? (
-                              <div className="text-xs space-y-0.5">
+                              <div className="text-xs space-y-0.5 whitespace-nowrap">
                                 <p className="font-semibold text-slate-800">
                                   {supplier.bankDetails.bankName || 'Bank'}
                                 </p>

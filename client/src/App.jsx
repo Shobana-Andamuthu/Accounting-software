@@ -12,6 +12,7 @@ import DashboardPage from './pages/DashboardPage'
 import CustomersPage from './pages/CustomersPage'
 import SuppliersPage from './pages/SuppliersPage'
 import PurchasesPage from './pages/PurchasesPage'
+import SalesPage from './pages/SalesPage'
 import ProfilePage from './pages/ProfilePage'
 import CompanySetupPage from './pages/CompanySetupPage'
 import ProductsPage from './pages/ProductsPage'
@@ -80,6 +81,14 @@ const App = () => {
           element={
             <ProtectedRoute>
               <PurchasesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/sales"
+          element={
+            <ProtectedRoute>
+              <SalesPage />
             </ProtectedRoute>
           }
         />

@@ -434,100 +434,101 @@ const ProductsPage = () => {
           <div>
             {/* Desktop Table View (>= 768px) */}
             <div className="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
-                  <tr>
-                    <th className="py-3 px-4">Item & SKU</th>
-                    <th className="py-3 px-3">Category</th>
-                    <th className="py-3 px-3">HSN/SAC</th>
-                    <th className="py-3 px-3 text-right">Selling Price</th>
-                    <th className="py-3 px-3 text-right">Buying Price</th>
-                    <th className="py-3 px-3 text-center">GST</th>
-                    <th className="py-3 px-4">Stock Level</th>
-                    <th className="py-3 px-4 text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {products.map((item) => {
-                    const isService = item.type === 'service'
-                    const isLow = item.trackStock && item.currentStock <= item.reorderLevel
-                    const isOut = item.trackStock && item.currentStock <= 0
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[850px] text-left text-xs">
+                  <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                    <tr>
+                      <th className="py-3 px-4 min-w-[200px] whitespace-nowrap">Item & SKU</th>
+                      <th className="py-3 px-3 whitespace-nowrap">Category</th>
+                      <th className="py-3 px-3 whitespace-nowrap">HSN/SAC</th>
+                      <th className="py-3 px-3 text-right whitespace-nowrap">Selling Price</th>
+                      <th className="py-3 px-3 text-right whitespace-nowrap">Buying Price</th>
+                      <th className="py-3 px-3 text-center whitespace-nowrap">GST</th>
+                      <th className="py-3 px-4 min-w-[140px] whitespace-nowrap">Stock Level</th>
+                      <th className="py-3 px-4 text-center whitespace-nowrap">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {products.map((item) => {
+                      const isService = item.type === 'service'
+                      const isLow = item.trackStock && item.currentStock <= item.reorderLevel
+                      const isOut = item.trackStock && item.currentStock <= 0
 
-                    return (
-                      <tr key={item._id} className="hover:bg-slate-50/80 transition-colors group">
-                        <td className="py-3 px-4">
-                          <div className="flex items-center gap-2.5">
-                            <div
-                              className={`h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                                isService
-                                  ? 'bg-purple-100 text-purple-700'
-                                  : 'bg-emerald-100 text-emerald-700'
-                              }`}
-                            >
-                              {isService ? <Wrench className="h-4 w-4" /> : <Package className="h-4 w-4" />}
-                            </div>
-                            <div className="min-w-0">
-                              <span className="font-semibold text-slate-900 truncate block">
-                                {item.name}
-                              </span>
-                              <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono">
-                                <span>{item.sku || 'No SKU'}</span>
-                                {item.barcode && (
-                                  <>
-                                    <span>•</span>
-                                    <span>{item.barcode}</span>
-                                  </>
-                                )}
+                      return (
+                        <tr key={item._id} className="hover:bg-slate-50/80 transition-colors group">
+                          <td className="py-3 px-4 align-middle">
+                            <div className="flex items-center gap-2.5">
+                              <div
+                                className={`h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
+                                  isService
+                                    ? 'bg-purple-100 text-purple-700'
+                                    : 'bg-emerald-100 text-emerald-700'
+                                }`}
+                              >
+                                {isService ? <Wrench className="h-4 w-4" /> : <Package className="h-4 w-4" />}
+                              </div>
+                              <div className="min-w-0">
+                                <span className="font-semibold text-slate-900 truncate block whitespace-nowrap">
+                                  {item.name}
+                                </span>
+                                <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono whitespace-nowrap">
+                                  <span>{item.sku || 'No SKU'}</span>
+                                  {item.barcode && (
+                                    <>
+                                      <span>•</span>
+                                      <span>{item.barcode}</span>
+                                    </>
+                                  )}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </td>
+                          </td>
 
-                        <td className="py-3 px-3">
-                          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-medium">
-                            {item.category}
-                          </span>
-                        </td>
+                          <td className="py-3 px-3 align-middle whitespace-nowrap">
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-medium whitespace-nowrap">
+                              {item.category}
+                            </span>
+                          </td>
 
-                        <td className="py-3 px-3 font-mono text-[11px] text-slate-600">
-                          {item.hsnSac || '—'}
-                        </td>
+                          <td className="py-3 px-3 font-mono text-[11px] text-slate-600 align-middle whitespace-nowrap">
+                            {item.hsnSac || '—'}
+                          </td>
 
-                        <td className="py-3 px-3 text-right font-bold text-slate-900">
-                          {formatINR(item.sellingPrice)}
-                          <span className="text-[10px] text-slate-400 block font-normal">
-                            /{item.unit}
-                          </span>
-                        </td>
+                          <td className="py-3 px-3 text-right font-bold text-slate-900 align-middle whitespace-nowrap">
+                            {formatINR(item.sellingPrice)}
+                            <span className="text-[10px] text-slate-400 block font-normal">
+                              /{item.unit}
+                            </span>
+                          </td>
 
-                        <td className="py-3 px-3 text-right text-slate-600">
-                          {item.buyingPrice > 0 ? formatINR(item.buyingPrice) : '—'}
-                        </td>
+                          <td className="py-3 px-3 text-right text-slate-600 align-middle whitespace-nowrap">
+                            {item.buyingPrice > 0 ? formatINR(item.buyingPrice) : '—'}
+                          </td>
 
-                        <td className="py-3 px-3 text-center">
-                          <span className="px-2 py-0.5 rounded font-semibold text-[10px] bg-teal-50 text-teal-700 border border-teal-200">
-                            {item.gstRate}%
-                          </span>
-                        </td>
+                          <td className="py-3 px-3 text-center align-middle whitespace-nowrap">
+                            <span className="px-2 py-0.5 rounded font-semibold text-[10px] bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap">
+                              {item.gstRate}%
+                            </span>
+                          </td>
 
-                        <td className="py-3 px-4">
-                          {isService ? (
-                            <span className="text-[11px] text-slate-400 italic">Service (N/A)</span>
-                          ) : (
-                            <div className="space-y-1">
-                              <div className="flex items-center justify-between text-[11px]">
-                                <span
-                                  className={`font-bold ${
-                                    isOut
-                                      ? 'text-rose-600'
-                                      : isLow
-                                      ? 'text-amber-600'
-                                      : 'text-emerald-700'
-                                  }`}
-                                >
-                                  {item.currentStock} {item.unit}
-                                </span>
-                                <span className="text-slate-400 text-[10px]">
+                          <td className="py-3 px-4 align-middle whitespace-nowrap">
+                            {isService ? (
+                              <span className="text-[11px] text-slate-400 italic">Service (N/A)</span>
+                            ) : (
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between text-[11px]">
+                                  <span
+                                    className={`font-bold ${
+                                      isOut
+                                        ? 'text-rose-600'
+                                        : isLow
+                                        ? 'text-amber-600'
+                                        : 'text-emerald-700'
+                                    }`}
+                                  >
+                                    {item.currentStock} {item.unit}
+                                  </span>
+                                  <span className="text-slate-400 text-[10px]">
                                   Min: {item.reorderLevel}
                                 </span>
                               </div>
@@ -577,6 +578,7 @@ const ProductsPage = () => {
                   })}
                 </tbody>
               </table>
+              </div>
             </div>
 
             {/* Mobile Cards View (< 768px: 360, 375, 393, 412, 427, 440px) */}
