@@ -10,7 +10,11 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import DashboardPage from './pages/DashboardPage'
 import CustomersPage from './pages/CustomersPage'
+import SuppliersPage from './pages/SuppliersPage'
+import PurchasesPage from './pages/PurchasesPage'
 import ProfilePage from './pages/ProfilePage'
+import CompanySetupPage from './pages/CompanySetupPage'
+import ProductsPage from './pages/ProductsPage'
 import UnauthorizedPage from './pages/UnauthorizedPage'
 
 const App = () => {
@@ -60,6 +64,38 @@ const App = () => {
           element={
             <ProtectedRoute>
               <CustomersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/suppliers"
+          element={
+            <ProtectedRoute>
+              <SuppliersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/purchases"
+          element={
+            <ProtectedRoute>
+              <PurchasesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/company-setup"
+          element={
+            <ProtectedRoute>
+              <CompanySetupPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/products"
+          element={
+            <ProtectedRoute>
+              <ProductsPage />
             </ProtectedRoute>
           }
         />

@@ -4,6 +4,8 @@ const router = express.Router();
 const {
   getCustomers,
   getCustomerById,
+  getCustomerLedger,
+  addCustomerLedgerEntry,
   createCustomer,
   updateCustomer,
   deleteCustomer,
@@ -23,6 +25,16 @@ router.get('/', getCustomers);
 
 // GET /api/customers/:id
 router.get('/:id', getCustomerById);
+
+// GET /api/customers/:id/ledger (Party statement of account)
+router.get('/:id/ledger', getCustomerLedger);
+
+// POST /api/customers/:id/ledger (Record voucher / receipt)
+router.post(
+  '/:id/ledger',
+  authorize('super_admin', 'admin', 'accountant', 'staff'),
+  addCustomerLedgerEntry
+);
 
 // POST /api/customers
 router.post(

@@ -4,7 +4,11 @@ import {
   BookOpen,
   LayoutDashboard,
   Users,
+  Truck,
+  ShoppingBag,
   User,
+  Building2,
+  Package,
   LogOut,
   Menu,
   X,
@@ -17,6 +21,10 @@ import { getInitials } from '../utils/helpers'
 const navItems = [
   { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
   { label: 'Customers', path: '/customers', icon: Users },
+  { label: 'Suppliers', path: '/suppliers', icon: Truck },
+  { label: 'Purchases', path: '/purchases', icon: ShoppingBag },
+  { label: 'Products / Services', path: '/products', icon: Package },
+  { label: 'Company Setup', path: '/company-setup', icon: Building2 },
   { label: 'Profile', path: '/profile', icon: User },
 ]
 
@@ -32,7 +40,7 @@ const DashboardLayout = ({ children }) => {
   }
 
   const NavLinks = () => (
-    <nav className="flex-1 px-3 py-4 space-y-1">
+    <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
       {navItems.map(({ label, path, icon: Icon }) => {
         const active = location.pathname === path
         return (
@@ -60,7 +68,7 @@ const DashboardLayout = ({ children }) => {
   )
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="h-screen bg-slate-50 flex overflow-hidden">
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div
@@ -71,9 +79,9 @@ const DashboardLayout = ({ children }) => {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-30 flex flex-col transition-transform duration-300 ${
+        className={`fixed top-0 left-0 h-full w-64 bg-white border-r border-slate-200 z-30 flex flex-col flex-shrink-0 transition-transform duration-300 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0 lg:static lg:z-auto`}
+        } lg:translate-x-0 lg:static lg:h-full lg:z-auto`}
       >
         {/* Sidebar header */}
         <div className="flex items-center justify-between px-5 h-16 border-b border-slate-200 flex-shrink-0">
@@ -110,9 +118,9 @@ const DashboardLayout = ({ children }) => {
       </aside>
 
       {/* Main area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Top navbar */}
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 flex-shrink-0 sticky top-0 z-10">
+        <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 flex-shrink-0 z-10">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}

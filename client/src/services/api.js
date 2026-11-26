@@ -37,7 +37,8 @@ api.interceptors.response.use(
 
     const isAuthEndpoint =
       originalRequest.url?.includes('/auth/login') ||
-      originalRequest.url?.includes('/auth/refresh')
+      originalRequest.url?.includes('/auth/refresh') ||
+      originalRequest.url?.includes('/auth/register')
 
     if (
       error.response?.status === 401 &&
@@ -64,8 +65,11 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError)
         isRefreshing = false
-        // Redirect to login on failed refresh
-        window.location.href = '/login'
+        // Avoid reload loop if already on an authentication page
+        const authPages = ['/login', '/register', '/forgot-password', '/reset-password']
+        if (!authPages.includes(window.location.pathname)) {
+          window.location.href = '/login'
+        }
         return Promise.reject(refreshError)
       }
     }
