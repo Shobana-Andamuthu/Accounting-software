@@ -330,7 +330,7 @@ const CustomersPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="h-10 w-10 rounded-xl bg-navy-800 text-teal-400 flex items-center justify-center shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
                 <Users className="h-5 w-5" />
               </div>
               <div>
@@ -347,7 +347,7 @@ const CustomersPage = () => {
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <button
               onClick={handleOpenAdd}
-              className="px-4 py-2 bg-navy-800 hover:bg-navy-900 text-white font-semibold rounded-xl text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2 active:scale-95"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-xs sm:text-sm shadow-xs transition-all flex items-center gap-2 active:scale-95"
             >
               <Plus className="h-4 w-4" />
               <span>Add New Customer</span>
@@ -380,12 +380,12 @@ const CustomersPage = () => {
           </div>
 
           <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
               <IndianRupee className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <span className="text-xs text-slate-500 font-medium block truncate">Opening Receivables</span>
-              <span className="text-lg sm:text-xl font-bold text-emerald-600 truncate block">
+              <span className="text-lg sm:text-xl font-bold text-blue-700 truncate block">
                 {formatINR(summary.totalOpeningReceivable || 150500)}
               </span>
               <span className="text-[11px] text-slate-400 block truncate">Initial book debt</span>
@@ -393,12 +393,12 @@ const CustomersPage = () => {
           </div>
 
           <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
               <CreditCard className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <span className="text-xs text-slate-500 font-medium block truncate">Total Credit Granted</span>
-              <span className="text-lg sm:text-xl font-bold text-purple-700 truncate block">
+              <span className="text-lg sm:text-xl font-bold text-slate-900 truncate block">
                 {formatINR(
                   customers.reduce((acc, c) => acc + (c.creditLimit || 0), 0) || 1200000
                 )}
@@ -408,12 +408,12 @@ const CustomersPage = () => {
           </div>
 
           <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
               <Shield className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <span className="text-xs text-slate-500 font-medium block truncate">GST Registered</span>
-              <span className="text-lg sm:text-xl font-bold text-teal-700">
+              <span className="text-lg sm:text-xl font-bold text-blue-700">
                 {customers.filter((c) => c.gstin).length} / {customers.length}
               </span>
               <span className="text-[11px] text-slate-400 block truncate">B2B Tax Invoicing</span>
@@ -470,7 +470,7 @@ const CustomersPage = () => {
             </p>
             <button
               onClick={handleOpenAdd}
-              className="mt-4 px-4 py-2 bg-navy-800 text-white rounded-xl text-xs font-semibold hover:bg-navy-900 transition-colors inline-flex items-center gap-1.5"
+              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors inline-flex items-center gap-1.5 shadow-xs"
             >
               <Plus className="h-4 w-4" />
               <span>Add Customer</span>
@@ -504,7 +504,7 @@ const CustomersPage = () => {
                         <tr key={c._id} className="hover:bg-slate-50/80 transition-colors group">
                           <td className="py-3 px-4 align-middle">
                             <div className="flex items-center gap-2.5">
-                              <div className="h-9 w-9 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                              <div className="h-9 w-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
                                 {c.name.charAt(0).toUpperCase()}
                               </div>
                               <div className="min-w-0">
@@ -532,7 +532,7 @@ const CustomersPage = () => {
                                 <span className="font-mono font-semibold text-slate-900 text-[11px] block">
                                   {c.gstin}
                                 </span>
-                                <span className="text-[10px] text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
+                                <span className="text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.2 rounded border border-blue-200">
                                   {c.billingAddress?.state || 'State Registered'}
                                 </span>
                               </div>
@@ -561,8 +561,8 @@ const CustomersPage = () => {
                                     creditPct > 80
                                       ? 'bg-rose-500'
                                       : creditPct > 50
-                                      ? 'bg-amber-500'
-                                      : 'bg-emerald-500'
+                                      ? 'bg-slate-500'
+                                      : 'bg-blue-600'
                                   }`}
                                   style={{ width: `${creditPct}%` }}
                                 />
@@ -573,7 +573,7 @@ const CustomersPage = () => {
                           <td className="py-3 px-3 text-right align-middle whitespace-nowrap">
                             <span
                               className={`font-bold ${
-                                isRec ? 'text-amber-700' : 'text-emerald-700'
+                                isRec ? 'text-slate-700' : 'text-blue-700'
                               }`}
                             >
                               {formatINR(c.openingBalance)}
@@ -581,8 +581,8 @@ const CustomersPage = () => {
                           <span
                             className={`text-[10px] ml-1 font-semibold px-1 py-0.2 rounded ${
                               isRec
-                                ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                                : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                ? 'bg-slate-100 text-slate-800 border border-slate-200'
+                                : 'bg-blue-50 text-blue-800 border border-blue-200'
                             }`}
                           >
                             {isRec ? 'Dr' : 'Cr'}
@@ -594,7 +594,7 @@ const CustomersPage = () => {
                             {/* View Ledger Button */}
                             <button
                               onClick={() => handleOpenLedger(c)}
-                              className="px-2.5 py-1 rounded-lg bg-navy-50 text-navy-800 hover:bg-navy-800 hover:text-white transition-colors text-[11px] font-bold flex items-center gap-1 border border-navy-200"
+                              className="px-2.5 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors text-[11px] font-bold flex items-center gap-1 shadow-xs"
                               title="Open Customer Ledger & Account Statement"
                             >
                               <BookOpen className="h-3.5 w-3.5" />
@@ -638,7 +638,7 @@ const CustomersPage = () => {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="h-9 w-9 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                        <div className="h-9 w-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
                           {c.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
@@ -693,7 +693,7 @@ const CustomersPage = () => {
                       <div className="text-right">
                         <span className="text-[10px] text-slate-400 block">Opening Balance</span>
                         <span
-                          className={`font-bold ${isRec ? 'text-amber-700' : 'text-emerald-700'}`}
+                          className={`font-bold ${isRec ? 'text-slate-700' : 'text-blue-700'}`}
                         >
                           {formatINR(c.openingBalance)} {isRec ? 'Dr' : 'Cr'}
                         </span>
@@ -703,7 +703,7 @@ const CustomersPage = () => {
                     {/* Mobile Ledger Action Button */}
                     <button
                       onClick={() => handleOpenLedger(c)}
-                      className="w-full py-2 bg-navy-50 hover:bg-navy-800 hover:text-white text-navy-900 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5 border border-navy-200"
+                      className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
                     >
                       <BookOpen className="h-4 w-4" />
                       <span>View Customer Ledger Statement</span>
@@ -722,7 +722,7 @@ const CustomersPage = () => {
               {/* Ledger Modal Header */}
               <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 flex items-start justify-between gap-3 flex-shrink-0">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="h-10 w-10 rounded-xl bg-navy-800 text-teal-400 flex items-center justify-center flex-shrink-0">
+                  <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
                     <BookOpen className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
@@ -730,7 +730,7 @@ const CustomersPage = () => {
                       <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate">
                         {activeLedgerCustomer?.name}
                       </h2>
-                      <span className="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">
+                      <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200">
                         Party Ledger
                       </span>
                     </div>
@@ -743,7 +743,7 @@ const CustomersPage = () => {
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button
                     onClick={handlePrintStatement}
-                    className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold hidden sm:flex items-center gap-1.5"
+                    className="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-semibold hidden sm:flex items-center gap-1.5 shadow-xs"
                     title="Print Statement"
                   >
                     <Printer className="h-4 w-4" />
@@ -762,26 +762,26 @@ const CustomersPage = () => {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 p-3 sm:p-4 bg-slate-100/70 border-b border-slate-200 text-center flex-shrink-0">
                 <div className="p-2 bg-white rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 font-medium block">Total Invoiced (Debit)</span>
-                  <span className="text-sm sm:text-base font-bold text-amber-700">
+                  <span className="text-sm sm:text-base font-bold text-slate-700">
                     {formatINR(ledgerData?.summary?.totalDebit)}
                   </span>
                 </div>
                 <div className="p-2 bg-white rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 font-medium block">Total Received (Credit)</span>
-                  <span className="text-sm sm:text-base font-bold text-emerald-700">
+                  <span className="text-sm sm:text-base font-bold text-blue-700">
                     {formatINR(ledgerData?.summary?.totalCredit)}
                   </span>
                 </div>
-                <div className="p-2 bg-navy-900 text-white rounded-xl">
-                  <span className="text-[10px] text-teal-200 font-medium block">Net Closing Balance</span>
-                  <span className="text-sm sm:text-base font-bold text-teal-300">
+                <div className="p-2 bg-blue-600 text-white rounded-xl shadow-xs">
+                  <span className="text-[10px] text-blue-100 font-medium block">Net Closing Balance</span>
+                  <span className="text-sm sm:text-base font-bold text-white">
                     {formatINR(ledgerData?.summary?.netClosingBalance)}{' '}
                     {ledgerData?.summary?.closingBalanceType}
                   </span>
                 </div>
                 <div className="p-2 bg-white rounded-xl border border-slate-200">
                   <span className="text-[10px] text-slate-500 font-medium block">Available Credit Limit</span>
-                  <span className="text-sm sm:text-base font-bold text-purple-700">
+                  <span className="text-sm sm:text-base font-bold text-slate-900">
                     {formatINR(ledgerData?.summary?.availableCredit)}
                   </span>
                 </div>
@@ -794,7 +794,7 @@ const CustomersPage = () => {
                 </span>
                 <button
                   onClick={() => setShowAddVoucher(!showAddVoucher)}
-                  className="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-semibold hover:bg-navy-900 transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors flex items-center gap-1.5 shadow-xs"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{showAddVoucher ? 'Hide Form' : 'Record Receipt / Invoice'}</span>
@@ -805,10 +805,10 @@ const CustomersPage = () => {
               {showAddVoucher && (
                 <form
                   onSubmit={handleSaveVoucher}
-                  className="p-4 bg-teal-50/50 border-b border-teal-200 space-y-3 flex-shrink-0 animate-slide-up text-xs"
+                  className="p-4 bg-blue-50/50 border-b border-blue-200 space-y-3 flex-shrink-0 animate-slide-up text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-teal-900">Post Transaction to Ledger</span>
+                    <span className="font-bold text-blue-900">Post Transaction to Ledger</span>
                     <button
                       type="button"
                       onClick={() => setShowAddVoucher(false)}
@@ -910,7 +910,7 @@ const CustomersPage = () => {
                       <button
                         type="submit"
                         disabled={voucherSaving}
-                        className="w-full py-2 bg-navy-800 text-white rounded-lg text-xs font-semibold hover:bg-navy-900 transition-colors shadow-sm disabled:opacity-60"
+                        className="w-full py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors shadow-xs disabled:opacity-60"
                       >
                         {voucherSaving ? 'Posting...' : 'Post to Ledger'}
                       </button>
@@ -966,10 +966,10 @@ const CustomersPage = () => {
                                 </span>
                               )}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-semibold text-amber-700">
+                            <td className="py-2.5 px-3 text-right font-semibold text-slate-700">
                               {entry.debit > 0 ? formatINR(entry.debit) : '—'}
                             </td>
-                            <td className="py-2.5 px-3 text-right font-semibold text-emerald-700">
+                            <td className="py-2.5 px-3 text-right font-semibold text-blue-700">
                               {entry.credit > 0 ? formatINR(entry.credit) : '—'}
                             </td>
                             <td className="py-2.5 px-3 text-right font-bold text-slate-900">
@@ -977,8 +977,8 @@ const CustomersPage = () => {
                               <span
                                 className={`text-[10px] px-1 rounded ${
                                   entry.balanceType === 'Dr'
-                                    ? 'bg-amber-100 text-amber-800'
-                                    : 'bg-emerald-100 text-emerald-800'
+                                    ? 'bg-slate-100 text-slate-800'
+                                    : 'bg-blue-100 text-blue-800'
                                 }`}
                               >
                                 {entry.balanceType}
@@ -1013,7 +1013,7 @@ const CustomersPage = () => {
               {/* Header */}
               <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50 flex-shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-navy-800 text-teal-400 flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
                     <Users className="h-5 w-5" />
                   </div>
                   <div>
@@ -1086,7 +1086,7 @@ const CustomersPage = () => {
                 {/* Billing Address Section */}
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
                   <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-teal-600" />
+                    <MapPin className="h-4 w-4 text-blue-600" />
                     <span>Billing Address & Tax Jurisdiction</span>
                   </h3>
 
@@ -1157,7 +1157,7 @@ const CustomersPage = () => {
                 {/* Credit Terms & Opening Balance */}
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
                   <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <CreditCard className="h-4 w-4 text-purple-600" />
+                    <CreditCard className="h-4 w-4 text-blue-600" />
                     <span>Credit Terms & Opening Ledger Balance</span>
                   </h3>
 
@@ -1224,7 +1224,7 @@ const CustomersPage = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-navy-800 text-white rounded-xl text-xs font-semibold hover:bg-navy-900 transition-colors shadow-sm flex items-center gap-1.5 disabled:opacity-60"
+                    className="px-5 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors shadow-xs flex items-center gap-1.5 disabled:opacity-60"
                   >
                     {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                     <span>{saving ? 'Saving...' : editingId ? 'Update Customer' : 'Save Customer'}</span>

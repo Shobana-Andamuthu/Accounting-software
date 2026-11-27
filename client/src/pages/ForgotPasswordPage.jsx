@@ -60,7 +60,7 @@ const ForgotPasswordPage = () => {
           </p>
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-navy-800 hover:text-navy-900 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Sign In
@@ -73,12 +73,12 @@ const ForgotPasswordPage = () => {
   return (
     <AuthLayout>
       <div className="animate-slide-up">
-        <div className="mb-8">
-          <div className="bg-navy-50 w-fit rounded-xl p-3 mb-5">
-            <Mail className="h-7 w-7 text-navy-800" />
+        <div className="text-center mb-6">
+          <div className="bg-blue-50 w-fit mx-auto rounded-xl p-3 mb-4">
+            <Mail className="h-7 w-7 text-blue-600" />
           </div>
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">Forgot password?</h2>
-          <p className="text-slate-500">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-1.5">Forgot password?</h2>
+          <p className="text-sm text-slate-500">
             Enter your email address and we&apos;ll send you a link to reset your password.
           </p>
         </div>
@@ -124,7 +124,7 @@ const ForgotPasswordPage = () => {
         <div className="mt-6 text-center">
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-navy-800 hover:text-navy-900 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Sign In

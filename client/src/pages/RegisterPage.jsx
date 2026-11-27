@@ -80,9 +80,9 @@ const RegisterPage = () => {
   return (
     <AuthLayout>
       <div className="animate-slide-up">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">Create account</h2>
-          <p className="text-slate-500">Join AccuBooks to manage your finances</p>
+        <div className="text-center mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-1.5">Create account</h2>
+          <p className="text-sm text-slate-500">Join AccuBooks to manage your finances</p>
         </div>
 
         {serverError && (
@@ -177,7 +177,7 @@ const RegisterPage = () => {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-navy-800 hover:text-navy-900 transition-colors"
+            className="font-semibold text-blue-600 hover:text-blue-800 transition-colors"
           >
             Sign in
           </Link>

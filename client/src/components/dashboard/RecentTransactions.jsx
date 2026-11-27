@@ -46,23 +46,25 @@ const recentTransactions = [
 
 const formatINR = (val) => `₹${val.toLocaleString('en-IN')}`
 
-const RecentTransactions = () => {
+const RecentTransactions = ({ transactions = [] }) => {
+  const displayTransactions = transactions && transactions.length > 0 ? transactions : recentTransactions
+
   return (
-    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full overflow-hidden">
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full h-full flex flex-col justify-between overflow-hidden">
+      <div className="flex items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
             Recent Sales & Purchase Activity
           </h3>
-          <p className="text-xs text-slate-500">Live invoices, bills, and payment records</p>
+          <p className="text-xs text-slate-500 mt-0.5">Live invoices, bills, and payment records</p>
         </div>
-        <span className="text-xs font-semibold text-navy-700 bg-navy-50 px-2.5 py-1 rounded-lg border border-navy-100">
-          5 Latest
+        <span className="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200 whitespace-nowrap flex-shrink-0">
+          {displayTransactions.length} Latest
         </span>
       </div>
 
       <div className="space-y-2.5">
-        {recentTransactions.map((tx) => {
+        {displayTransactions.map((tx) => {
           const isSale = tx.type === 'sales'
           const isPaid = tx.status === 'paid'
           const isOverdue = tx.status === 'overdue'
@@ -76,8 +78,8 @@ const RecentTransactions = () => {
                 <div
                   className={`h-9 w-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
                     isSale
-                      ? 'bg-emerald-100 text-emerald-700'
-                      : 'bg-indigo-100 text-indigo-700'
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'bg-slate-200 text-slate-700'
                   }`}
                 >
                   {isSale ? (
@@ -103,7 +105,7 @@ const RecentTransactions = () => {
               <div className="text-right flex-shrink-0">
                 <div
                   className={`text-sm sm:text-base font-bold ${
-                    isSale ? 'text-emerald-600' : 'text-slate-900'
+                    isSale ? 'text-blue-700' : 'text-slate-900'
                   }`}
                 >
                   {isSale ? '+' : '-'}
@@ -111,12 +113,12 @@ const RecentTransactions = () => {
                 </div>
                 <div className="mt-0.5">
                   {isPaid && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
                       <CheckCircle2 className="h-2.5 w-2.5" /> Paid
                     </span>
                   )}
                   {tx.status === 'due' && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
                       <Clock className="h-2.5 w-2.5" /> Due
                     </span>
                   )}
@@ -130,6 +132,12 @@ const RecentTransactions = () => {
             </div>
           )
         })}
+      </div>
+
+      {/* Footer */}
+      <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span className="text-slate-400">Live journal posting active</span>
+        <span className="text-blue-700 font-medium">Real-time sync</span>
       </div>
     </div>
   )

@@ -231,7 +231,7 @@ const ProductsPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="h-10 w-10 rounded-xl bg-navy-800 text-teal-400 flex items-center justify-center shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
                 <Package className="h-5 w-5" />
               </div>
               <div>
@@ -248,7 +248,7 @@ const ProductsPage = () => {
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <button
               onClick={handleOpenAdd}
-              className="px-4 py-2 bg-navy-800 hover:bg-navy-900 text-white font-semibold rounded-xl text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2 active:scale-95"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-xs sm:text-sm shadow-xs transition-all flex items-center gap-2 active:scale-95"
             >
               <Plus className="h-4 w-4" />
               <span>Add Product / Service</span>
@@ -279,12 +279,12 @@ const ProductsPage = () => {
           </div>
 
           <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
               <IndianRupee className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <span className="text-xs text-slate-500 font-medium block truncate">Inventory Value</span>
-              <span className="text-lg sm:text-xl font-bold text-emerald-600 truncate block">
+              <span className="text-lg sm:text-xl font-bold text-slate-900 truncate block">
                 {formatINR(stats.totalInventoryValue)}
               </span>
               <span className="text-[11px] text-slate-400 block truncate">At cost valuation</span>
@@ -303,12 +303,12 @@ const ProductsPage = () => {
           </div>
 
           <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
               <Layers className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <span className="text-xs text-slate-500 font-medium block truncate">Active Categories</span>
-              <span className="text-lg sm:text-xl font-bold text-purple-700">
+              <span className="text-lg sm:text-xl font-bold text-slate-900">
                 {stats.categories?.length || 0}
               </span>
               <span className="text-[11px] text-slate-400 block truncate">Organized groups</span>
@@ -424,7 +424,7 @@ const ProductsPage = () => {
             </p>
             <button
               onClick={handleOpenAdd}
-              className="mt-4 px-4 py-2 bg-navy-800 text-white rounded-xl text-xs font-semibold hover:bg-navy-900 transition-colors inline-flex items-center gap-1.5"
+              className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors inline-flex items-center gap-1.5 shadow-xs"
             >
               <Plus className="h-4 w-4" />
               <span>Add Item</span>
@@ -461,8 +461,8 @@ const ProductsPage = () => {
                               <div
                                 className={`h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
                                   isService
-                                    ? 'bg-purple-100 text-purple-700'
-                                    : 'bg-emerald-100 text-emerald-700'
+                                    ? 'bg-slate-100 text-slate-900'
+                                    : 'bg-blue-100 text-blue-800'
                                 }`}
                               >
                                 {isService ? <Wrench className="h-4 w-4" /> : <Package className="h-4 w-4" />}
@@ -506,7 +506,7 @@ const ProductsPage = () => {
                           </td>
 
                           <td className="py-3 px-3 text-center align-middle whitespace-nowrap">
-                            <span className="px-2 py-0.5 rounded font-semibold text-[10px] bg-teal-50 text-teal-700 border border-teal-200 whitespace-nowrap">
+                            <span className="px-2 py-0.5 rounded font-semibold text-[10px] bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
                               {item.gstRate}%
                             </span>
                           </td>
@@ -522,8 +522,8 @@ const ProductsPage = () => {
                                       isOut
                                         ? 'text-rose-600'
                                         : isLow
-                                        ? 'text-amber-600'
-                                        : 'text-emerald-700'
+                                        ? 'text-rose-600'
+                                        : 'text-blue-700'
                                     }`}
                                   >
                                     {item.currentStock} {item.unit}
@@ -538,8 +538,8 @@ const ProductsPage = () => {
                                     isOut
                                       ? 'bg-rose-500'
                                       : isLow
-                                      ? 'bg-amber-500'
-                                      : 'bg-emerald-500'
+                                      ? 'bg-rose-500'
+                                      : 'bg-blue-600'
                                   }`}
                                   style={{
                                     width: `${Math.min(
@@ -598,8 +598,8 @@ const ProductsPage = () => {
                         <div
                           className={`h-9 w-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
                             isService
-                              ? 'bg-purple-100 text-purple-700'
-                              : 'bg-emerald-100 text-emerald-700'
+                              ? 'bg-slate-100 text-slate-900'
+                              : 'bg-blue-100 text-blue-800'
                           }`}
                         >
                           {isService ? <Wrench className="h-4 w-4" /> : <Package className="h-4 w-4" />}
@@ -641,7 +641,7 @@ const ProductsPage = () => {
                       </div>
                       <div className="text-right">
                         <span className="text-[10px] text-slate-400 block">Tax Rate</span>
-                        <span className="inline-block px-1.5 py-0.5 rounded font-semibold text-[10px] bg-teal-50 text-teal-700 border border-teal-200">
+                        <span className="inline-block px-1.5 py-0.5 rounded font-semibold text-[10px] bg-blue-50 text-blue-700 border border-blue-200">
                           GST {item.gstRate}%
                         </span>
                         {item.hsnSac && (
@@ -659,7 +659,7 @@ const ProductsPage = () => {
                           <span className="text-slate-500">Current Stock:</span>
                           <span
                             className={`font-bold ${
-                              isOut ? 'text-rose-600' : isLow ? 'text-amber-600' : 'text-emerald-700'
+                              isOut ? 'text-rose-600' : isLow ? 'text-rose-600' : 'text-blue-700'
                             }`}
                           >
                             {item.currentStock} {item.unit}
@@ -669,7 +669,7 @@ const ProductsPage = () => {
                         <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
-                              isOut ? 'bg-rose-500' : isLow ? 'bg-amber-500' : 'bg-emerald-500'
+                              isOut ? 'bg-rose-500' : isLow ? 'bg-rose-500' : 'bg-blue-600'
                             }`}
                             style={{
                               width: `${Math.min(
@@ -695,7 +695,7 @@ const ProductsPage = () => {
               {/* Modal Header */}
               <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/80 flex-shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-navy-800 text-teal-400 flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
                     {form.type === 'service' ? <Wrench className="h-5 w-5" /> : <Package className="h-5 w-5" />}
                   </div>
                   <div>
@@ -724,7 +724,7 @@ const ProductsPage = () => {
                       onClick={() => setForm({ ...form, type: 'product', trackStock: true })}
                       className={`px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
                         form.type === 'product'
-                          ? 'bg-navy-800 text-white shadow-sm'
+                          ? 'bg-blue-600 text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -736,7 +736,7 @@ const ProductsPage = () => {
                       onClick={() => setForm({ ...form, type: 'service', trackStock: false })}
                       className={`px-3 py-1.5 rounded transition-all flex items-center gap-1.5 ${
                         form.type === 'service'
-                          ? 'bg-navy-800 text-white shadow-sm'
+                          ? 'bg-blue-600 text-white shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -819,7 +819,7 @@ const ProductsPage = () => {
                 {/* Pricing & GST Section */}
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
                   <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <IndianRupee className="h-4 w-4 text-emerald-600" />
+                    <IndianRupee className="h-4 w-4 text-slate-900" />
                     <span>Pricing & GST Taxation</span>
                   </h3>
 
@@ -882,7 +882,7 @@ const ProductsPage = () => {
                         <span
                           className={`font-bold px-2 py-0.5 rounded text-xs ${
                             marginPct >= 20
-                              ? 'bg-emerald-50 text-emerald-700'
+                              ? 'bg-blue-50 text-blue-700'
                               : marginPct > 0
                               ? 'bg-blue-50 text-blue-700'
                               : 'bg-rose-50 text-rose-700'
@@ -900,7 +900,7 @@ const ProductsPage = () => {
                   <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
                     <div className="flex items-center justify-between">
                       <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                        <Boxes className="h-4 w-4 text-purple-600" />
+                        <Boxes className="h-4 w-4 text-blue-600" />
                         <span>Inventory Tracking</span>
                       </h3>
                       <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
@@ -908,7 +908,7 @@ const ProductsPage = () => {
                           type="checkbox"
                           checked={form.trackStock}
                           onChange={(e) => setForm({ ...form, trackStock: e.target.checked })}
-                          className="h-4 w-4 accent-teal-600 rounded"
+                          className="h-4 w-4 accent-blue-600 rounded"
                         />
                         <span>Enable Stock Tracking</span>
                       </label>
@@ -968,7 +968,7 @@ const ProductsPage = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-navy-800 text-white rounded-xl text-xs font-semibold hover:bg-navy-900 transition-colors shadow-sm flex items-center gap-1.5 disabled:opacity-60"
+                    className="px-5 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold hover:bg-blue-700 transition-colors shadow-xs flex items-center gap-1.5 disabled:opacity-60"
                   >
                     {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                     <span>{saving ? 'Saving...' : editingId ? 'Update Item' : 'Create Item'}</span>

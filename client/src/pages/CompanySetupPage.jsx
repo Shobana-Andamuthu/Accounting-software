@@ -284,7 +284,7 @@ const CompanySetupPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="h-10 w-10 rounded-xl bg-navy-800 text-teal-400 flex items-center justify-center shadow-sm">
+              <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
                 <Building2 className="h-5 w-5" />
               </div>
               <div>
@@ -302,7 +302,7 @@ const CompanySetupPage = () => {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="px-4 py-2 bg-navy-800 hover:bg-navy-900 text-white font-semibold rounded-xl text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2 active:scale-95 disabled:opacity-60"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg text-xs sm:text-sm shadow-xs transition-all flex items-center gap-2 active:scale-95 disabled:opacity-60"
             >
               {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               <span>{saving ? 'Saving...' : 'Save Settings'}</span>
@@ -343,7 +343,7 @@ const CompanySetupPage = () => {
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
                 }`}
               >
-                <Icon className={`h-4 w-4 ${active ? 'text-teal-600' : 'text-slate-400'}`} />
+                <Icon className={`h-4 w-4 ${active ? 'text-blue-600' : 'text-slate-400'}`} />
                 <span>{tab.label}</span>
               </button>
             )
@@ -360,7 +360,7 @@ const CompanySetupPage = () => {
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-teal-600" />
+                      <Building2 className="h-4 w-4 text-blue-600" />
                       <span>Business Identification & Contact</span>
                     </h2>
                     <p className="text-xs text-slate-500">Legal entity details as per tax records</p>
@@ -399,7 +399,7 @@ const CompanySetupPage = () => {
                           />
                           <label
                             htmlFor="logoUploadInput"
-                            className="cursor-pointer px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs font-semibold hover:bg-navy-900 transition-colors shadow-sm inline-flex items-center gap-1.5"
+                            className="cursor-pointer px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors shadow-xs inline-flex items-center gap-1.5"
                           >
                             <Upload className="h-3.5 w-3.5" />
                             <span>Choose Image</span>
@@ -565,7 +565,7 @@ const CompanySetupPage = () => {
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Shield className="h-4 w-4 text-teal-600" />
+                      <Shield className="h-4 w-4 text-blue-600" />
                       <span>GSTIN & Tax Jurisdictions</span>
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -573,9 +573,9 @@ const CompanySetupPage = () => {
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/70 flex items-start gap-3">
-                    <Shield className="h-5 w-5 text-teal-600 flex-shrink-0 mt-0.5" />
-                    <div className="text-xs text-teal-900 leading-relaxed">
+                  <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 flex items-start gap-3">
+                    <Shield className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                    <div className="text-xs text-blue-900 leading-relaxed">
                       <strong>Auto State Code Sync:</strong> Entering your 15-character GSTIN will automatically detect your 2-digit State Code (e.g. <code>33</code> for Tamil Nadu, <code>27</code> for Maharashtra).
                     </div>
                   </div>
@@ -636,7 +636,7 @@ const CompanySetupPage = () => {
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-teal-600" />
+                      <Calendar className="h-4 w-4 text-blue-600" />
                       <span>Financial Year & Calendar</span>
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -720,7 +720,7 @@ const CompanySetupPage = () => {
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Receipt className="h-4 w-4 text-teal-600" />
+                      <Receipt className="h-4 w-4 text-blue-600" />
                       <span>Invoice Numbering & Template Branding</span>
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -787,7 +787,7 @@ const CompanySetupPage = () => {
                   {/* Bank Account Printed on Invoice */}
                   <div className="pt-3 border-t border-slate-100 space-y-3">
                     <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Landmark className="h-4 w-4 text-purple-600" />
+                      <Landmark className="h-4 w-4 text-blue-600" />
                       <span>Bank Account for Customer Payments</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -946,7 +946,7 @@ const CompanySetupPage = () => {
                 <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
                   <div className="border-b border-slate-100 pb-3">
                     <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Percent className="h-4 w-4 text-teal-600" />
+                      <Percent className="h-4 w-4 text-blue-600" />
                       <span>Tax Defaults & GST Schemes</span>
                     </h2>
                     <p className="text-xs text-slate-500">
@@ -1002,7 +1002,7 @@ const CompanySetupPage = () => {
                             },
                           })
                         }
-                        className="h-5 w-5 accent-teal-600 rounded cursor-pointer"
+                        className="h-5 w-5 accent-blue-600 rounded cursor-pointer"
                       />
                     </div>
 
@@ -1028,7 +1028,7 @@ const CompanySetupPage = () => {
                             },
                           })
                         }
-                        className="h-5 w-5 accent-teal-600 rounded cursor-pointer"
+                        className="h-5 w-5 accent-blue-600 rounded cursor-pointer"
                       />
                     </div>
 
@@ -1054,7 +1054,7 @@ const CompanySetupPage = () => {
                             },
                           })
                         }
-                        className="h-5 w-5 accent-teal-600 rounded cursor-pointer"
+                        className="h-5 w-5 accent-blue-600 rounded cursor-pointer"
                       />
                     </div>
                   </div>
@@ -1066,7 +1066,7 @@ const CompanySetupPage = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 bg-navy-800 hover:bg-navy-900 text-white font-bold rounded-xl text-sm shadow-md transition-all flex items-center gap-2 active:scale-95 disabled:opacity-60"
+                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-sm shadow-md transition-all flex items-center gap-2 active:scale-95 disabled:opacity-60"
                 >
                   {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                   <span>{saving ? 'Saving...' : 'Save Company Setup'}</span>
@@ -1079,12 +1079,12 @@ const CompanySetupPage = () => {
               <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm sticky top-4">
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <Eye className="h-4 w-4 text-teal-600" />
+                    <Eye className="h-4 w-4 text-blue-600" />
                     <span className="text-sm font-bold text-slate-900">
                       Live Tax Invoice Preview
                     </span>
                   </div>
-                  <span className="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200">
                     Auto-Synchronized
                   </span>
                 </div>
@@ -1118,7 +1118,7 @@ const CompanySetupPage = () => {
                     </div>
 
                     <div className="text-right flex-shrink-0">
-                      <span className="text-[10px] font-bold text-teal-800 bg-teal-50 px-2 py-0.5 rounded border border-teal-200 block uppercase">
+                      <span className="text-[10px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 block uppercase">
                         Tax Invoice
                       </span>
                       <p className="font-mono font-bold text-slate-900 mt-1">{sampleInvNum}</p>

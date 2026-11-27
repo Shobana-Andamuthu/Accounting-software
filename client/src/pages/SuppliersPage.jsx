@@ -422,7 +422,7 @@ const SuppliersPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-indigo-50 text-indigo-700 rounded-lg">
+              <div className="p-2 bg-blue-50 text-blue-700 rounded-lg">
                 <Truck className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
               <div>
@@ -440,15 +440,15 @@ const SuppliersPage = () => {
             <button
               onClick={fetchSuppliers}
               disabled={loading}
-              className="p-2 sm:px-3 sm:py-2 bg-white border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition active:scale-[0.98]"
               title="Refresh supplier list"
             >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-teal-600' : ''}`} />
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
             <button
               onClick={handleOpenCreate}
-              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs sm:text-sm font-medium shadow-sm transition active:scale-[0.98]"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" />
               <span>Add Supplier</span>
@@ -468,7 +468,7 @@ const SuppliersPage = () => {
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 truncate">
                 {stats.totalSuppliers}
               </h3>
-              <p className="text-[11px] text-emerald-600 font-medium">
+              <p className="text-[11px] text-blue-700 font-medium">
                 {stats.activeSuppliers} active
               </p>
             </div>
@@ -476,12 +476,12 @@ const SuppliersPage = () => {
 
           {/* Card 2: Total Payables (Liability) */}
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-amber-50 text-amber-600 rounded-lg flex-shrink-0">
+            <div className="p-2.5 sm:p-3 bg-blue-50 text-blue-600 rounded-lg flex-shrink-0">
               <ArrowDownLeft className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-slate-500 truncate">Total Payables (Cr)</p>
-              <h3 className="text-lg sm:text-xl font-bold text-amber-700 truncate">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-800 truncate">
                 {formatINR(stats.totalPayable)}
               </h3>
               <p className="text-[11px] text-slate-400">Bills to be settled</p>
@@ -490,12 +490,12 @@ const SuppliersPage = () => {
 
           {/* Card 3: Total Advance Paid (Dr) */}
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-emerald-50 text-emerald-600 rounded-lg flex-shrink-0">
+            <div className="p-2.5 sm:p-3 bg-blue-50 text-blue-600 rounded-lg flex-shrink-0">
               <ArrowUpRight className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-slate-500 truncate">Advance Paid (Dr)</p>
-              <h3 className="text-lg sm:text-xl font-bold text-emerald-700 truncate">
+              <h3 className="text-lg sm:text-xl font-bold text-blue-700 truncate">
                 {formatINR(stats.totalAdvance)}
               </h3>
               <p className="text-[11px] text-slate-400">Prepaid with vendors</p>
@@ -504,12 +504,12 @@ const SuppliersPage = () => {
 
           {/* Card 4: GST Registered */}
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-purple-50 text-purple-600 rounded-lg flex-shrink-0">
+            <div className="p-2.5 sm:p-3 bg-blue-50 text-blue-600 rounded-lg flex-shrink-0">
               <Shield className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-slate-500 truncate">GST Registered</p>
-              <h3 className="text-lg sm:text-xl font-bold text-purple-700 truncate">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 truncate">
                 {stats.gstRegistered}
               </h3>
               <p className="text-[11px] text-slate-400">With valid GSTIN</p>
@@ -528,7 +528,7 @@ const SuppliersPage = () => {
                 placeholder="Search vendor name, contact person, phone, GSTIN, city..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-slate-50/50"
+                className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50"
               />
               {search && (
                 <button
@@ -545,7 +545,7 @@ const SuppliersPage = () => {
               <select
                 value={termsFilter}
                 onChange={(e) => setTermsFilter(e.target.value)}
-                className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="all">All Terms</option>
                 {PAYMENT_TERMS_OPTIONS.map((term) => (
@@ -559,7 +559,7 @@ const SuppliersPage = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="all">All Status</option>
                 <option value="active">Active Only</option>
@@ -572,7 +572,7 @@ const SuppliersPage = () => {
         {/* ── Content: Loading / Empty / Responsive Views ── */}
         {loading ? (
           <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
-            <Loader2 className="h-8 w-8 animate-spin text-teal-600 mx-auto mb-3" />
+            <Loader2 className="h-8 w-8 animate-spin text-blue-600 mx-auto mb-3" />
             <p className="text-sm font-medium text-slate-600">Loading suppliers directory...</p>
           </div>
         ) : suppliers.length === 0 ? (
@@ -588,7 +588,7 @@ const SuppliersPage = () => {
             </p>
             <button
               onClick={handleOpenCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-teal-700 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-blue-700 transition"
             >
               <Plus className="h-4 w-4" />
               Add First Supplier
@@ -638,14 +638,14 @@ const SuppliersPage = () => {
                     <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50/70 p-2.5 rounded-lg border border-slate-100">
                       <a
                         href={`tel:${supplier.phone}`}
-                        className="flex items-center gap-1.5 truncate text-slate-700 hover:text-teal-600"
+                        className="flex items-center gap-1.5 truncate text-slate-700 hover:text-blue-700"
                       >
                         <Phone className="h-3.5 w-3.5 text-slate-400 flex-shrink-0" />
                         <span className="truncate">{supplier.phone}</span>
                       </a>
                       {supplier.gstin ? (
                         <div className="flex items-center gap-1 truncate text-slate-700">
-                          <span className="font-semibold text-[10px] text-purple-700 bg-purple-100 px-1 rounded">
+                          <span className="font-semibold text-[10px] text-slate-900 bg-blue-100 px-1 rounded">
                             GST
                           </span>
                           <span className="truncate font-mono text-[11px]">{supplier.gstin}</span>
@@ -676,7 +676,7 @@ const SuppliersPage = () => {
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`text-sm font-bold ${
-                              isPayable ? 'text-amber-700' : 'text-emerald-700'
+                              isPayable ? 'text-slate-800' : 'text-blue-700'
                             }`}
                           >
                             {formatINR(bal)}
@@ -684,8 +684,8 @@ const SuppliersPage = () => {
                           <span
                             className={`px-1.5 py-0.2 text-[10px] font-semibold rounded ${
                               isPayable
-                                ? 'bg-amber-100 text-amber-800'
-                                : 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-slate-100 text-slate-800'
+                                : 'bg-blue-100 text-blue-800'
                             }`}
                           >
                             {isPayable ? 'Cr (Payable)' : 'Dr (Advance)'}
@@ -696,7 +696,7 @@ const SuppliersPage = () => {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleOpenLedger(supplier)}
-                          className="px-2.5 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-semibold flex items-center gap-1 transition"
+                          className="px-2.5 py-1.5 bg-blue-600 text-white hover:bg-blue-700 rounded-lg text-xs font-semibold flex items-center gap-1 shadow-xs transition"
                         >
                           <BookOpen className="h-3.5 w-3.5" />
                           <span>Ledger</span>
@@ -767,7 +767,7 @@ const SuppliersPage = () => {
                               <div className="flex items-center gap-3 text-slate-500 whitespace-nowrap">
                                 <a
                                   href={`tel:${supplier.phone}`}
-                                  className="hover:text-teal-600 flex items-center gap-1"
+                                  className="hover:text-blue-700 flex items-center gap-1"
                                 >
                                   <Phone className="h-3 w-3" />
                                   <span>{supplier.phone}</span>
@@ -775,7 +775,7 @@ const SuppliersPage = () => {
                                 {supplier.email && (
                                   <a
                                     href={`mailto:${supplier.email}`}
-                                    className="hover:text-teal-600 flex items-center gap-1"
+                                    className="hover:text-blue-700 flex items-center gap-1"
                                   >
                                     <Mail className="h-3 w-3" />
                                     <span className="truncate max-w-[140px]">{supplier.email}</span>
@@ -789,7 +789,7 @@ const SuppliersPage = () => {
                           <td className="py-3 px-4 align-middle whitespace-nowrap">
                             {supplier.gstin ? (
                               <div className="space-y-0.5">
-                                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-mono text-[11px] font-semibold border border-purple-100 whitespace-nowrap">
+                                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-mono text-[11px] font-semibold border border-blue-100 whitespace-nowrap">
                                   <span>{supplier.gstin}</span>
                                 </div>
                                 {supplier.pan && (
@@ -847,8 +847,8 @@ const SuppliersPage = () => {
                             <span
                               className={`inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded mt-0.5 ${
                                 isPayable
-                                  ? 'bg-amber-100 text-amber-800'
-                                  : 'bg-emerald-100 text-emerald-800'
+                                  ? 'bg-slate-100 text-slate-800'
+                                  : 'bg-blue-100 text-blue-800'
                               }`}
                             >
                               {isPayable ? 'Payable (Cr)' : 'Advance (Dr)'}
@@ -860,7 +860,7 @@ const SuppliersPage = () => {
                             <div className="flex items-center justify-center gap-1.5">
                               <button
                                 onClick={() => handleOpenLedger(supplier)}
-                                className="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg text-xs font-medium transition flex items-center gap-1 shadow-sm"
+                                className="px-2.5 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded-lg text-xs font-semibold transition flex items-center gap-1 shadow-xs"
                                 title="View party statement / Ledger"
                               >
                                 <BookOpen className="h-3.5 w-3.5" />
@@ -901,7 +901,7 @@ const SuppliersPage = () => {
               {/* Modal Header */}
               <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-2 bg-teal-500/20 text-teal-400 rounded-lg flex-shrink-0">
+                  <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg flex-shrink-0">
                     <Receipt className="h-5 w-5" />
                   </div>
                   <div className="min-w-0">
@@ -911,7 +911,7 @@ const SuppliersPage = () => {
                     <p className="text-xs text-slate-400 flex items-center gap-2 truncate">
                       <span>Statement of Account (Party Ledger)</span>
                       <span>•</span>
-                      <span className="text-teal-400">
+                      <span className="text-blue-400">
                         Terms: {ledgerData?.supplier?.paymentTerms || 'Net 30'}
                       </span>
                     </p>
@@ -921,7 +921,7 @@ const SuppliersPage = () => {
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button
                     onClick={handlePrint}
-                    className="p-1.5 sm:px-2.5 sm:py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium transition flex items-center gap-1.5"
+                    className="p-1.5 sm:px-2.5 sm:py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition flex items-center gap-1.5"
                     title="Print ledger statement"
                   >
                     <Printer className="h-4 w-4" />
@@ -940,7 +940,7 @@ const SuppliersPage = () => {
               <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4 sm:space-y-5 bg-slate-50/50">
                 {ledgerLoading ? (
                   <div className="py-16 text-center">
-                    <Loader2 className="h-8 w-8 animate-spin text-teal-600 mx-auto mb-3" />
+                    <Loader2 className="h-8 w-8 animate-spin text-blue-600 mx-auto mb-3" />
                     <p className="text-sm text-slate-600 font-medium">
                       Loading party ledger statement...
                     </p>
@@ -953,16 +953,16 @@ const SuppliersPage = () => {
                       <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-xs space-y-2.5 text-xs text-slate-600">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                           <span className="font-semibold text-slate-800 flex items-center gap-1.5">
-                            <Building2 className="h-4 w-4 text-teal-600" />
+                            <Building2 className="h-4 w-4 text-blue-600" />
                             Vendor & Remittance Profile
                           </span>
                           <button
                             onClick={handleCopyBank}
-                            className="text-[11px] text-teal-700 hover:text-teal-800 font-medium flex items-center gap-1 bg-teal-50 px-2 py-0.5 rounded transition"
+                            className="text-[11px] text-blue-700 hover:text-blue-800 font-medium flex items-center gap-1 bg-blue-50 px-2 py-0.5 rounded transition"
                           >
                             {copiedBank ? (
                               <>
-                                <Check className="h-3 w-3 text-emerald-600" />
+                                <Check className="h-3 w-3 text-blue-700" />
                                 <span>Copied!</span>
                               </>
                             ) : (
@@ -987,7 +987,7 @@ const SuppliersPage = () => {
                             <span className="text-slate-400 block text-[10px] uppercase font-semibold">
                               GSTIN Number
                             </span>
-                            <span className="font-mono text-purple-700 font-semibold">
+                            <span className="font-mono text-slate-900 font-semibold">
                               {ledgerData?.supplier?.gstin || 'Unregistered'}
                             </span>
                           </div>
@@ -1014,7 +1014,7 @@ const SuppliersPage = () => {
                               <span className="text-slate-400 block text-[10px] uppercase font-semibold">
                                 UPI VPA
                               </span>
-                              <span className="font-mono text-teal-700 font-semibold">
+                              <span className="font-mono text-blue-700 font-semibold">
                                 {ledgerData.supplier.bankDetails.upiId}
                               </span>
                             </div>
@@ -1026,7 +1026,7 @@ const SuppliersPage = () => {
                       <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-3">
                         <div className="border-b border-slate-100 pb-2">
                           <span className="font-semibold text-slate-800 text-xs flex items-center gap-1.5">
-                            <IndianRupee className="h-4 w-4 text-indigo-600" />
+                            <IndianRupee className="h-4 w-4 text-blue-600" />
                             Account Position Summary
                           </span>
                         </div>
@@ -1040,19 +1040,19 @@ const SuppliersPage = () => {
                               {formatINR(ledgerData?.summary?.totalCredit)}
                             </span>
                           </div>
-                          <div className="p-2 bg-emerald-50 rounded-lg">
-                            <span className="text-[10px] text-emerald-700 uppercase font-semibold block">
+                          <div className="p-2 bg-blue-50 rounded-lg">
+                            <span className="text-[10px] text-blue-700 uppercase font-semibold block">
                               Total Paid (Dr)
                             </span>
-                            <span className="text-xs sm:text-sm font-bold text-emerald-700">
+                            <span className="text-xs sm:text-sm font-bold text-blue-700">
                               {formatINR(ledgerData?.summary?.totalDebit)}
                             </span>
                           </div>
                           <div
                             className={`p-2 rounded-lg ${
                               ledgerData?.summary?.closingBalanceType === 'payable'
-                                ? 'bg-amber-50 text-amber-800'
-                                : 'bg-emerald-50 text-emerald-800'
+                                ? 'bg-slate-100 text-slate-800'
+                                : 'bg-blue-50 text-blue-800'
                             }`}
                           >
                             <span className="text-[10px] uppercase font-bold block">
@@ -1076,7 +1076,7 @@ const SuppliersPage = () => {
                           </span>
                           <button
                             onClick={() => setShowVoucherForm(!showVoucherForm)}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-medium shadow-xs transition"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium shadow-xs transition"
                           >
                             <Plus className="h-3.5 w-3.5" />
                             <span>{showVoucherForm ? 'Cancel Entry' : 'Record Payment / Bill'}</span>
@@ -1089,11 +1089,11 @@ const SuppliersPage = () => {
                     {showVoucherForm && (
                       <form
                         onSubmit={handleSaveVoucher}
-                        className="bg-white p-4 sm:p-5 rounded-xl border-2 border-teal-500/40 shadow-md space-y-4 animate-in fade-in duration-200"
+                        className="bg-white p-4 sm:p-5 rounded-xl border-2 border-blue-500/40 shadow-md space-y-4 animate-in fade-in duration-200"
                       >
                         <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                           <h4 className="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-2">
-                            <Receipt className="h-4 w-4 text-teal-600" />
+                            <Receipt className="h-4 w-4 text-blue-600" />
                             Record Transaction Voucher
                           </h4>
                           <span className="text-[11px] text-slate-500">
@@ -1117,7 +1117,7 @@ const SuppliersPage = () => {
                               onChange={(e) =>
                                 setVoucherForm({ ...voucherForm, voucherType: e.target.value })
                               }
-                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             >
                               <option value="Payment Made">Payment Made (Debit Dr - Reduces Liability)</option>
                               <option value="Purchase Bill">Purchase Bill (Credit Cr - Increases Liability)</option>
@@ -1139,7 +1139,7 @@ const SuppliersPage = () => {
                               onChange={(e) =>
                                 setVoucherForm({ ...voucherForm, amount: e.target.value })
                               }
-                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                               required
                             />
                           </div>
@@ -1154,7 +1154,7 @@ const SuppliersPage = () => {
                               onChange={(e) =>
                                 setVoucherForm({ ...voucherForm, date: e.target.value })
                               }
-                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             />
                           </div>
 
@@ -1167,7 +1167,7 @@ const SuppliersPage = () => {
                               onChange={(e) =>
                                 setVoucherForm({ ...voucherForm, paymentMode: e.target.value })
                               }
-                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             >
                               <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
                               <option value="UPI / QR">UPI / QR</option>
@@ -1188,7 +1188,7 @@ const SuppliersPage = () => {
                               onChange={(e) =>
                                 setVoucherForm({ ...voucherForm, particulars: e.target.value })
                               }
-                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             />
                           </div>
 
@@ -1203,7 +1203,7 @@ const SuppliersPage = () => {
                               onChange={(e) =>
                                 setVoucherForm({ ...voucherForm, reference: e.target.value })
                               }
-                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                              className="w-full px-3 py-1.5 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                             />
                           </div>
 
@@ -1211,7 +1211,7 @@ const SuppliersPage = () => {
                             <button
                               type="submit"
                               disabled={voucherSaving}
-                              className="w-full py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5 disabled:opacity-50"
+                              className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center justify-center gap-1.5 disabled:opacity-50"
                             >
                               {voucherSaving ? (
                                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1244,7 +1244,7 @@ const SuppliersPage = () => {
                               <th className="py-2.5 px-3">Voucher #</th>
                               <th className="py-2.5 px-3">Type</th>
                               <th className="py-2.5 px-3">Particulars</th>
-                              <th className="py-2.5 px-3 text-right text-emerald-700">
+                              <th className="py-2.5 px-3 text-right text-blue-700">
                                 Debit / Paid (₹)
                               </th>
                               <th className="py-2.5 px-3 text-right text-slate-800">
@@ -1273,9 +1273,9 @@ const SuppliersPage = () => {
                                         entry.voucherType === 'Purchase Bill'
                                           ? 'bg-blue-50 text-blue-700'
                                           : entry.voucherType === 'Payment Made'
-                                          ? 'bg-emerald-50 text-emerald-700'
+                                          ? 'bg-blue-50 text-blue-700'
                                           : entry.voucherType === 'Opening Balance'
-                                          ? 'bg-purple-50 text-purple-700'
+                                          ? 'bg-blue-50 text-blue-700'
                                           : 'bg-slate-100 text-slate-700'
                                       }`}
                                     >
@@ -1290,7 +1290,7 @@ const SuppliersPage = () => {
                                       </span>
                                     )}
                                   </td>
-                                  <td className="py-2 px-3 text-right font-medium text-emerald-700">
+                                  <td className="py-2 px-3 text-right font-medium text-blue-700">
                                     {entry.debit > 0 ? formatINR(entry.debit) : '-'}
                                   </td>
                                   <td className="py-2 px-3 text-right font-medium text-slate-800">
@@ -1300,8 +1300,8 @@ const SuppliersPage = () => {
                                     <span
                                       className={
                                         entry.runningBalanceType === 'Cr'
-                                          ? 'text-amber-800'
-                                          : 'text-emerald-800'
+                                          ? 'text-slate-800'
+                                          : 'text-blue-800'
                                       }
                                     >
                                       {entry.runningBalanceDisplay}
@@ -1349,7 +1349,7 @@ const SuppliersPage = () => {
               {/* Header */}
               <div className="px-4 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-teal-500/20 text-teal-400 rounded-lg">
+                  <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
                     <Truck className="h-5 w-5" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold">
@@ -1368,7 +1368,7 @@ const SuppliersPage = () => {
               <form onSubmit={handleSubmitSupplier} className="overflow-y-auto flex-1 p-4 sm:p-6 space-y-4">
                 {/* Section 1: Basic Information */}
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 flex items-center gap-1.5">
                     <Building className="h-3.5 w-3.5" />
                     Vendor Identity & Contact
                   </h4>
@@ -1412,7 +1412,7 @@ const SuppliersPage = () => {
 
                 {/* Section 2: GST & Tax Defaults */}
                 <div className="pt-2 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 flex items-center gap-1.5">
                     <Shield className="h-3.5 w-3.5" />
                     GSTIN & Tax Details
                   </h4>
@@ -1445,7 +1445,7 @@ const SuppliersPage = () => {
 
                 {/* Section 3: Remittance Bank Account */}
                 <div className="pt-2 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 flex items-center gap-1.5">
                     <CreditCard className="h-3.5 w-3.5" />
                     Remittance Bank Details (For Payments)
                   </h4>
@@ -1505,7 +1505,7 @@ const SuppliersPage = () => {
 
                 {/* Section 4: Terms & Opening Balance */}
                 <div className="pt-2 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5" />
                     Payment Terms & Opening Balance
                   </h4>
@@ -1517,7 +1517,7 @@ const SuppliersPage = () => {
                       <select
                         value={form.paymentTerms}
                         onChange={(e) => setForm({ ...form, paymentTerms: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       >
                         {PAYMENT_TERMS_OPTIONS.map((term) => (
                           <option key={term} value={term}>
@@ -1547,7 +1547,7 @@ const SuppliersPage = () => {
                       <select
                         value={form.balanceType}
                         onChange={(e) => setForm({ ...form, balanceType: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       >
                         <option value="payable">Payable (Cr - We Owe Vendor)</option>
                         <option value="advance">Advance (Dr - Paid in Advance)</option>
@@ -1558,7 +1558,7 @@ const SuppliersPage = () => {
 
                 {/* Section 5: Address */}
                 <div className="pt-2 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5" />
                     Vendor Address
                   </h4>
@@ -1599,7 +1599,7 @@ const SuppliersPage = () => {
                             address: { ...form.address, state: e.target.value },
                           })
                         }
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                       >
                         {INDIAN_STATES.map((s) => (
                           <option key={s.code} value={s.name}>
@@ -1637,7 +1637,7 @@ const SuppliersPage = () => {
                       type="checkbox"
                       checked={form.isActive}
                       onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                      className="rounded border-slate-300 text-teal-600 focus:ring-teal-500 h-4 w-4"
+                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
                     />
                     <span className="text-xs font-medium text-slate-700">Active Vendor</span>
                   </label>
@@ -1655,7 +1655,7 @@ const SuppliersPage = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {saving ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

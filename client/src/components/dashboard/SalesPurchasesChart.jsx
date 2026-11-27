@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
 const weeklyData = [
   { label: 'Mon', sales: 42000, purchases: 28000, invoices: 12 },
@@ -25,11 +25,17 @@ const formatK = (val) => {
   return `₹${val}`
 }
 
-const SalesPurchasesChart = () => {
-  const [period, setPeriod] = useState('weekly')
+const SalesPurchasesChart = ({ weeklyTrend, monthlyTrend, defaultPeriod }) => {
+  const [period, setPeriod] = useState(defaultPeriod || 'weekly')
   const [hoveredIdx, setHoveredIdx] = useState(null)
 
-  const data = period === 'weekly' ? weeklyData : monthlyData
+  useEffect(() => {
+    if (defaultPeriod) setPeriod(defaultPeriod)
+  }, [defaultPeriod])
+
+  const activeWeekly = weeklyTrend && weeklyTrend.length > 0 ? weeklyTrend : weeklyData
+  const activeMonthly = monthlyTrend && monthlyTrend.length > 0 ? monthlyTrend : monthlyData
+  const data = period === 'weekly' ? activeWeekly : activeMonthly
   const maxVal = Math.max(...data.map((d) => Math.max(d.sales, d.purchases))) * 1.15
 
   // Dimensions inside viewBox
@@ -67,7 +73,7 @@ const SalesPurchasesChart = () => {
   const netMargin = totalSales - totalPurchases
 
   return (
-    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full overflow-hidden">
+    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full h-full flex flex-col justify-between overflow-hidden">
       {/* Header with Title and Toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div>
@@ -75,7 +81,7 @@ const SalesPurchasesChart = () => {
             <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
               Sales vs Purchases Trend
             </h3>
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
               Live Flow
             </span>
           </div>
@@ -85,15 +91,15 @@ const SalesPurchasesChart = () => {
         </div>
 
         {/* Period Selector Tabs */}
-        <div className="flex items-center bg-slate-100 p-1 rounded-xl self-start sm:self-auto">
+        <div className="flex items-center bg-slate-100 p-1 rounded-xl self-start sm:self-auto flex-shrink-0">
           <button
             onClick={() => {
               setPeriod('weekly')
               setHoveredIdx(null)
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
               period === 'weekly'
-                ? 'bg-white text-navy-900 shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -104,9 +110,9 @@ const SalesPurchasesChart = () => {
               setPeriod('monthly')
               setHoveredIdx(null)
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
               period === 'monthly'
-                ? 'bg-white text-navy-900 shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -118,33 +124,33 @@ const SalesPurchasesChart = () => {
       {/* KPI mini strip */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4 p-3 rounded-xl bg-slate-50 border border-slate-100 mb-5 text-center">
         <div>
-          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">Total Sales</span>
-          <span className="text-sm sm:text-lg font-bold text-emerald-600">{formatK(totalSales)}</span>
+          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block whitespace-nowrap">Total Sales</span>
+          <span className="text-sm sm:text-lg font-bold text-blue-700 block mt-0.5">{formatK(totalSales)}</span>
         </div>
         <div className="border-x border-slate-200 px-1">
-          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">Total Purchases</span>
-          <span className="text-sm sm:text-lg font-bold text-indigo-600">{formatK(totalPurchases)}</span>
+          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block whitespace-nowrap">Total Purchases</span>
+          <span className="text-sm sm:text-lg font-bold text-slate-700 block mt-0.5">{formatK(totalPurchases)}</span>
         </div>
         <div>
-          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">Gross Margin</span>
-          <span className="text-sm sm:text-lg font-bold text-navy-800">{formatK(netMargin)}</span>
+          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block whitespace-nowrap">Gross Margin</span>
+          <span className="text-sm sm:text-lg font-bold text-blue-900 block mt-0.5">{formatK(netMargin)}</span>
         </div>
       </div>
 
       {/* Chart container */}
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full flex-1 flex flex-col justify-center overflow-visible my-auto">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="w-full h-auto max-h-[260px] sm:max-h-[300px] overflow-visible select-none"
+          className="w-full h-auto max-h-[260px] sm:max-h-[300px] overflow-visible select-none my-auto"
         >
           <defs>
             <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#2563eb" stopOpacity="0.30" />
+              <stop offset="100%" stopColor="#2563eb" stopOpacity="0.0" />
             </linearGradient>
             <linearGradient id="purchasesGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#6366f1" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#64748b" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#64748b" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -183,7 +189,7 @@ const SalesPurchasesChart = () => {
           <path
             d={purchasesPath}
             fill="none"
-            stroke="#6366f1"
+            stroke="#64748b"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -191,7 +197,7 @@ const SalesPurchasesChart = () => {
           <path
             d={salesPath}
             fill="none"
-            stroke="#10b981"
+            stroke="#2563eb"
             strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -225,7 +231,7 @@ const SalesPurchasesChart = () => {
                   cy={sy}
                   r={isHovered ? 6 : 4}
                   fill="#ffffff"
-                  stroke="#10b981"
+                  stroke="#2563eb"
                   strokeWidth={isHovered ? 3 : 2}
                   className="transition-all duration-150 cursor-pointer"
                 />
@@ -235,7 +241,7 @@ const SalesPurchasesChart = () => {
                   cy={py}
                   r={isHovered ? 5 : 3.5}
                   fill="#ffffff"
-                  stroke="#6366f1"
+                  stroke="#64748b"
                   strokeWidth={isHovered ? 2.5 : 2}
                   className="transition-all duration-150 cursor-pointer"
                 />
@@ -246,7 +252,7 @@ const SalesPurchasesChart = () => {
                   y={height - 10}
                   textAnchor="middle"
                   className={`text-[11px] font-medium ${
-                    isHovered ? 'fill-navy-900 font-bold' : 'fill-slate-500'
+                    isHovered ? 'fill-blue-900 font-bold' : 'fill-slate-500'
                   }`}
                 >
                   {point.label}
@@ -271,20 +277,28 @@ const SalesPurchasesChart = () => {
         {/* Hover Tooltip Popup */}
         {hoveredIdx !== null && (
           <div
-            className="absolute top-2 left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-auto bg-slate-900/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-xl shadow-xl text-xs z-20 pointer-events-none border border-slate-700/60"
-            style={{
-              left: `${Math.min(Math.max((getX(hoveredIdx) / width) * 100, 15), 85)}%`,
-            }}
+            className="absolute top-2 bg-slate-900/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-xl shadow-xl text-xs z-20 pointer-events-none border border-slate-700/60 transition-all duration-150 min-w-[150px]"
+            style={
+              hoveredIdx <= 1
+                ? { left: '12px', right: 'auto', transform: 'none' }
+                : hoveredIdx >= data.length - 2
+                ? { right: '12px', left: 'auto', transform: 'none' }
+                : {
+                    left: `${(getX(hoveredIdx) / width) * 100}%`,
+                    right: 'auto',
+                    transform: 'translateX(-50%)',
+                  }
+            }
           >
             <div className="font-semibold text-slate-200 border-b border-slate-700 pb-1 mb-1.5 flex justify-between gap-4">
               <span>{data[hoveredIdx].label}</span>
               <span className="text-slate-400">{data[hoveredIdx].invoices} Invoices</span>
             </div>
-            <div className="flex items-center justify-between gap-4 text-emerald-400 font-medium">
+            <div className="flex items-center justify-between gap-4 text-blue-400 font-medium">
               <span>Sales:</span>
               <span className="font-bold">₹{data[hoveredIdx].sales.toLocaleString('en-IN')}</span>
             </div>
-            <div className="flex items-center justify-between gap-4 text-indigo-300 font-medium">
+            <div className="flex items-center justify-between gap-4 text-slate-300 font-medium">
               <span>Purchases:</span>
               <span className="font-bold">₹{data[hoveredIdx].purchases.toLocaleString('en-IN')}</span>
             </div>
@@ -299,13 +313,13 @@ const SalesPurchasesChart = () => {
       </div>
 
       {/* Legend Footer */}
-      <div className="flex items-center justify-center gap-6 mt-4 pt-3 border-t border-slate-100 flex-wrap text-xs font-medium">
+      <div className="flex items-center justify-center gap-6 mt-auto pt-3 border-t border-slate-100 flex-wrap text-xs font-medium">
         <div className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-emerald-500 shadow-sm" />
+          <span className="h-3 w-3 rounded-full bg-blue-600 shadow-sm" />
           <span className="text-slate-700">Sales Invoices</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-indigo-500 shadow-sm" />
+          <span className="h-3 w-3 rounded-full bg-slate-500 shadow-sm" />
           <span className="text-slate-700">Purchase Bills</span>
         </div>
         <div className="flex items-center gap-2 text-slate-400">

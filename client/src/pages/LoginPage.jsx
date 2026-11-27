@@ -57,9 +57,9 @@ const LoginPage = () => {
   return (
     <AuthLayout>
       <div className="animate-slide-up">
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">Welcome back</h2>
-          <p className="text-slate-500">Sign in to your AccuBooks account</p>
+        <div className="text-center mb-6">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-1.5">Welcome back</h2>
+          <p className="text-sm text-slate-500">Sign in to your AccuBooks account</p>
         </div>
 
         {serverError && (
@@ -88,7 +88,7 @@ const LoginPage = () => {
               </label>
               <Link
                 to="/forgot-password"
-                className="text-sm font-medium text-navy-700 hover:text-navy-900 transition-colors"
+                className="text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
               >
                 Forgot password?
               </Link>

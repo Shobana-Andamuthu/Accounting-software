@@ -101,12 +101,12 @@ const ResetPasswordPage = () => {
   return (
     <AuthLayout>
       <div className="animate-slide-up">
-        <div className="mb-8">
-          <div className="bg-navy-50 w-fit rounded-xl p-3 mb-5">
-            <KeyRound className="h-7 w-7 text-navy-800" />
+        <div className="text-center mb-6">
+          <div className="bg-blue-50 w-fit mx-auto rounded-xl p-3 mb-4">
+            <KeyRound className="h-7 w-7 text-blue-600" />
           </div>
-          <h2 className="text-3xl font-bold text-slate-900 mb-2">Reset your password</h2>
-          <p className="text-slate-500">Enter a strong new password for your account.</p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-1.5">Reset your password</h2>
+          <p className="text-sm text-slate-500">Enter a strong new password for your account.</p>
         </div>
 
         {serverError && (

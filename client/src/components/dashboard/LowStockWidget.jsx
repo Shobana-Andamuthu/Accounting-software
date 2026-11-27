@@ -49,43 +49,46 @@ const lowStockItems = [
   },
 ]
 
-const LowStockWidget = () => {
+const LowStockWidget = ({ items = [] }) => {
+  const displayItems = items && items.length > 0 ? items : lowStockItems
+  const hasAlerts = displayItems.length > 0
+
   return (
-    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full overflow-hidden">
+    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full h-full flex flex-col justify-between overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <div className="h-9 w-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="h-9 w-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+          <div className="min-w-0">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight truncate">
               Low Stock & Reorder Alerts
             </h3>
-            <p className="text-xs text-slate-500">5 items below safety reorder threshold</p>
+            <p className="text-xs text-slate-500 truncate">{displayItems.length} items below safety reorder threshold</p>
           </div>
         </div>
 
-        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1">
-          <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
-          Action Required
+        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1 whitespace-nowrap flex-shrink-0">
+          {hasAlerts && <span className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />}
+          {hasAlerts ? 'Action Required' : 'Adequate Stock'}
         </span>
       </div>
 
       {/* List of items */}
-      <div className="space-y-3.5">
-        {lowStockItems.map((item) => {
+      <div className="space-y-2 flex-1 my-auto">
+        {displayItems.map((item) => {
           const percentage = Math.min(Math.round((item.stock / item.reorderLevel) * 100), 100)
           const isCritical = item.status === 'critical'
 
           return (
             <div
               key={item.id}
-              className="p-3 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-300 transition-colors"
+              className="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-slate-300 transition-colors"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="font-semibold text-xs sm:text-sm text-slate-900 truncate">
                       {item.name}
                     </span>
@@ -93,29 +96,28 @@ const LowStockWidget = () => {
                       {item.sku}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5">
-                    Available:{' '}
-                    <span className={`font-bold ${isCritical ? 'text-rose-600' : 'text-amber-600'}`}>
+                  <div className="text-[11px] text-slate-500">
+                    Stock:{' '}
+                    <span className={`font-bold ${isCritical ? 'text-rose-600' : 'text-slate-800'}`}>
                       {item.stock} {item.unit}
                     </span>{' '}
-                    / Min Reorder: {item.reorderLevel} {item.unit}
+                    / Min: {item.reorderLevel} {item.unit}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-start sm:self-auto flex-shrink-0">
+                <div className="flex items-center gap-1.5 flex-shrink-0">
                   <span
-                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                      isCritical
-                        ? 'bg-rose-100 text-rose-800'
-                        : 'bg-amber-100 text-amber-800'
-                    }`}
+                    className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${isCritical
+                      ? 'bg-rose-100 text-rose-800'
+                      : 'bg-slate-100 text-slate-800'
+                      }`}
                   >
                     {item.status}
                   </span>
 
                   <button
                     onClick={() => alert(`Creating Purchase Order for ${item.name}`)}
-                    className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-navy-800 hover:bg-navy-50 hover:border-navy-300 transition-colors flex items-center gap-1 shadow-sm"
+                    className="text-xs font-semibold px-2 py-0.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors flex items-center gap-1 shadow-xs"
                   >
                     <span>PO</span>
                     <PlusCircle className="h-3 w-3" />
@@ -124,13 +126,12 @@ const LowStockWidget = () => {
               </div>
 
               {/* Progress Bar */}
-              <div className="h-2 w-full bg-slate-200/80 rounded-full overflow-hidden">
+              <div className="h-1.5 w-full bg-slate-200/80 rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    isCritical
-                      ? 'bg-gradient-to-r from-rose-500 to-red-600'
-                      : 'bg-gradient-to-r from-amber-400 to-orange-500'
-                  }`}
+                  className={`h-full rounded-full transition-all duration-500 ${isCritical
+                    ? 'bg-gradient-to-r from-rose-500 to-red-600'
+                    : 'bg-gradient-to-r from-blue-400 to-blue-600'
+                    }`}
                   style={{ width: `${Math.max(percentage, 6)}%` }}
                 />
               </div>
@@ -140,11 +141,11 @@ const LowStockWidget = () => {
       </div>
 
       {/* Footer */}
-      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+      <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <span className="text-slate-400">Inventory Sync: Real-time</span>
         <button
           onClick={() => alert('Opening Full Inventory View')}
-          className="text-navy-700 hover:text-navy-900 font-semibold flex items-center gap-1"
+          className="text-blue-700 hover:text-blue-800 font-semibold flex items-center gap-1"
         >
           <span>View All Inventory</span>
           <ArrowRight className="h-3 w-3" />

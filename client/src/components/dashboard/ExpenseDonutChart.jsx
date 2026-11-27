@@ -2,19 +2,20 @@ import React, { useState } from 'react'
 import { PieChart, DollarSign } from 'lucide-react'
 
 const expenseCategories = [
-  { name: 'Raw Materials', amount: 185000, color: '#3b82f6', pct: 42 },
-  { name: 'Logistics & Freight', amount: 78000, color: '#10b981', pct: 18 },
-  { name: 'Packing & Consumables', amount: 71000, color: '#f59e0b', pct: 16 },
-  { name: 'Utility, Power & Fuel', amount: 62000, color: '#8b5cf6', pct: 14 },
-  { name: 'Office, Tech & Admin', amount: 44000, color: '#ec4899', pct: 10 },
+  { name: 'Raw Materials', amount: 185000, color: '#1d4ed8', pct: 42 },
+  { name: 'Logistics & Freight', amount: 78000, color: '#2563eb', pct: 18 },
+  { name: 'Packing & Consumables', amount: 71000, color: '#3b82f6', pct: 16 },
+  { name: 'Utility, Power & Fuel', amount: 62000, color: '#60a5fa', pct: 14 },
+  { name: 'Office, Tech & Admin', amount: 44000, color: '#94a3b8', pct: 10 },
 ]
 
 const formatINR = (val) => `₹${val.toLocaleString('en-IN')}`
 
-const ExpenseDonutChart = () => {
+const ExpenseDonutChart = ({ categories = [] }) => {
   const [hoveredIdx, setHoveredIdx] = useState(null)
 
-  const totalExpense = expenseCategories.reduce((acc, c) => acc + c.amount, 0)
+  const displayCategories = categories && categories.length > 0 ? categories : expenseCategories
+  const totalExpense = displayCategories.reduce((acc, c) => acc + c.amount, 0)
 
   const size = 160
   const strokeWidth = 20
@@ -24,7 +25,8 @@ const ExpenseDonutChart = () => {
   let accumulatedPercent = 0
 
   return (
-    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full overflow-hidden">
+    <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 p-4 sm:p-6 shadow-sm min-w-0 w-full h-full flex flex-col justify-between overflow-hidden">
+      {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
@@ -34,13 +36,36 @@ const ExpenseDonutChart = () => {
         </div>
         <div className="text-right">
           <span className="text-[11px] text-slate-400 font-medium block">Total Spend</span>
-          <span className="text-sm sm:text-base font-bold text-slate-900">
+          <span className="text-sm sm:text-base font-bold text-blue-700">
             {formatINR(totalExpense)}
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+      {/* KPI Mini Strip */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 mb-4 text-center">
+        <div>
+          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">Top Expense</span>
+          <span className="text-xs sm:text-sm font-bold text-blue-700 truncate block">
+            {displayCategories[0]?.name || 'Raw Materials'} ({displayCategories[0]?.pct || 57}%)
+          </span>
+        </div>
+        <div className="border-x border-slate-200 px-1">
+          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">Categories</span>
+          <span className="text-xs sm:text-sm font-bold text-slate-800 block">
+            {displayCategories.length} Active
+          </span>
+        </div>
+        <div>
+          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">Procurement</span>
+          <span className="text-xs sm:text-sm font-bold text-blue-900 block">
+            {formatINR(totalExpense)}
+          </span>
+        </div>
+      </div>
+
+      {/* Donut and Breakdown Body */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center flex-1 my-auto">
         {/* SVG Donut */}
         <div className="flex flex-col items-center justify-center">
           <div className="relative">
@@ -53,7 +78,7 @@ const ExpenseDonutChart = () => {
                 stroke="#f1f5f9"
                 strokeWidth={strokeWidth}
               />
-              {expenseCategories.map((item, i) => {
+              {displayCategories.map((item, i) => {
                 const strokeDashoffset = circumference - (circumference * item.pct) / 100
                 const rotation = (accumulatedPercent / 100) * 360
                 accumulatedPercent += item.pct
@@ -80,18 +105,18 @@ const ExpenseDonutChart = () => {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
               <span className="text-[11px] text-slate-400 font-medium">
-                {hoveredIdx !== null ? expenseCategories[hoveredIdx].name.split(' ')[0] : 'Total'}
+                {hoveredIdx !== null ? (displayCategories[hoveredIdx]?.name || '').split(' ')[0] : 'Total'}
               </span>
               <span className="text-sm font-bold text-slate-900">
-                {hoveredIdx !== null ? `${expenseCategories[hoveredIdx].pct}%` : '100%'}
+                {hoveredIdx !== null ? `${displayCategories[hoveredIdx]?.pct || 0}%` : '100%'}
               </span>
             </div>
           </div>
         </div>
 
         {/* Legend */}
-        <div className="space-y-2">
-          {expenseCategories.map((item, idx) => {
+        <div className="space-y-1.5">
+          {displayCategories.map((item, idx) => {
             const isHovered = hoveredIdx === idx
             return (
               <div
@@ -99,7 +124,7 @@ const ExpenseDonutChart = () => {
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 className={`flex items-center justify-between p-1.5 px-2.5 rounded-lg text-xs transition-colors cursor-pointer ${
-                  isHovered ? 'bg-slate-100 font-semibold' : 'hover:bg-slate-50'
+                  isHovered ? 'bg-blue-50 font-semibold' : 'hover:bg-slate-50'
                 }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
@@ -117,6 +142,12 @@ const ExpenseDonutChart = () => {
             )
           })}
         </div>
+      </div>
+
+      {/* Footer */}
+      <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span className="text-slate-400">Monthly Expense Distribution</span>
+        <span className="text-blue-700 font-medium">{expenseCategories.length} Categories Tracked</span>
       </div>
     </div>
   )

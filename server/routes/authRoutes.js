@@ -28,8 +28,8 @@ const {
 // POST /api/auth/register (Admin only — public registration disabled)
 router.post('/register', authenticate, authorize('super_admin', 'admin'), registerLimiter, registerValidator, register);
 
-// POST /api/auth/login
-router.post('/login', loginLimiter, loginValidator, login);
+// POST /api/auth/login (Unlimited attempts permitted)
+router.post('/login', loginValidator, login);
 
 // POST /api/auth/logout
 router.post('/logout', authenticate, logout);

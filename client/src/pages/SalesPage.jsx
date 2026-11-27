@@ -312,7 +312,7 @@ const SalesPage = () => {
     const compState = company?.address?.state || 'Tamil Nadu'
     const isInter = cust
       ? cust.billingAddress?.state &&
-        cust.billingAddress.state.toLowerCase() !== compState.toLowerCase()
+      cust.billingAddress.state.toLowerCase() !== compState.toLowerCase()
       : false
 
     setInvoiceForm((prev) => ({
@@ -487,12 +487,12 @@ const SalesPage = () => {
       allocatedInvoices:
         unpaidInvoices.length > 0
           ? [
-              {
-                invoice: unpaidInvoices[0]._id,
-                invoiceNumber: unpaidInvoices[0].invoiceNumber,
-                amountAllocated: unpaidInvoices[0].balanceAmount,
-              },
-            ]
+            {
+              invoice: unpaidInvoices[0]._id,
+              invoiceNumber: unpaidInvoices[0].invoiceNumber,
+              amountAllocated: unpaidInvoices[0].balanceAmount,
+            },
+          ]
           : [],
     }))
   }
@@ -634,119 +634,119 @@ const SalesPage = () => {
         )}
 
         {/* ── Page Header ── */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <div className="p-2 bg-emerald-50 text-emerald-700 rounded-lg">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 bg-blue-50 text-blue-700 rounded-lg flex-shrink-0">
                 <Receipt className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight whitespace-nowrap">
                   Sales & Invoicing
                 </h1>
-                <p className="text-xs sm:text-sm text-slate-500">
+                <p className="text-xs sm:text-sm text-slate-500 truncate">
                   Manage tax invoices, quotations, cash/credit sales, payment receipts, and credit notes
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 flex-nowrap flex-shrink-0 overflow-x-auto pb-1 xl:pb-0">
             <button
               onClick={() => (activeTab === 'receipts' ? fetchReceipts() : fetchSales())}
               disabled={loading}
-              className="p-2 sm:px-3 sm:py-2 bg-white border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 shadow-sm"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
               title="Refresh sales list"
             >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-teal-600' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
             <button
               onClick={() => handleOpenReceipt()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs sm:text-sm font-medium shadow-sm transition active:scale-[0.98]"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
             >
-              <CreditCard className="h-4 w-4" />
+              <CreditCard className="h-3.5 w-3.5" />
               <span>Record Receipt</span>
             </button>
 
             <button
               onClick={handleOpenCreateQuotation}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-medium shadow-sm transition active:scale-[0.98]"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-3.5 w-3.5" />
               <span>New Quotation</span>
             </button>
 
             <button
               onClick={() => handleOpenCreateInvoice('credit')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs sm:text-sm font-medium shadow-sm transition active:scale-[0.98]"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>New Sales Invoice</span>
             </button>
           </div>
         </div>
 
         {/* ── KPI Stat Cards ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {/* Card 1: Total Sales */}
-          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-emerald-50 text-emerald-600 rounded-lg flex-shrink-0">
-              <Receipt className="h-5 w-5" />
+          <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-2.5">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+              <Receipt className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-slate-500 truncate">Total Revenue</p>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 truncate">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total Revenue</p>
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 truncate">
                 {formatINR(stats.totalSales)}
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">
                 {stats.totalInvoicesCount} invoices ({stats.cashSalesCount} Cash, {stats.creditSalesCount} Credit)
               </p>
             </div>
           </div>
 
           {/* Card 2: Received Amount */}
-          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-teal-50 text-teal-600 rounded-lg flex-shrink-0">
-              <ArrowDownLeft className="h-5 w-5" />
+          <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-2.5">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+              <ArrowDownLeft className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-slate-500 truncate">Total Received</p>
-              <h3 className="text-lg sm:text-xl font-bold text-teal-700 truncate">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Total Received</p>
+              <h3 className="text-base sm:text-lg font-bold text-blue-700 truncate">
                 {formatINR(stats.totalReceived)}
               </h3>
-              <p className="text-[11px] text-teal-600 font-medium">Inward settlements</p>
+              <p className="text-[10px] sm:text-[11px] text-blue-600 font-medium truncate">Inward settlements</p>
             </div>
           </div>
 
           {/* Card 3: Receivables (Overdue / Due) */}
-          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-amber-50 text-amber-600 rounded-lg flex-shrink-0">
-              <Clock className="h-5 w-5" />
+          <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-2.5">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+              <Clock className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-slate-500 truncate">Pending Receivables</p>
-              <h3 className="text-lg sm:text-xl font-bold text-amber-700 truncate">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Pending Receivables</p>
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 truncate">
                 {formatINR(stats.totalReceivables)}
               </h3>
-              <p className="text-[11px] text-amber-600 font-medium">
+              <p className="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate">
                 {stats.unpaidInvoicesCount} unpaid invoices
               </p>
             </div>
           </div>
 
           {/* Card 4: Quotations & Estimates */}
-          <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex items-center gap-3">
-            <div className="p-2.5 sm:p-3 bg-blue-50 text-blue-600 rounded-lg flex-shrink-0">
-              <Send className="h-5 w-5" />
+          <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200/80 shadow-xs flex items-center gap-2.5">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+              <Send className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-slate-500 truncate">Active Estimates</p>
-              <h3 className="text-lg sm:text-xl font-bold text-blue-700 truncate">
+              <p className="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Active Estimates</p>
+              <h3 className="text-base sm:text-lg font-bold text-blue-700 truncate">
                 {formatINR(stats.totalQuotationsAmount)}
               </h3>
-              <p className="text-[11px] text-slate-400">{stats.quotationsCount} quotes sent</p>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 truncate">{stats.quotationsCount} quotes sent</p>
             </div>
           </div>
         </div>
@@ -755,11 +755,10 @@ const SalesPage = () => {
         <div className="border-b border-slate-200 flex gap-2 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-semibold">
           <button
             onClick={() => setActiveTab('invoices')}
-            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${
-              activeTab === 'invoices'
-                ? 'border-emerald-600 text-emerald-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'invoices'
+              ? 'border-blue-600 text-blue-700'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
           >
             <Receipt className="h-4 w-4" />
             <span>Sales Invoices</span>
@@ -770,11 +769,10 @@ const SalesPage = () => {
 
           <button
             onClick={() => setActiveTab('quotations')}
-            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${
-              activeTab === 'quotations'
-                ? 'border-emerald-600 text-emerald-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'quotations'
+              ? 'border-blue-600 text-blue-700'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
           >
             <Send className="h-4 w-4" />
             <span>Quotations & Estimates</span>
@@ -785,11 +783,10 @@ const SalesPage = () => {
 
           <button
             onClick={() => setActiveTab('receipts')}
-            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${
-              activeTab === 'receipts'
-                ? 'border-emerald-600 text-emerald-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'receipts'
+              ? 'border-blue-600 text-blue-700'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
           >
             <CreditCard className="h-4 w-4" />
             <span>Customer Receipts</span>
@@ -800,11 +797,10 @@ const SalesPage = () => {
 
           <button
             onClick={() => setActiveTab('credit_notes')}
-            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${
-              activeTab === 'credit_notes'
-                ? 'border-emerald-600 text-emerald-700'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
-            }`}
+            className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'credit_notes'
+              ? 'border-blue-600 text-blue-700'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
           >
             <RotateCcw className="h-4 w-4" />
             <span>Sales Returns & Credit Notes</span>
@@ -825,12 +821,12 @@ const SalesPage = () => {
                   activeTab === 'receipts'
                     ? 'Search receipt #, customer name, UTR / reference...'
                     : activeTab === 'quotations'
-                    ? 'Search quote #, customer name, items...'
-                    : 'Search invoice #, customer name, phone, item name...'
+                      ? 'Search quote #, customer name, items...'
+                      : 'Search invoice #, customer name, phone, item name...'
                 }
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50"
+                className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/50"
               />
               {search && (
                 <button
@@ -847,7 +843,7 @@ const SalesPage = () => {
               <select
                 value={customerFilter}
                 onChange={(e) => setCustomerFilter(e.target.value)}
-                className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="all">All Customers</option>
                 {customers.map((c) => (
@@ -863,7 +859,7 @@ const SalesPage = () => {
                   <select
                     value={saleModeFilter}
                     onChange={(e) => setSaleModeFilter(e.target.value)}
-                    className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="all">Sale Mode: All</option>
                     <option value="credit">Credit Sale Only</option>
@@ -873,7 +869,7 @@ const SalesPage = () => {
                   <select
                     value={paymentFilter}
                     onChange={(e) => setPaymentFilter(e.target.value)}
-                    className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="px-3 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="all">Payment: All</option>
                     <option value="unpaid">Unpaid</option>
@@ -889,7 +885,7 @@ const SalesPage = () => {
         {/* ── Content View ── */}
         {loading ? (
           <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
-            <Loader2 className="h-8 w-8 animate-spin text-emerald-600 mx-auto mb-3" />
+            <Loader2 className="h-8 w-8 animate-spin text-blue-700 mx-auto mb-3" />
             <p className="text-sm font-medium text-slate-600">Loading sales records...</p>
           </div>
         ) : (
@@ -908,7 +904,7 @@ const SalesPage = () => {
                     </p>
                     <button
                       onClick={() => handleOpenCreateInvoice('credit')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-emerald-700 transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs sm:text-sm font-semibold hover:bg-blue-700 transition"
                     >
                       <Plus className="h-4 w-4" />
                       Create First Invoice
@@ -940,29 +936,27 @@ const SalesPage = () => {
 
                             <div className="flex flex-col items-end gap-1 flex-shrink-0">
                               <span
-                                className={`px-2 py-0.5 text-[10px] font-bold uppercase rounded ${
-                                  inv.saleMode === 'cash'
-                                    ? 'bg-emerald-100 text-emerald-800'
-                                    : 'bg-blue-100 text-blue-800'
-                                }`}
+                                className={`px-2 py-0.5 text-[10px] font-bold uppercase rounded ${inv.saleMode === 'cash'
+                                  ? 'bg-blue-100 text-blue-800'
+                                  : 'bg-blue-100 text-blue-800'
+                                  }`}
                               >
                                 {inv.saleMode === 'cash' ? 'Cash Sale' : 'Credit Sale'}
                               </span>
 
                               <span
-                                className={`px-2 py-0.5 text-[11px] font-semibold rounded-md ${
-                                  inv.paymentStatus === 'paid'
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : inv.paymentStatus === 'partially_paid'
+                                className={`px-2 py-0.5 text-[11px] font-semibold rounded-md ${inv.paymentStatus === 'paid'
+                                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                  : inv.paymentStatus === 'partially_paid'
                                     ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                     : 'bg-rose-50 text-rose-700 border border-rose-200'
-                                }`}
+                                  }`}
                               >
                                 {inv.paymentStatus === 'paid'
                                   ? 'Paid'
                                   : inv.paymentStatus === 'partially_paid'
-                                  ? 'Partial'
-                                  : 'Unpaid'}
+                                    ? 'Partial'
+                                    : 'Unpaid'}
                               </span>
                             </div>
                           </div>
@@ -997,9 +991,8 @@ const SalesPage = () => {
                                 Balance Due
                               </span>
                               <span
-                                className={`font-bold ${
-                                  inv.balanceAmount > 0 ? 'text-rose-700' : 'text-emerald-700'
-                                }`}
+                                className={`font-bold ${inv.balanceAmount > 0 ? 'text-rose-700' : 'text-blue-700'
+                                  }`}
                               >
                                 {formatINR(inv.balanceAmount)}
                               </span>
@@ -1009,7 +1002,7 @@ const SalesPage = () => {
                           <div className="flex items-center justify-between pt-1 border-t border-slate-100">
                             <button
                               onClick={() => handleViewDoc(inv)}
-                              className="text-xs text-emerald-700 font-semibold flex items-center gap-1 hover:underline"
+                              className="text-xs text-blue-700 font-semibold flex items-center gap-1 hover:underline"
                             >
                               <Eye className="h-3.5 w-3.5" />
                               <span>View / Print</span>
@@ -1019,14 +1012,14 @@ const SalesPage = () => {
                               {inv.balanceAmount > 0 && (
                                 <button
                                   onClick={() => handleOpenReceipt(inv.customer?._id, inv)}
-                                  className="px-2 py-1 bg-purple-50 text-purple-700 rounded text-xs font-semibold hover:bg-purple-100 transition"
+                                  className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700 transition shadow-xs"
                                 >
                                   Collect
                                 </button>
                               )}
                               <button
                                 onClick={() => handleOpenCreditNote(inv)}
-                                className="px-2 py-1 bg-amber-50 text-amber-700 rounded text-xs font-semibold hover:bg-amber-100 transition"
+                                className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700 transition shadow-xs"
                               >
                                 Return
                               </button>
@@ -1072,7 +1065,7 @@ const SalesPage = () => {
                                   </div>
                                   <div className="text-xs text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
                                     {inv.customerGstin && (
-                                      <span className="font-mono text-[10px] text-purple-700 bg-purple-50 px-1 rounded">
+                                      <span className="font-mono text-[10px] text-blue-700 bg-blue-50 px-1 rounded">
                                         {inv.customerGstin}
                                       </span>
                                     )}
@@ -1082,11 +1075,10 @@ const SalesPage = () => {
 
                                 <td className="py-3.5 px-4 text-center align-middle whitespace-nowrap">
                                   <span
-                                    className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap ${
-                                      inv.saleMode === 'cash'
-                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                        : 'bg-blue-50 text-blue-700 border border-blue-200'
-                                    }`}
+                                    className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold whitespace-nowrap ${inv.saleMode === 'cash'
+                                      ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                      : 'bg-blue-50 text-blue-700 border border-blue-200'
+                                      }`}
                                   >
                                     {inv.saleMode === 'cash' ? 'Cash' : 'Credit'}
                                   </span>
@@ -1109,9 +1101,8 @@ const SalesPage = () => {
 
                                 <td className="py-3.5 px-4 text-right align-middle whitespace-nowrap">
                                   <span
-                                    className={`font-bold ${
-                                      inv.balanceAmount > 0 ? 'text-rose-700' : 'text-emerald-700'
-                                    }`}
+                                    className={`font-bold ${inv.balanceAmount > 0 ? 'text-rose-700' : 'text-blue-700'
+                                      }`}
                                   >
                                     {formatINR(inv.balanceAmount)}
                                   </span>
@@ -1119,19 +1110,18 @@ const SalesPage = () => {
 
                                 <td className="py-3.5 px-4 text-center align-middle whitespace-nowrap">
                                   <span
-                                    className={`inline-block px-2 py-0.5 text-xs font-semibold rounded-full whitespace-nowrap ${
-                                      inv.paymentStatus === 'paid'
-                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                        : inv.paymentStatus === 'partially_paid'
+                                    className={`inline-block px-2 py-0.5 text-xs font-semibold rounded-full whitespace-nowrap ${inv.paymentStatus === 'paid'
+                                      ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                      : inv.paymentStatus === 'partially_paid'
                                         ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                         : 'bg-rose-50 text-rose-700 border border-rose-200'
-                                    }`}
+                                      }`}
                                   >
                                     {inv.paymentStatus === 'paid'
                                       ? 'Paid'
                                       : inv.paymentStatus === 'partially_paid'
-                                      ? 'Partial'
-                                      : 'Unpaid'}
+                                        ? 'Partial'
+                                        : 'Unpaid'}
                                   </span>
                                 </td>
 
@@ -1139,7 +1129,7 @@ const SalesPage = () => {
                                   <div className="flex items-center justify-center gap-1">
                                     <button
                                       onClick={() => handleViewDoc(inv)}
-                                      className="p-1.5 text-slate-500 hover:text-emerald-700 hover:bg-slate-100 rounded"
+                                      className="p-1.5 text-slate-500 hover:text-blue-700 hover:bg-slate-100 rounded"
                                       title="View / Print Tax Invoice"
                                     >
                                       <Eye className="h-4 w-4" />
@@ -1147,7 +1137,7 @@ const SalesPage = () => {
                                     {inv.balanceAmount > 0 && (
                                       <button
                                         onClick={() => handleOpenReceipt(inv.customer?._id, inv)}
-                                        className="px-2 py-1 bg-purple-50 text-purple-700 hover:bg-purple-100 rounded text-xs font-medium"
+                                        className="px-2 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded text-xs font-semibold shadow-xs"
                                         title="Record Payment Receipt"
                                       >
                                         Collect
@@ -1155,7 +1145,7 @@ const SalesPage = () => {
                                     )}
                                     <button
                                       onClick={() => handleOpenCreditNote(inv)}
-                                      className="px-2 py-1 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded text-xs font-medium"
+                                      className="px-2 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded text-xs font-semibold shadow-xs"
                                       title="Issue Credit Note / Return"
                                     >
                                       Return
@@ -1235,13 +1225,12 @@ const SalesPage = () => {
                               </td>
                               <td className="py-3.5 px-4 text-center whitespace-nowrap align-middle">
                                 <span
-                                  className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap ${
-                                    quote.quotationStatus === 'converted'
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                      : quote.quotationStatus === 'accepted'
+                                  className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap ${quote.quotationStatus === 'converted'
+                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                    : quote.quotationStatus === 'accepted'
                                       ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                       : 'bg-slate-100 text-slate-700'
-                                  }`}
+                                    }`}
                                 >
                                   {quote.quotationStatus === 'converted'
                                     ? 'Converted to Invoice'
@@ -1260,7 +1249,7 @@ const SalesPage = () => {
                                   {quote.quotationStatus !== 'converted' && (
                                     <button
                                       onClick={() => handleConvertQuotation(quote)}
-                                      className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-medium flex items-center gap-1 transition"
+                                      className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-medium flex items-center gap-1 transition"
                                       title="Convert this quote to a real Sales Invoice"
                                     >
                                       <Zap className="h-3 w-3" />
@@ -1300,7 +1289,7 @@ const SalesPage = () => {
                     </p>
                     <button
                       onClick={() => handleOpenReceipt()}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-purple-700 transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs sm:text-sm font-semibold hover:bg-blue-700 transition"
                     >
                       <Plus className="h-4 w-4" />
                       Record Receipt
@@ -1318,7 +1307,7 @@ const SalesPage = () => {
                             <th className="py-3.5 px-4 min-w-[180px] whitespace-nowrap">Mode & Reference</th>
                             <th className="py-3.5 px-4 min-w-[160px] whitespace-nowrap">Deposit Account</th>
                             <th className="py-3.5 px-4 text-right whitespace-nowrap">Amount Received (₹)</th>
-                            <th className="py-3.5 px-4 text-center min-w-[150px] whitespace-nowrap">Allocated Invoices</th>
+                            <th className="py-3.5 px-4 min-w-[150px] whitespace-nowrap">Allocated Invoices</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
@@ -1334,7 +1323,7 @@ const SalesPage = () => {
                                 <span className="whitespace-nowrap">{rcpt.customerName}</span>
                               </td>
                               <td className="py-3.5 px-4 align-middle whitespace-nowrap">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-50 text-purple-700 whitespace-nowrap">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-50 text-blue-700 whitespace-nowrap">
                                   {rcpt.paymentMode}
                                 </span>
                                 {rcpt.reference && (
@@ -1346,10 +1335,10 @@ const SalesPage = () => {
                               <td className="py-3.5 px-4 text-slate-700 font-medium whitespace-nowrap align-middle">
                                 {rcpt.depositAccount}
                               </td>
-                              <td className="py-3.5 px-4 text-right font-extrabold text-emerald-700 text-sm whitespace-nowrap align-middle">
+                              <td className="py-3.5 px-4 text-right font-extrabold text-blue-700 text-sm whitespace-nowrap align-middle">
                                 {formatINR(rcpt.amount)}
                               </td>
-                              <td className="py-3.5 px-4 text-center whitespace-nowrap align-middle">
+                              <td className="py-3.5 px-4 whitespace-nowrap align-middle">
                                 {rcpt.allocatedInvoices && rcpt.allocatedInvoices.length > 0 ? (
                                   <span className="text-xs text-slate-600 font-mono whitespace-nowrap">
                                     {rcpt.allocatedInvoices.map((a) => a.invoiceNumber).join(', ')}
@@ -1382,7 +1371,7 @@ const SalesPage = () => {
                     </p>
                     <button
                       onClick={() => handleOpenCreditNote()}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:bg-amber-700 transition"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-xs sm:text-sm font-semibold hover:bg-blue-700 transition"
                     >
                       <Plus className="h-4 w-4" />
                       Issue Credit Note
@@ -1406,7 +1395,7 @@ const SalesPage = () => {
                         <tbody className="divide-y divide-slate-100">
                           {sales.map((cn) => (
                             <tr key={cn._id} className="hover:bg-slate-50/70 transition">
-                              <td className="py-3.5 px-4 font-mono font-bold text-amber-800 whitespace-nowrap align-middle">
+                              <td className="py-3.5 px-4 font-mono font-bold text-blue-800 whitespace-nowrap align-middle">
                                 {cn.invoiceNumber}
                               </td>
                               <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap align-middle">
@@ -1416,21 +1405,21 @@ const SalesPage = () => {
                                 {cn.customerName}
                               </td>
                               <td className="py-3.5 px-4 align-middle whitespace-nowrap">
-                                <span className="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">
+                                <span className="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 whitespace-nowrap">
                                   {cn.returnReason || 'Sales Return'}
                                 </span>
                               </td>
                               <td className="py-3.5 px-4 font-mono text-slate-600 text-xs whitespace-nowrap align-middle">
                                 {cn.originalInvoiceNumber || 'Direct Return'}
                               </td>
-                              <td className="py-3.5 px-4 text-right font-extrabold text-amber-800 text-sm whitespace-nowrap align-middle">
+                              <td className="py-3.5 px-4 text-right font-extrabold text-blue-800 text-sm whitespace-nowrap align-middle">
                                 {formatINR(cn.grandTotal)}
                               </td>
                               <td className="py-3.5 px-4 text-center whitespace-nowrap align-middle">
                                 <div className="flex items-center justify-center gap-2">
                                   <button
                                     onClick={() => handleViewDoc(cn)}
-                                    className="p-1.5 text-slate-500 hover:text-emerald-700"
+                                    className="p-1.5 text-slate-500 hover:text-blue-700"
                                     title="View / Print Credit Note"
                                   >
                                     <Eye className="h-4 w-4" />
@@ -1464,7 +1453,7 @@ const SalesPage = () => {
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
               <div className="px-4 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-emerald-500/20 text-emerald-400 rounded-lg">
+                  <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
                     <Receipt className="h-5 w-5" />
                   </div>
                   <div>
@@ -1490,22 +1479,20 @@ const SalesPage = () => {
                     <button
                       type="button"
                       onClick={() => setInvoiceForm({ ...invoiceForm, saleMode: 'credit' })}
-                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
-                        invoiceForm.saleMode === 'credit'
-                          ? 'bg-blue-600 text-white shadow-sm'
-                          : 'bg-white text-slate-700 hover:bg-slate-50'
-                      }`}
+                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${invoiceForm.saleMode === 'credit'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
                     >
                       Credit Sale (Accounts Receivable)
                     </button>
                     <button
                       type="button"
                       onClick={() => setInvoiceForm({ ...invoiceForm, saleMode: 'cash' })}
-                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
-                        invoiceForm.saleMode === 'cash'
-                          ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'bg-white text-slate-700 hover:bg-slate-50'
-                      }`}
+                      className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${invoiceForm.saleMode === 'cash'
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : 'bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
                     >
                       Cash Sale (Immediate Inward Settlement)
                     </button>
@@ -1522,7 +1509,7 @@ const SalesPage = () => {
                     <select
                       value={invoiceForm.customerId}
                       onChange={(e) => handleInvoiceCustomerChange(e.target.value)}
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                       required
                     >
                       <option value="">-- Choose Customer --</option>
@@ -1546,7 +1533,7 @@ const SalesPage = () => {
                       onChange={(e) =>
                         setInvoiceForm({ ...invoiceForm, invoiceNumber: e.target.value })
                       }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-none shadow-xs font-mono"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
 
@@ -1561,12 +1548,29 @@ const SalesPage = () => {
                       onChange={(e) =>
                         setInvoiceForm({ ...invoiceForm, invoiceDate: e.target.value })
                       }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                       required
                     />
                   </div>
 
-                  {/* Field 4: Payment Terms */}
+                  {/* Field 4: Tax Type / Place of Supply */}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      GST Supply Type
+                    </label>
+                    <select
+                      value={invoiceForm.isInterstate ? 'interstate' : 'intrastate'}
+                      onChange={(e) =>
+                        setInvoiceForm({ ...invoiceForm, isInterstate: e.target.value === 'interstate' })
+                      }
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
+                    >
+                      <option value="intrastate">Intrastate (CGST + SGST)</option>
+                      <option value="interstate">Interstate (IGST Tax)</option>
+                    </select>
+                  </div>
+
+                  {/* Field 5: Payment Terms */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Payment Terms
@@ -1578,11 +1582,11 @@ const SalesPage = () => {
                         setInvoiceForm({ ...invoiceForm, paymentTerms: e.target.value })
                       }
                       placeholder={invoiceForm.saleMode === 'cash' ? 'Immediate / Cash' : 'Net 30 Days'}
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-none shadow-xs"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs"
                     />
                   </div>
 
-                  {/* Field 5: Due Date / Settlement Mode */}
+                  {/* Field 6: Due Date / Settlement Mode */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                       {invoiceForm.saleMode === 'credit' ? 'Due Date' : 'Settlement Mode'}
@@ -1594,7 +1598,7 @@ const SalesPage = () => {
                         onChange={(e) =>
                           setInvoiceForm({ ...invoiceForm, dueDate: e.target.value })
                         }
-                        className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-none shadow-xs font-medium"
+                        className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                       />
                     ) : (
                       <input
@@ -1604,23 +1608,6 @@ const SalesPage = () => {
                         className="w-full h-10 px-3.5 py-2 border border-slate-200 rounded-lg text-xs sm:text-sm bg-slate-100 text-slate-600 cursor-not-allowed font-medium shadow-xs"
                       />
                     )}
-                  </div>
-
-                  {/* Field 6: Tax Type / Place of Supply */}
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      GST Supply Type
-                    </label>
-                    <select
-                      value={invoiceForm.isInterstate ? 'interstate' : 'intrastate'}
-                      onChange={(e) =>
-                        setInvoiceForm({ ...invoiceForm, isInterstate: e.target.value === 'interstate' })
-                      }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 focus:outline-none shadow-xs font-medium"
-                    >
-                      <option value="intrastate">Intrastate (CGST + SGST)</option>
-                      <option value="interstate">Interstate (IGST Tax)</option>
-                    </select>
                   </div>
                 </div>
 
@@ -1633,7 +1620,7 @@ const SalesPage = () => {
                     <button
                       type="button"
                       onClick={handleAddInvoiceItem}
-                      className="text-xs text-emerald-700 hover:text-emerald-800 font-semibold flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-md"
+                      className="text-xs text-white hover:bg-blue-700 font-semibold flex items-center gap-1 bg-blue-600 px-2.5 py-1 rounded-md shadow-xs transition"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Item</span>
@@ -1810,7 +1797,7 @@ const SalesPage = () => {
                         value={invoiceForm.notes}
                         onChange={(e) => setInvoiceForm({ ...invoiceForm, notes: e.target.value })}
                         placeholder="e.g. Thanks for your business. Dispatched via Express Cargo."
-                        className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition shadow-xs"
+                        className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition shadow-xs"
                       />
                     </div>
                     <div>
@@ -1824,7 +1811,7 @@ const SalesPage = () => {
                           setInvoiceForm({ ...invoiceForm, termsConditions: e.target.value })
                         }
                         placeholder="Goods once sold will only be accepted for return within 7 days."
-                        className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition shadow-xs"
+                        className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition shadow-xs"
                       />
                     </div>
                   </div>
@@ -1836,7 +1823,7 @@ const SalesPage = () => {
                     </div>
 
                     {invoiceCalculations.totalDiscount > 0 && (
-                      <div className="flex justify-between text-emerald-600">
+                      <div className="flex justify-between text-blue-700">
                         <span>Trade Discount:</span>
                         <span className="font-medium">
                           - {formatINR(invoiceCalculations.totalDiscount)}
@@ -1864,11 +1851,11 @@ const SalesPage = () => {
 
                     <div className="border-t border-slate-200 pt-2 flex justify-between text-sm font-extrabold text-slate-900">
                       <span>Total Invoice Amount:</span>
-                      <span className="text-emerald-700">{formatINR(invoiceCalculations.grandTotal)}</span>
+                      <span className="text-blue-700">{formatINR(invoiceCalculations.grandTotal)}</span>
                     </div>
 
                     {invoiceForm.saleMode === 'cash' && (
-                      <p className="text-[11px] text-emerald-700 font-semibold pt-1">
+                      <p className="text-[11px] text-blue-700 font-semibold pt-1">
                         * Cash Sale: Full payment will be automatically marked as received into cash/bank.
                       </p>
                     )}
@@ -1887,7 +1874,7 @@ const SalesPage = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
                     <span>Issue Invoice & Update Stock</span>
@@ -1937,7 +1924,7 @@ const SalesPage = () => {
                         const compState = company?.address?.state || 'Tamil Nadu'
                         const isInter = cust
                           ? cust.billingAddress?.state &&
-                            cust.billingAddress.state.toLowerCase() !== compState.toLowerCase()
+                          cust.billingAddress.state.toLowerCase() !== compState.toLowerCase()
                           : false
                         setQuotationForm({
                           ...quotationForm,
@@ -2090,7 +2077,7 @@ const SalesPage = () => {
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
               <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-purple-500/20 text-purple-400 rounded-lg">
+                  <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
                     <CreditCard className="h-5 w-5" />
                   </div>
                   <div>
@@ -2114,7 +2101,7 @@ const SalesPage = () => {
                   <select
                     value={receiptForm.customerId}
                     onChange={(e) => handleReceiptCustomerChange(e.target.value)}
-                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-medium"
+                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                     required
                   >
                     <option value="">-- Choose Customer --</option>
@@ -2138,7 +2125,7 @@ const SalesPage = () => {
                       placeholder="0.00"
                       value={receiptForm.amount}
                       onChange={(e) => setReceiptForm({ ...receiptForm, amount: e.target.value })}
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-bold text-emerald-700"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-bold text-blue-700"
                       required
                     />
                   </div>
@@ -2153,7 +2140,7 @@ const SalesPage = () => {
                       onChange={(e) =>
                         setReceiptForm({ ...receiptForm, paymentDate: e.target.value })
                       }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                       required
                     />
                   </div>
@@ -2169,7 +2156,7 @@ const SalesPage = () => {
                       onChange={(e) =>
                         setReceiptForm({ ...receiptForm, paymentMode: e.target.value })
                       }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                     >
                       <option value="UPI / QR">UPI / QR</option>
                       <option value="Bank Transfer (NEFT/RTGS)">Bank Transfer (NEFT/RTGS)</option>
@@ -2188,7 +2175,7 @@ const SalesPage = () => {
                       placeholder="e.g. UTR-HDFC2611894"
                       value={receiptForm.reference}
                       onChange={(e) => setReceiptForm({ ...receiptForm, reference: e.target.value })}
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs font-mono"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
                 </div>
@@ -2204,7 +2191,7 @@ const SalesPage = () => {
                       setReceiptForm({ ...receiptForm, depositAccount: e.target.value })
                     }
                     placeholder="e.g. HDFC Current Account"
-                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs"
+                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs"
                   />
                 </div>
 
@@ -2217,7 +2204,7 @@ const SalesPage = () => {
                     value={receiptForm.notes}
                     onChange={(e) => setReceiptForm({ ...receiptForm, notes: e.target.value })}
                     placeholder="e.g. Received via PhonePe QR / Corporate NetBanking"
-                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-purple-500/20 focus:border-purple-600 focus:outline-none shadow-xs"
+                    className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs"
                   />
                 </div>
 
@@ -2232,7 +2219,7 @@ const SalesPage = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
                     <span>Record Receipt</span>
@@ -2251,7 +2238,7 @@ const SalesPage = () => {
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
               <div className="px-5 py-4 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-amber-500/20 text-amber-400 rounded-lg">
+                  <div className="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
                     <RotateCcw className="h-5 w-5" />
                   </div>
                   <div>
@@ -2278,7 +2265,7 @@ const SalesPage = () => {
                     <select
                       value={creditForm.customerId}
                       onChange={(e) => setCreditForm({ ...creditForm, customerId: e.target.value })}
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                       required
                     >
                       <option value="">-- Choose Customer --</option>
@@ -2297,7 +2284,7 @@ const SalesPage = () => {
                     <select
                       value={creditForm.returnReason}
                       onChange={(e) => setCreditForm({ ...creditForm, returnReason: e.target.value })}
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                     >
                       {RETURN_REASONS.map((r) => (
                         <option key={r} value={r}>
@@ -2318,7 +2305,7 @@ const SalesPage = () => {
                       onChange={(e) =>
                         setCreditForm({ ...creditForm, originalInvoiceNumber: e.target.value })
                       }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-mono"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-mono"
                     />
                   </div>
 
@@ -2332,7 +2319,7 @@ const SalesPage = () => {
                       onChange={(e) =>
                         setCreditForm({ ...creditForm, invoiceDate: e.target.value })
                       }
-                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 focus:outline-none shadow-xs font-medium"
+                      className="w-full h-10 px-3.5 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm bg-white text-slate-800 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 focus:outline-none shadow-xs font-medium"
                       required
                     />
                   </div>
@@ -2420,11 +2407,11 @@ const SalesPage = () => {
                   </div>
                 </div>
 
-                <div className="bg-amber-50 p-3.5 rounded-xl border border-amber-200 text-xs flex justify-between items-center">
-                  <span className="font-semibold text-amber-900">
+                <div className="bg-blue-50 p-3.5 rounded-xl border border-blue-200 text-xs flex justify-between items-center">
+                  <span className="font-semibold text-blue-900">
                     Total Credit Note Value to Customer Ledger:
                   </span>
-                  <span className="text-base font-extrabold text-amber-900">
+                  <span className="text-base font-extrabold text-blue-900">
                     {formatINR(creditCalculations.grandTotal)}
                   </span>
                 </div>
@@ -2440,7 +2427,7 @@ const SalesPage = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-sm transition flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
                     <span>Issue Credit Note</span>
@@ -2459,12 +2446,12 @@ const SalesPage = () => {
             <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[94vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
               <div className="px-4 sm:px-6 py-3 bg-slate-900 text-white flex items-center justify-between flex-shrink-0">
                 <span className="text-sm font-bold flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-emerald-400" />
+                  <FileText className="h-4 w-4 text-blue-400" />
                   {activeDoc.saleType === 'quotation'
                     ? 'Quotation / Proforma Estimate'
                     : activeDoc.saleType === 'credit_note'
-                    ? 'Credit Note Document'
-                    : 'Tax Sales Invoice'}
+                      ? 'Credit Note Document'
+                      : 'Tax Sales Invoice'}
                 </span>
 
                 <div className="flex items-center gap-2">
@@ -2508,10 +2495,10 @@ const SalesPage = () => {
                         {activeDoc.saleType === 'quotation'
                           ? 'QUOTATION'
                           : activeDoc.saleType === 'credit_note'
-                          ? 'CREDIT NOTE'
-                          : activeDoc.saleMode === 'cash'
-                          ? 'CASH TAX INVOICE'
-                          : 'TAX SALES INVOICE'}
+                            ? 'CREDIT NOTE'
+                            : activeDoc.saleMode === 'cash'
+                              ? 'CASH TAX INVOICE'
+                              : 'TAX SALES INVOICE'}
                       </span>
                       <p className="font-mono font-bold text-sm text-slate-900 mt-1">
                         {activeDoc.invoiceNumber}
