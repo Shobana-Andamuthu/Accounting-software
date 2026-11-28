@@ -438,15 +438,6 @@ const SuppliersPage = () => {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={fetchSuppliers}
-              disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition active:scale-[0.98]"
-              title="Refresh supplier list"
-            >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
-            <button
               onClick={handleOpenCreate}
               className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-semibold shadow-xs transition active:scale-[0.98]"
             >
@@ -703,14 +694,14 @@ const SuppliersPage = () => {
                         </button>
                         <button
                           onClick={() => handleOpenEdit(supplier)}
-                          className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-md transition"
+                          className="p-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 rounded-lg transition shadow-2xs"
                           title="Edit supplier"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeleteSupplier(supplier)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition"
+                          className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                           title="Delete supplier"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -868,14 +859,14 @@ const SuppliersPage = () => {
                               </button>
                               <button
                                 onClick={() => handleOpenEdit(supplier)}
-                                className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-md transition"
+                                className="p-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 rounded-lg transition shadow-2xs"
                                 title="Edit supplier details"
                               >
                                 <Edit2 className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 onClick={() => handleDeleteSupplier(supplier)}
-                                className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-md transition"
+                                className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                                 title="Delete supplier"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />

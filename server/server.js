@@ -18,6 +18,8 @@ const supplierRoutes = require('./routes/supplierRoutes');
 const purchaseRoutes = require('./routes/purchaseRoutes');
 const saleRoutes = require('./routes/saleRoutes');
 const inventoryRoutes = require('./routes/inventoryRoutes');
+const expenseRoutes = require('./routes/expenseRoutes');
+const bankingRoutes = require('./routes/bankingRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -80,6 +82,8 @@ app.use('/api/suppliers', supplierRoutes);
 app.use('/api/purchases', purchaseRoutes);
 app.use('/api/sales', saleRoutes);
 app.use('/api/inventory', inventoryRoutes);
+app.use('/api/expenses', expenseRoutes);
+app.use('/api/banking', bankingRoutes);
 
 // ── 404 handler ───────────────────────────────────────────────────────────────
 app.use((req, res) => {

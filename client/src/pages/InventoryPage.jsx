@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Boxes,
   Plus,
@@ -68,7 +69,22 @@ const ADJUSTMENT_REASONS = [
 
 const InventoryPage = () => {
   // Navigation tabs: 'stock' | 'movements' | 'adjustments' | 'transfers' | 'valuation'
-  const [activeTab, setActiveTab] = useState('stock')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabParam = searchParams.get('tab')
+  const validTabs = useMemo(() => ['stock', 'movements', 'adjustments', 'transfers', 'valuation'], [])
+  const initialTab = tabParam && validTabs.includes(tabParam) ? tabParam : 'stock'
+  const [activeTab, setActiveTab] = useState(initialTab)
+
+  useEffect(() => {
+    if (tabParam && validTabs.includes(tabParam) && tabParam !== activeTab) {
+      setActiveTab(tabParam)
+    }
+  }, [tabParam, activeTab, validTabs])
+
+  const handleTabChange = (newTab) => {
+    setActiveTab(newTab)
+    setSearchParams({ tab: newTab })
+  }
 
   // Data states
   const [loading, setLoading] = useState(true)
@@ -672,16 +688,6 @@ const InventoryPage = () => {
 
           <div className="flex items-center gap-1.5 flex-nowrap flex-shrink-0 overflow-x-auto pb-1 xl:pb-0">
             <button
-              onClick={() => fetchData(true)}
-              disabled={refreshing}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
-              title="Refresh Inventory"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
-
-            <button
               onClick={() => handleOpenOpeningStock()}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
             >
@@ -787,7 +793,7 @@ const InventoryPage = () => {
             ══════════════════════════════════════════════════════════════ */}
         <div className="flex items-center gap-2 border-b border-slate-200 overflow-x-auto pb-1 text-xs sm:text-sm font-semibold">
           <button
-            onClick={() => setActiveTab('stock')}
+            onClick={() => handleTabChange('stock')}
             className={`px-3.5 py-2.5 rounded-t-lg transition whitespace-nowrap flex items-center gap-2 border-b-2 ${activeTab === 'stock'
               ? 'border-blue-600 text-blue-700 bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -798,7 +804,7 @@ const InventoryPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('movements')}
+            onClick={() => handleTabChange('movements')}
             className={`px-3.5 py-2.5 rounded-t-lg transition whitespace-nowrap flex items-center gap-2 border-b-2 ${activeTab === 'movements'
               ? 'border-blue-600 text-blue-700 bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -809,7 +815,7 @@ const InventoryPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('adjustments')}
+            onClick={() => handleTabChange('adjustments')}
             className={`px-3.5 py-2.5 rounded-t-lg transition whitespace-nowrap flex items-center gap-2 border-b-2 ${activeTab === 'adjustments'
               ? 'border-blue-600 text-blue-700 bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -820,7 +826,7 @@ const InventoryPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('transfers')}
+            onClick={() => handleTabChange('transfers')}
             className={`px-3.5 py-2.5 rounded-t-lg transition whitespace-nowrap flex items-center gap-2 border-b-2 ${activeTab === 'transfers'
               ? 'border-blue-600 text-blue-700 bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -831,7 +837,7 @@ const InventoryPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('valuation')}
+            onClick={() => handleTabChange('valuation')}
             className={`px-3.5 py-2.5 rounded-t-lg transition whitespace-nowrap flex items-center gap-2 border-b-2 ${activeTab === 'valuation'
               ? 'border-blue-600 text-blue-700 bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'

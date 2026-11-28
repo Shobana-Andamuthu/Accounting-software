@@ -92,6 +92,7 @@ const CustomersPage = () => {
   const [editingId, setEditingId] = useState(null)
   const [form, setForm] = useState(emptyCustomerForm)
   const [formErrors, setFormErrors] = useState({})
+  const [modalError, setModalError] = useState(null)
   const [saving, setSaving] = useState(false)
 
   // Ledger Statement Modal
@@ -112,14 +113,19 @@ const CustomersPage = () => {
   })
   const [voucherSaving, setVoucherSaving] = useState(false)
 
-  const [alertMsg, setAlertMsg] = useState(null)
+  // Floating Toast Alert
+  const [toast, setToast] = useState(null)
+  const showToast = (message, type = 'success') => {
+    setToast({ message, type })
+    setTimeout(() => setToast(null), 4000)
+  }
 
   // Fetch customers
   const fetchCustomers = useCallback(async () => {
     try {
       setLoading(true)
       const params = {}
-      if (search) params.search = search
+      if (search.trim()) params.search = search.trim()
       if (statusFilter !== 'all') params.status = statusFilter
 
       const res = await customerService.getCustomers(params)
@@ -131,7 +137,7 @@ const CustomersPage = () => {
       }
     } catch (err) {
       console.error('Failed to load customers:', err)
-      setAlertMsg({ type: 'error', text: 'Failed to load customers.' })
+      showToast('Failed to load customers.', 'error')
     } finally {
       setLoading(false)
     }
@@ -147,8 +153,25 @@ const CustomersPage = () => {
   // Open Add Customer
   const handleOpenAdd = () => {
     setEditingId(null)
-    setForm(emptyCustomerForm)
+    setForm({
+      name: '',
+      phone: '',
+      email: '',
+      gstin: '',
+      creditLimit: 0,
+      openingBalance: 0,
+      balanceType: 'receivable',
+      isActive: true,
+      notes: '',
+      billingAddress: {
+        street: '',
+        city: '',
+        state: 'Tamil Nadu',
+        pincode: '',
+      },
+    })
     setFormErrors({})
+    setModalError(null)
     setModalOpen(true)
   }
 
@@ -173,6 +196,7 @@ const CustomersPage = () => {
       },
     })
     setFormErrors({})
+    setModalError(null)
     setModalOpen(true)
   }
 
@@ -183,16 +207,16 @@ const CustomersPage = () => {
     }
     try {
       await customerService.deleteCustomer(id)
-      setAlertMsg({ type: 'success', text: `Customer "${name}" deleted successfully.` })
+      showToast(`Customer "${name}" deleted successfully.`)
       fetchCustomers()
     } catch (err) {
-      setAlertMsg({ type: 'error', text: 'Failed to delete customer.' })
+      showToast('Failed to delete customer.', 'error')
     }
   }
 
   // Auto-detect State from GSTIN
   const handleGstinChange = (e) => {
-    const val = e.target.value.toUpperCase()
+    const val = e.target.value.toUpperCase().replace(/\s+/g, '')
     setForm((prev) => {
       const updated = { ...prev, gstin: val }
       if (val.length >= 2) {
@@ -204,15 +228,50 @@ const CustomersPage = () => {
       }
       return updated
     })
+    // Clear GSTIN error if typed
+    if (formErrors.gstin) {
+      setFormErrors((prev) => ({ ...prev, gstin: undefined }))
+    }
   }
 
   // Validate Customer Form
   const validateCustomer = () => {
     const errs = {}
-    if (!form.name.trim()) errs.name = 'Customer name is required'
-    if (!form.phone.trim()) errs.phone = 'Phone number is required'
+    const trimmedName = form.name?.trim() || ''
+    const trimmedPhone = form.phone?.trim() || ''
+    const trimmedEmail = form.email?.trim() || ''
+    const trimmedGstin = form.gstin?.trim()?.toUpperCase() || ''
+
+    if (!trimmedName) {
+      errs.name = 'Customer / Business name is required'
+    } else if (trimmedName.length < 2) {
+      errs.name = 'Customer name must be at least 2 characters'
+    }
+
+    if (!trimmedPhone) {
+      errs.phone = 'Phone number is required'
+    } else if (!/^\+?[\d\s\-().]{7,20}$/.test(trimmedPhone)) {
+      errs.phone = 'Please provide a valid phone number (7 to 20 digits)'
+    }
+
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errs.email = 'Please provide a valid email address (e.g. name@company.com)'
+    }
+
+    if (trimmedGstin) {
+      const gstinRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/
+      if (!gstinRegex.test(trimmedGstin)) {
+        errs.gstin = 'Invalid GSTIN format (15 characters, e.g. 33AABCA5678F1ZQ). Leave blank if unregistered.'
+      }
+    }
+
     setFormErrors(errs)
-    return Object.keys(errs).length === 0
+    if (Object.keys(errs).length > 0) {
+      setModalError('Please fix the errors highlighted below before saving.')
+      return false
+    }
+    setModalError(null)
+    return true
   }
 
   // Save Customer (Create / Update)
@@ -222,27 +281,51 @@ const CustomersPage = () => {
 
     try {
       setSaving(true)
+      setModalError(null)
+
       const payload = {
-        ...form,
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email?.trim() || '',
+        gstin: form.gstin?.trim() ? form.gstin.trim().toUpperCase() : '',
         creditLimit: Number(form.creditLimit || 0),
         openingBalance: Number(form.openingBalance || 0),
+        balanceType: form.balanceType || 'receivable',
+        isActive: form.isActive !== undefined ? form.isActive : true,
+        notes: form.notes?.trim() || '',
+        billingAddress: {
+          street: form.billingAddress?.street?.trim() || '',
+          city: form.billingAddress?.city?.trim() || '',
+          state: form.billingAddress?.state || 'Tamil Nadu',
+          pincode: form.billingAddress?.pincode?.trim() || '',
+        },
       }
 
       if (editingId) {
         await customerService.updateCustomer(editingId, payload)
-        setAlertMsg({ type: 'success', text: `Customer "${form.name}" updated successfully.` })
+        showToast(`Customer "${payload.name}" updated successfully.`)
       } else {
         await customerService.createCustomer(payload)
-        setAlertMsg({ type: 'success', text: `Customer "${form.name}" added successfully.` })
+        showToast(`Customer "${payload.name}" registered successfully.`)
       }
 
       setModalOpen(false)
       fetchCustomers()
     } catch (err) {
-      setAlertMsg({
-        type: 'error',
-        text: err?.response?.data?.message || 'Failed to save customer.',
-      })
+      console.error('Failed to save customer:', err)
+      const serverErrors = {}
+      let msg = err?.response?.data?.message || 'Failed to save customer.'
+
+      if (err?.response?.data?.errors && Array.isArray(err.response.data.errors)) {
+        err.response.data.errors.forEach((e) => {
+          serverErrors[e.field] = e.message
+        })
+        msg = err.response.data.errors.map((e) => e.message).join('. ')
+      }
+
+      setFormErrors((prev) => ({ ...prev, ...serverErrors }))
+      setModalError(msg)
+      showToast(msg, 'error')
     } finally {
       setSaving(false)
     }
@@ -272,7 +355,7 @@ const CustomersPage = () => {
       }
     } catch (err) {
       console.error('Failed to load ledger:', err)
-      setAlertMsg({ type: 'error', text: 'Failed to retrieve ledger statement.' })
+      showToast('Failed to retrieve ledger statement.', 'error')
     } finally {
       setLedgerLoading(false)
     }
@@ -282,7 +365,7 @@ const CustomersPage = () => {
   const handleSaveVoucher = async (e) => {
     e.preventDefault()
     if (!voucherForm.amount || Number(voucherForm.amount) <= 0) {
-      alert('Please enter a valid amount')
+      showToast('Please enter a valid amount greater than 0', 'error')
       return
     }
 
@@ -309,10 +392,10 @@ const CustomersPage = () => {
         setLedgerData(res.data.data)
       }
       setShowAddVoucher(false)
-      setAlertMsg({ type: 'success', text: 'Voucher posted to customer ledger successfully.' })
+      showToast('Voucher posted to customer ledger successfully.')
       fetchCustomers() // Update overall receivables
     } catch (err) {
-      alert('Failed to post voucher to ledger')
+      showToast('Failed to post voucher to ledger.', 'error')
     } finally {
       setVoucherSaving(false)
     }
@@ -355,10 +438,14 @@ const CustomersPage = () => {
           </div>
         </div>
 
-        {/* Feedback Alert */}
-        {alertMsg && (
-          <div className="animate-slide-up">
-            <Alert type={alertMsg.type} message={alertMsg.text} onClose={() => setAlertMsg(null)} />
+        {/* Floating Toast Notification */}
+        {toast && (
+          <div className="fixed top-4 right-4 z-[9999] max-w-sm w-full animate-in fade-in slide-in-from-top-2 shadow-lg">
+            <Alert
+              type={toast.type === 'error' ? 'error' : 'success'}
+              message={toast.message}
+              onClose={() => setToast(null)}
+            />
           </div>
         )}
 
@@ -603,7 +690,7 @@ const CustomersPage = () => {
 
                             <button
                               onClick={() => handleOpenEdit(c)}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-navy-800 hover:bg-slate-100 transition-colors"
+                              className="p-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 rounded-lg transition shadow-2xs"
                               title="Edit Customer"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
@@ -611,7 +698,7 @@ const CustomersPage = () => {
 
                             <button
                               onClick={() => handleDeleteCustomer(c._id, c.name)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                               title="Delete Customer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -654,13 +741,13 @@ const CustomersPage = () => {
                       <div className="flex items-center gap-1 flex-shrink-0">
                         <button
                           onClick={() => handleOpenEdit(c)}
-                          className="p-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-slate-200"
+                          className="p-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 rounded-lg transition shadow-2xs"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeleteCustomer(c._id, c.name)}
-                          className="p-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100"
+                          className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -1033,13 +1120,24 @@ const CustomersPage = () => {
 
               {/* Form Body */}
               <form onSubmit={handleSaveCustomer} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                {/* Modal Error Alert */}
+                {modalError && (
+                  <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5 animate-in fade-in">
+                    <AlertTriangle className="h-4 w-4 text-red-600 flex-shrink-0 mt-0.5" />
+                    <div className="flex-1 font-medium">{modalError}</div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div className="sm:col-span-2">
                     <FormField
                       label="Customer / Business Name *"
                       name="name"
                       value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      onChange={(e) => {
+                        setForm({ ...form, name: e.target.value })
+                        if (formErrors.name) setFormErrors((prev) => ({ ...prev, name: undefined }))
+                      }}
                       placeholder="e.g. Sunrise Garments Pvt Ltd"
                       error={formErrors.name}
                       required
@@ -1050,7 +1148,10 @@ const CustomersPage = () => {
                     label="Phone / Mobile *"
                     name="phone"
                     value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    onChange={(e) => {
+                      setForm({ ...form, phone: e.target.value })
+                      if (formErrors.phone) setFormErrors((prev) => ({ ...prev, phone: undefined }))
+                    }}
                     placeholder="+91 98401 23456"
                     error={formErrors.phone}
                     required
@@ -1061,13 +1162,18 @@ const CustomersPage = () => {
                     name="email"
                     type="email"
                     value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    onChange={(e) => {
+                      setForm({ ...form, email: e.target.value })
+                      if (formErrors.email) setFormErrors((prev) => ({ ...prev, email: undefined }))
+                    }}
                     placeholder="accounts@client.com"
+                    error={formErrors.email}
                   />
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                      GST Identification Number (GSTIN)
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                      <span>GST Identification Number (GSTIN)</span>
+                      <span className="text-[11px] font-normal text-slate-400">Optional for unregistered buyers</span>
                     </label>
                     <input
                       type="text"
@@ -1075,11 +1181,17 @@ const CustomersPage = () => {
                       onChange={handleGstinChange}
                       placeholder="33AAACA1234F1Z5"
                       maxLength={15}
-                      className="input-field font-mono text-sm uppercase"
+                      className={`input-field font-mono text-sm uppercase ${
+                        formErrors.gstin ? 'border-red-500 focus:border-red-500 ring-1 ring-red-500/20' : ''
+                      }`}
                     />
-                    <span className="text-[11px] text-slate-400 mt-0.5 block">
-                      Auto-detects State from first 2 digits (e.g. 33 for Tamil Nadu, 29 for Karnataka).
-                    </span>
+                    {formErrors.gstin ? (
+                      <p className="text-red-500 text-xs mt-1 font-medium">{formErrors.gstin}</p>
+                    ) : (
+                      <span className="text-[11px] text-slate-400 mt-0.5 block">
+                        Auto-detects State from first 2 digits (e.g. 33 for Tamil Nadu, 29 for Karnataka).
+                      </span>
+                    )}
                   </div>
                 </div>
 

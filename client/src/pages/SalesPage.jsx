@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Receipt,
   Plus,
@@ -115,8 +116,25 @@ const emptyCreditNoteForm = {
 }
 
 const SalesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tabParam = searchParams.get('tab')
+  const validTabs = ['invoices', 'quotations', 'receipts', 'credit_notes']
+  const initialTab = validTabs.includes(tabParam) ? tabParam : 'invoices'
+
   // Tabs: 'invoices' | 'quotations' | 'receipts' | 'credit_notes'
-  const [activeTab, setActiveTab] = useState('invoices')
+  const [activeTab, setActiveTab] = useState(initialTab)
+
+  // Sync tab with URL parameter changes (e.g., clicking sidebar submenus or browser back/forward)
+  useEffect(() => {
+    if (tabParam && validTabs.includes(tabParam) && tabParam !== activeTab) {
+      setActiveTab(tabParam)
+    }
+  }, [tabParam])
+
+  const handleTabChange = (newTab) => {
+    setActiveTab(newTab)
+    setSearchParams({ tab: newTab })
+  }
 
   // Master lists
   const [sales, setSales] = useState([])
@@ -419,7 +437,7 @@ const SalesPage = () => {
       await saleService.createSale({ ...quotationForm, saleType: 'quotation' })
       showToast('Quotation estimate saved successfully.')
       setQuotationModalOpen(false)
-      setActiveTab('quotations')
+      handleTabChange('quotations')
       fetchSales()
     } catch (err) {
       showToast(err.response?.data?.message || 'Failed to create quotation.', 'error')
@@ -440,7 +458,7 @@ const SalesPage = () => {
     try {
       await saleService.convertQuotationToInvoice(quote._id)
       showToast(`Quotation ${quote.invoiceNumber} converted to Sales Invoice!`)
-      setActiveTab('invoices')
+      handleTabChange('invoices')
       fetchSales()
     } catch (err) {
       showToast(err.response?.data?.message || 'Failed to convert quotation.', 'error')
@@ -566,7 +584,7 @@ const SalesPage = () => {
       await saleService.createCreditNote(creditForm)
       showToast('Credit note issued, goods restored to inventory, and ledger adjusted.')
       setCreditModalOpen(false)
-      setActiveTab('credit_notes')
+      handleTabChange('credit_notes')
       fetchSales()
     } catch (err) {
       showToast(err.response?.data?.message || 'Failed to create credit note.', 'error')
@@ -652,16 +670,6 @@ const SalesPage = () => {
           </div>
 
           <div className="flex items-center gap-1.5 flex-nowrap flex-shrink-0 overflow-x-auto pb-1 xl:pb-0">
-            <button
-              onClick={() => (activeTab === 'receipts' ? fetchReceipts() : fetchSales())}
-              disabled={loading}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
-              title="Refresh sales list"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
-
             <button
               onClick={() => handleOpenReceipt()}
               className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition active:scale-[0.98] whitespace-nowrap flex-shrink-0"
@@ -754,7 +762,7 @@ const SalesPage = () => {
         {/* ── Sub-Navigation Tabs ── */}
         <div className="border-b border-slate-200 flex gap-2 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-semibold">
           <button
-            onClick={() => setActiveTab('invoices')}
+            onClick={() => handleTabChange('invoices')}
             className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'invoices'
               ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -768,7 +776,7 @@ const SalesPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('quotations')}
+            onClick={() => handleTabChange('quotations')}
             className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'quotations'
               ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -782,7 +790,7 @@ const SalesPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('receipts')}
+            onClick={() => handleTabChange('receipts')}
             className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'receipts'
               ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -796,7 +804,7 @@ const SalesPage = () => {
           </button>
 
           <button
-            onClick={() => setActiveTab('credit_notes')}
+            onClick={() => handleTabChange('credit_notes')}
             className={`pb-3 px-1 border-b-2 transition whitespace-nowrap flex items-center gap-2 ${activeTab === 'credit_notes'
               ? 'border-blue-600 text-blue-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -1002,32 +1010,34 @@ const SalesPage = () => {
                           <div className="flex items-center justify-between pt-1 border-t border-slate-100">
                             <button
                               onClick={() => handleViewDoc(inv)}
-                              className="text-xs text-blue-700 font-semibold flex items-center gap-1 hover:underline"
+                              className="px-2.5 py-1 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg font-semibold flex items-center gap-1 transition shadow-2xs"
                             >
                               <Eye className="h-3.5 w-3.5" />
-                              <span>View / Print</span>
+                              <span>View</span>
                             </button>
 
                             <div className="flex items-center gap-1.5">
+                              <button
+                                onClick={() => handleDeleteSale(inv)}
+                                className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition shadow-2xs"
+                                title="Delete Invoice"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
                               {inv.balanceAmount > 0 && (
                                 <button
                                   onClick={() => handleOpenReceipt(inv.customer?._id, inv)}
-                                  className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700 transition shadow-xs"
+                                  className="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition shadow-2xs"
                                 >
                                   Collect
                                 </button>
                               )}
                               <button
                                 onClick={() => handleOpenCreditNote(inv)}
-                                className="px-2 py-1 bg-blue-600 text-white rounded text-xs font-semibold hover:bg-blue-700 transition shadow-xs"
+                                className="px-2.5 py-1 bg-amber-500 text-white rounded-lg text-xs font-semibold hover:bg-amber-600 transition shadow-2xs flex items-center gap-1"
                               >
-                                Return
-                              </button>
-                              <button
-                                onClick={() => handleDeleteSale(inv)}
-                                className="p-1 text-slate-400 hover:text-rose-600"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
+                                <RotateCcw className="h-3 w-3" />
+                                <span>Return</span>
                               </button>
                             </div>
                           </div>
@@ -1049,7 +1059,7 @@ const SalesPage = () => {
                               <th className="py-3.5 px-4 text-right whitespace-nowrap">Total (₹)</th>
                               <th className="py-3.5 px-4 text-right whitespace-nowrap">Balance Due</th>
                               <th className="py-3.5 px-4 text-center whitespace-nowrap">Status</th>
-                              <th className="py-3.5 px-4 text-center w-36 whitespace-nowrap">Actions</th>
+                              <th className="py-3.5 px-4 text-center min-w-[150px] whitespace-nowrap">Actions</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-slate-100">
@@ -1126,18 +1136,25 @@ const SalesPage = () => {
                                 </td>
 
                                 <td className="py-3.5 px-4 text-center align-middle whitespace-nowrap">
-                                  <div className="flex items-center justify-center gap-1">
+                                  <div className="flex items-center justify-center gap-1.5">
                                     <button
                                       onClick={() => handleViewDoc(inv)}
-                                      className="p-1.5 text-slate-500 hover:text-blue-700 hover:bg-slate-100 rounded"
+                                      className="p-1.5 text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-800 border border-blue-200 rounded-lg transition shadow-2xs"
                                       title="View / Print Tax Invoice"
                                     >
                                       <Eye className="h-4 w-4" />
                                     </button>
+                                    <button
+                                      onClick={() => handleDeleteSale(inv)}
+                                      className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
+                                      title="Delete Invoice"
+                                    >
+                                      <Trash2 className="h-4 w-4" />
+                                    </button>
                                     {inv.balanceAmount > 0 && (
                                       <button
                                         onClick={() => handleOpenReceipt(inv.customer?._id, inv)}
-                                        className="px-2 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded text-xs font-semibold shadow-xs"
+                                        className="px-2.5 py-1 bg-emerald-600 text-white hover:bg-emerald-700 rounded-lg text-xs font-semibold shadow-2xs transition active:scale-95"
                                         title="Record Payment Receipt"
                                       >
                                         Collect
@@ -1145,17 +1162,11 @@ const SalesPage = () => {
                                     )}
                                     <button
                                       onClick={() => handleOpenCreditNote(inv)}
-                                      className="px-2 py-1 bg-blue-600 text-white hover:bg-blue-700 rounded text-xs font-semibold shadow-xs"
-                                      title="Issue Credit Note / Return"
+                                      className="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-xs font-semibold shadow-2xs transition active:scale-95 flex items-center gap-1"
+                                      title="Issue Credit Note / Sales Return"
                                     >
-                                      Return
-                                    </button>
-                                    <button
-                                      onClick={() => handleDeleteSale(inv)}
-                                      className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded"
-                                      title="Delete Invoice"
-                                    >
-                                      <Trash2 className="h-4 w-4" />
+                                      <RotateCcw className="h-3 w-3" />
+                                      <span>Return</span>
                                     </button>
                                   </div>
                                 </td>
@@ -1241,28 +1252,28 @@ const SalesPage = () => {
                                 <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleViewDoc(quote)}
-                                    className="p-1.5 text-slate-500 hover:text-blue-700"
+                                    className="p-1.5 text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-800 border border-blue-200 rounded-lg transition shadow-2xs"
                                     title="View / Print Quotation"
                                   >
                                     <Eye className="h-4 w-4" />
                                   </button>
+                                  <button
+                                    onClick={() => handleDeleteSale(quote)}
+                                    className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
+                                    title="Delete Quote"
+                                  >
+                                    <Trash2 className="h-4 w-4" />
+                                  </button>
                                   {quote.quotationStatus !== 'converted' && (
                                     <button
                                       onClick={() => handleConvertQuotation(quote)}
-                                      className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-medium flex items-center gap-1 transition"
+                                      className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition shadow-2xs active:scale-95"
                                       title="Convert this quote to a real Sales Invoice"
                                     >
                                       <Zap className="h-3 w-3" />
                                       <span>Convert</span>
                                     </button>
                                   )}
-                                  <button
-                                    onClick={() => handleDeleteSale(quote)}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600"
-                                    title="Delete Quote"
-                                  >
-                                    <Trash2 className="h-4 w-4" />
-                                  </button>
                                 </div>
                               </td>
                             </tr>
@@ -1416,17 +1427,17 @@ const SalesPage = () => {
                                 {formatINR(cn.grandTotal)}
                               </td>
                               <td className="py-3.5 px-4 text-center whitespace-nowrap align-middle">
-                                <div className="flex items-center justify-center gap-2">
+                                <div className="flex items-center justify-center gap-1.5">
                                   <button
                                     onClick={() => handleViewDoc(cn)}
-                                    className="p-1.5 text-slate-500 hover:text-blue-700"
+                                    className="p-1.5 text-blue-600 bg-blue-50 hover:bg-blue-100 hover:text-blue-800 border border-blue-200 rounded-lg transition shadow-2xs"
                                     title="View / Print Credit Note"
                                   >
                                     <Eye className="h-4 w-4" />
                                   </button>
                                   <button
                                     onClick={() => handleDeleteSale(cn)}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600"
+                                    className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                                     title="Delete Credit Note"
                                   >
                                     <Trash2 className="h-4 w-4" />

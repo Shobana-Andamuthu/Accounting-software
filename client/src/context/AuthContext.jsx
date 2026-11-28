@@ -16,7 +16,8 @@ export const AuthProvider = ({ children }) => {
     const checkAuth = async () => {
       try {
         const { data } = await authService.getMe()
-        setUser(data.user || data)
+        const currentUser = data?.data?.user || data?.user || data
+        setUser(currentUser)
       } catch {
         setUser(null)
       } finally {
@@ -28,14 +29,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = useCallback(async (email, password) => {
     const { data } = await authService.login({ email, password })
-    const loggedInUser = data.user || data
+    const loggedInUser = data?.data?.user || data?.user || data
     setUser(loggedInUser)
     return loggedInUser
   }, [])
 
   const register = useCallback(async (formData) => {
     const { data } = await authService.register(formData)
-    const registeredUser = data.user || data
+    const registeredUser = data?.data?.user || data?.user || data
     setUser(registeredUser)
     return registeredUser
   }, [])
@@ -53,7 +54,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateProfile = useCallback(async (profileData) => {
     const { data } = await authService.updateProfile(profileData)
-    const updatedUser = data.user || data
+    const updatedUser = data?.data?.user || data?.user || data
     setUser(updatedUser)
     return updatedUser
   }, [])

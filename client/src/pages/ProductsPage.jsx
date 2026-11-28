@@ -559,14 +559,14 @@ const ProductsPage = () => {
                           <div className="flex items-center justify-center gap-1.5">
                             <button
                               onClick={() => handleOpenEdit(item)}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-navy-800 hover:bg-slate-100 transition-colors"
+                              className="p-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 rounded-lg transition shadow-2xs"
                               title="Edit item"
                             >
                               <Edit2 className="h-3.5 w-3.5" />
                             </button>
                             <button
                               onClick={() => handleDelete(item._id, item.name)}
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                              className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                               title="Delete item"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -619,13 +619,13 @@ const ProductsPage = () => {
                       <div className="flex items-center gap-1 flex-shrink-0">
                         <button
                           onClick={() => handleOpenEdit(item)}
-                          className="p-1.5 rounded-lg text-slate-600 bg-slate-100 hover:bg-slate-200"
+                          className="p-1.5 text-amber-600 bg-amber-50 hover:bg-amber-100 hover:text-amber-800 border border-amber-200 rounded-lg transition shadow-2xs"
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(item._id, item.name)}
-                          className="p-1.5 rounded-lg text-rose-600 bg-rose-50 hover:bg-rose-100"
+                          className="p-1.5 text-rose-600 bg-rose-50 hover:bg-rose-100 hover:text-rose-800 border border-rose-200 rounded-lg transition shadow-2xs"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

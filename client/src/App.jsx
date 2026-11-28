@@ -14,6 +14,11 @@ import SuppliersPage from './pages/SuppliersPage'
 import PurchasesPage from './pages/PurchasesPage'
 import SalesPage from './pages/SalesPage'
 import InventoryPage from './pages/InventoryPage'
+import ExpensesPage from './pages/ExpensesPage'
+import CashBankPage from './pages/CashBankPage'
+import AccountingPage from './pages/AccountingPage'
+import GstPage from './pages/GstPage'
+import ReportsPage from './pages/ReportsPage'
 import ProfilePage from './pages/ProfilePage'
 import CompanySetupPage from './pages/CompanySetupPage'
 import ProductsPage from './pages/ProductsPage'
@@ -98,6 +103,46 @@ const App = () => {
           element={
             <ProtectedRoute>
               <InventoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/expenses"
+          element={
+            <ProtectedRoute>
+              <ExpensesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cash-bank"
+          element={
+            <ProtectedRoute>
+              <CashBankPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/accounting"
+          element={
+            <ProtectedRoute>
+              <AccountingPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/gst"
+          element={
+            <ProtectedRoute>
+              <GstPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute>
+              <ReportsPage />
             </ProtectedRoute>
           }
         />
