@@ -173,8 +173,24 @@ const PurchasesPage = () => {
         productService.getProducts({ limit: 100 }),
         companyService.getCompany().catch(() => ({ data: { data: { company: null } } })),
       ])
-      if (supRes.data?.success) setSuppliers(supRes.data.data.suppliers || [])
-      if (prodRes.data?.success) setProducts(prodRes.data.data.products || [])
+      if (supRes.data?.success) {
+        const sups = Array.isArray(supRes.data.data?.suppliers)
+          ? supRes.data.data.suppliers
+          : Array.isArray(supRes.data.data)
+          ? supRes.data.data
+          : []
+        setSuppliers(sups)
+      }
+      if (prodRes.data?.success || prodRes.data?.data) {
+        const prods = Array.isArray(prodRes.data?.data)
+          ? prodRes.data.data
+          : Array.isArray(prodRes.data?.data?.products)
+          ? prodRes.data.data.products
+          : Array.isArray(prodRes.data)
+          ? prodRes.data
+          : []
+        setProducts(prods)
+      }
       if (compRes.data?.success && compRes.data.data?.company) setCompany(compRes.data.data.company)
     } catch (err) {
       console.error('Error loading master data:', err)
@@ -311,7 +327,7 @@ const PurchasesPage = () => {
   }
 
   const handleBillItemProductSelect = (index, prodId) => {
-    const prod = products.find((p) => p._id === prodId)
+    const prod = products.find((p) => String(p._id) === String(prodId))
     setBillForm((prev) => {
       const newItems = [...prev.items]
       if (prod) {
@@ -324,9 +340,39 @@ const PurchasesPage = () => {
           unit: prod.unit || 'pcs',
           rate: prod.buyingPrice || prod.sellingPrice || 0,
           gstRate: prod.gstRate ?? 18,
+          quantity: Number(newItems[index].quantity) > 0 ? newItems[index].quantity : 1,
         }
       } else {
-        newItems[index].product = ''
+        newItems[index] = {
+          ...newItems[index],
+          product: '',
+        }
+      }
+      return { ...prev, items: newItems }
+    })
+  }
+
+  const handleDebitItemProductSelect = (index, prodId) => {
+    const prod = products.find((p) => String(p._id) === String(prodId))
+    setDebitForm((prev) => {
+      const newItems = [...prev.items]
+      if (prod) {
+        newItems[index] = {
+          ...newItems[index],
+          product: prod._id,
+          name: prod.name,
+          sku: prod.sku || '',
+          hsnSac: prod.hsnSac || '',
+          unit: prod.unit || 'pcs',
+          rate: prod.buyingPrice || prod.sellingPrice || 0,
+          gstRate: prod.gstRate ?? 18,
+          quantity: Number(newItems[index].quantity) > 0 ? newItems[index].quantity : 1,
+        }
+      } else {
+        newItems[index] = {
+          ...newItems[index],
+          product: '',
+        }
       }
       return { ...prev, items: newItems }
     })
@@ -1402,20 +1448,18 @@ const PurchasesPage = () => {
                             return (
                               <tr key={idx} className="hover:bg-slate-50/50">
                                 <td className="py-2 px-3">
-                                  {products.length > 0 && (
-                                    <select
-                                      value={item.product || ''}
-                                      onChange={(e) => handleBillItemProductSelect(idx, e.target.value)}
-                                      className="w-full px-2 py-1 mb-1 border border-slate-200 rounded text-xs bg-slate-50 text-slate-700"
-                                    >
-                                      <option value="">-- Choose from Catalog --</option>
-                                      {products.map((p) => (
-                                        <option key={p._id} value={p._id}>
-                                          {p.name} ({p.sku})
-                                        </option>
-                                      ))}
-                                    </select>
-                                  )}
+                                  <select
+                                    value={item.product || ''}
+                                    onChange={(e) => handleBillItemProductSelect(idx, e.target.value)}
+                                    className="w-full px-2 py-1 mb-1 border border-blue-200 rounded text-xs bg-blue-50/50 text-slate-800 font-medium focus:ring-1 focus:ring-blue-500"
+                                  >
+                                    <option value="">-- Choose from Catalog ({products.length} items) --</option>
+                                    {products.map((p) => (
+                                      <option key={p._id} value={p._id}>
+                                        {p.name} {p.sku ? `(${p.sku})` : ''} - Buying: ₹{p.buyingPrice || p.sellingPrice || 0}
+                                      </option>
+                                    ))}
+                                  </select>
                                   <input
                                     type="text"
                                     placeholder="Item name"
@@ -1856,6 +1900,18 @@ const PurchasesPage = () => {
                           <label className="block text-[10px] text-slate-500 uppercase font-semibold mb-0.5">
                             Item Description
                           </label>
+                          <select
+                            value={item.product || ''}
+                            onChange={(e) => handleDebitItemProductSelect(idx, e.target.value)}
+                            className="w-full px-2 py-1 mb-1 border border-blue-200 rounded text-xs bg-blue-50/50 text-slate-800 font-medium"
+                          >
+                            <option value="">-- Choose from Catalog ({products.length} items) --</option>
+                            {products.map((p) => (
+                              <option key={p._id} value={p._id}>
+                                {p.name} {p.sku ? `(${p.sku})` : ''} - ₹{p.buyingPrice || p.sellingPrice || 0}
+                              </option>
+                            ))}
+                          </select>
                           <input
                             type="text"
                             placeholder="Returned item description"

@@ -196,8 +196,24 @@ const SalesPage = () => {
         productService.getProducts({ limit: 100 }),
         companyService.getCompany().catch(() => ({ data: { data: { company: null } } })),
       ])
-      if (custRes.data?.success) setCustomers(custRes.data.data.customers || [])
-      if (prodRes.data?.success) setProducts(prodRes.data.data.products || [])
+      if (custRes.data?.success) {
+        const custs = Array.isArray(custRes.data.data?.customers)
+          ? custRes.data.data.customers
+          : Array.isArray(custRes.data.data)
+          ? custRes.data.data
+          : []
+        setCustomers(custs)
+      }
+      if (prodRes.data?.success || prodRes.data?.data) {
+        const prods = Array.isArray(prodRes.data?.data)
+          ? prodRes.data.data
+          : Array.isArray(prodRes.data?.data?.products)
+          ? prodRes.data.data.products
+          : Array.isArray(prodRes.data)
+          ? prodRes.data
+          : []
+        setProducts(prods)
+      }
       if (compRes.data?.success && compRes.data.data?.company) setCompany(compRes.data.data.company)
     } catch (err) {
       console.error('Error loading master data for sales:', err)
@@ -341,7 +357,7 @@ const SalesPage = () => {
   }
 
   const handleInvoiceItemProductSelect = (index, prodId) => {
-    const prod = products.find((p) => p._id === prodId)
+    const prod = products.find((p) => String(p._id) === String(prodId))
     setInvoiceForm((prev) => {
       const newItems = [...prev.items]
       if (prod) {
@@ -354,9 +370,65 @@ const SalesPage = () => {
           unit: prod.unit || 'pcs',
           rate: prod.sellingPrice || 0,
           gstRate: prod.gstRate ?? 18,
+          quantity: Number(newItems[index].quantity) > 0 ? newItems[index].quantity : 1,
         }
       } else {
-        newItems[index].product = ''
+        newItems[index] = {
+          ...newItems[index],
+          product: '',
+        }
+      }
+      return { ...prev, items: newItems }
+    })
+  }
+
+  const handleQuotationItemProductSelect = (index, prodId) => {
+    const prod = products.find((p) => String(p._id) === String(prodId))
+    setQuotationForm((prev) => {
+      const newItems = [...prev.items]
+      if (prod) {
+        newItems[index] = {
+          ...newItems[index],
+          product: prod._id,
+          name: prod.name,
+          sku: prod.sku || '',
+          hsnSac: prod.hsnSac || '',
+          unit: prod.unit || 'pcs',
+          rate: prod.sellingPrice || 0,
+          gstRate: prod.gstRate ?? 18,
+          quantity: Number(newItems[index].quantity) > 0 ? newItems[index].quantity : 1,
+        }
+      } else {
+        newItems[index] = {
+          ...newItems[index],
+          product: '',
+        }
+      }
+      return { ...prev, items: newItems }
+    })
+  }
+
+  const handleCreditItemProductSelect = (index, prodId) => {
+    const prod = products.find((p) => String(p._id) === String(prodId))
+    setCreditForm((prev) => {
+      const newItems = [...prev.items]
+      if (prod) {
+        newItems[index] = {
+          ...newItems[index],
+          product: prod._id,
+          name: prod.name,
+          sku: prod.sku || '',
+          hsnSac: prod.hsnSac || '',
+          unit: prod.unit || 'pcs',
+          rate: prod.sellingPrice || 0,
+          gstRate: prod.gstRate ?? 18,
+          quantity: Number(newItems[index].quantity) > 0 ? newItems[index].quantity : 1,
+        }
+      } else {
+        newItems[index] = {
+          ...newItems[index],
+          product: '',
+        }
       }
       return { ...prev, items: newItems }
     })
@@ -1665,22 +1737,20 @@ const SalesPage = () => {
                             return (
                               <tr key={idx} className="hover:bg-slate-50/50">
                                 <td className="py-2 px-3">
-                                  {products.length > 0 && (
-                                    <select
-                                      value={item.product || ''}
-                                      onChange={(e) =>
-                                        handleInvoiceItemProductSelect(idx, e.target.value)
-                                      }
-                                      className="w-full px-2 py-1 mb-1 border border-slate-200 rounded text-xs bg-slate-50 text-slate-700"
-                                    >
-                                      <option value="">-- Choose from Catalog --</option>
-                                      {products.map((p) => (
-                                        <option key={p._id} value={p._id}>
-                                          {p.name} (Stock: {p.currentStock})
-                                        </option>
-                                      ))}
-                                    </select>
-                                  )}
+                                  <select
+                                    value={item.product || ''}
+                                    onChange={(e) =>
+                                      handleInvoiceItemProductSelect(idx, e.target.value)
+                                    }
+                                    className="w-full px-2 py-1 mb-1 border border-blue-200 rounded text-xs bg-blue-50/50 text-slate-800 font-medium focus:ring-1 focus:ring-blue-500"
+                                  >
+                                    <option value="">-- Choose from Catalog ({products.length} items) --</option>
+                                    {products.map((p) => (
+                                      <option key={p._id} value={p._id}>
+                                        {p.name} {p.sku ? `(${p.sku})` : ''} - ₹{p.sellingPrice} (Stock: {p.currentStock ?? 0})
+                                      </option>
+                                    ))}
+                                  </select>
                                   <input
                                     type="text"
                                     placeholder="Item description"
@@ -1983,6 +2053,20 @@ const SalesPage = () => {
                         className="grid grid-cols-1 sm:grid-cols-5 gap-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs"
                       >
                         <div className="sm:col-span-2">
+                          <select
+                            value={item.product || ''}
+                            onChange={(e) =>
+                              handleQuotationItemProductSelect(idx, e.target.value)
+                            }
+                            className="w-full px-2 py-1 mb-1 border border-blue-200 rounded text-xs bg-blue-50/50 text-slate-800 font-medium"
+                          >
+                            <option value="">-- Choose from Catalog ({products.length} items) --</option>
+                            {products.map((p) => (
+                              <option key={p._id} value={p._id}>
+                                {p.name} {p.sku ? `(${p.sku})` : ''} - ₹{p.sellingPrice}
+                              </option>
+                            ))}
+                          </select>
                           <input
                             type="text"
                             placeholder="Item description"
@@ -2348,6 +2432,20 @@ const SalesPage = () => {
                         className="grid grid-cols-1 sm:grid-cols-5 gap-2 p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs"
                       >
                         <div className="sm:col-span-2">
+                          <select
+                            value={item.product || ''}
+                            onChange={(e) =>
+                              handleCreditItemProductSelect(idx, e.target.value)
+                            }
+                            className="w-full px-2 py-1 mb-1 border border-blue-200 rounded text-xs bg-blue-50/50 text-slate-800 font-medium"
+                          >
+                            <option value="">-- Choose from Catalog ({products.length} items) --</option>
+                            {products.map((p) => (
+                              <option key={p._id} value={p._id}>
+                                {p.name} {p.sku ? `(${p.sku})` : ''} - ₹{p.sellingPrice}
+                              </option>
+                            ))}
+                          </select>
                           <input
                             type="text"
                             placeholder="Returned item description"
