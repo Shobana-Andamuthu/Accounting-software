@@ -4,19 +4,21 @@ import authService from '../services/authService'
 
 const AuthContext = createContext(null)
 
+const extractUser = (payload) => payload?.data?.user || payload?.user || payload
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
   const navigate = useNavigate()
 
-  const isAuthenticated = Boolean(user)
+  const isAuthenticated = Boolean(user && (user._id || user.email))
 
   // Check auth status on mount
   useEffect(() => {
     const checkAuth = async () => {
       try {
         const { data } = await authService.getMe()
-        setUser(data.user || data)
+        setUser(extractUser(data))
       } catch {
         setUser(null)
       } finally {
@@ -28,14 +30,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = useCallback(async (email, password) => {
     const { data } = await authService.login({ email, password })
-    const loggedInUser = data.user || data
+    const loggedInUser = extractUser(data)
     setUser(loggedInUser)
     return loggedInUser
   }, [])
 
   const register = useCallback(async (formData) => {
     const { data } = await authService.register(formData)
-    const registeredUser = data.user || data
+    const registeredUser = extractUser(data)
     setUser(registeredUser)
     return registeredUser
   }, [])
@@ -53,7 +55,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateProfile = useCallback(async (profileData) => {
     const { data } = await authService.updateProfile(profileData)
-    const updatedUser = data.user || data
+    const updatedUser = extractUser(data)
     setUser(updatedUser)
     return updatedUser
   }, [])

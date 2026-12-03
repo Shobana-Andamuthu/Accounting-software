@@ -51,6 +51,14 @@ const createCustomerValidator = [
     .optional()
     .isIn(['receivable', 'payable']).withMessage('Balance type must be receivable or payable'),
 
+  body('paymentTermsDays')
+    .optional()
+    .isInt({ min: 0 }).withMessage('Payment terms must be 0 or greater'),
+
+  body('company').optional({ values: 'falsy' }).isMongoId().withMessage('Invalid company identifier'),
+  body('ledgerAccount').optional({ values: 'falsy' }).isMongoId().withMessage('Invalid ledger account identifier'),
+  body('defaultTax').optional({ values: 'falsy' }).isMongoId().withMessage('Invalid tax identifier'),
+
   handleValidationErrors,
 ];
 
@@ -88,6 +96,14 @@ const updateCustomerValidator = [
   body('balanceType')
     .optional()
     .isIn(['receivable', 'payable']).withMessage('Balance type must be receivable or payable'),
+
+  body('paymentTermsDays')
+    .optional()
+    .isInt({ min: 0 }).withMessage('Payment terms must be 0 or greater'),
+
+  body('company').optional({ values: 'falsy' }).isMongoId().withMessage('Invalid company identifier'),
+  body('ledgerAccount').optional({ values: 'falsy' }).isMongoId().withMessage('Invalid ledger account identifier'),
+  body('defaultTax').optional({ values: 'falsy' }).isMongoId().withMessage('Invalid tax identifier'),
 
   body('isActive')
     .optional()

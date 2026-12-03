@@ -10,6 +10,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import DashboardPage from './pages/DashboardPage'
 import CustomersPage from './pages/CustomersPage'
+import MastersPage from './pages/MastersPage'
 import ProfilePage from './pages/ProfilePage'
 import UnauthorizedPage from './pages/UnauthorizedPage'
 
@@ -60,6 +61,14 @@ const App = () => {
           element={
             <ProtectedRoute>
               <CustomersPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/masters"
+          element={
+            <ProtectedRoute>
+              <MastersPage />
             </ProtectedRoute>
           }
         />

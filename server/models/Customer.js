@@ -62,6 +62,26 @@ const customerSchema = new mongoose.Schema(
       },
       default: 'receivable',
     },
+    paymentTermsDays: {
+      type: Number,
+      default: 30,
+      min: [0, 'Payment terms cannot be negative'],
+    },
+    company: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Company',
+      default: null,
+    },
+    ledgerAccount: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'ChartAccount',
+      default: null,
+    },
+    defaultTax: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'TaxMaster',
+      default: null,
+    },
     isActive: {
       type: Boolean,
       default: true,
@@ -84,6 +104,10 @@ const customerSchema = new mongoose.Schema(
 );
 
 customerSchema.index({ name: 'text', phone: 'text', gstin: 'text', email: 'text' });
+customerSchema.index(
+  { gstin: 1 },
+  { unique: true, partialFilterExpression: { gstin: { $type: 'string', $gt: '' } } }
+);
 
 const Customer = mongoose.model('Customer', customerSchema);
 

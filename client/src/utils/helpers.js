@@ -5,15 +5,13 @@
 export const getRoleBadgeColor = (role) => {
   switch (role) {
     case 'super_admin':
-      return 'bg-purple-100 text-purple-800 border border-purple-200'
+      return 'bg-navy-800 text-white border border-navy-800'
     case 'admin':
-      return 'bg-red-100 text-red-800 border border-red-200'
+      return 'bg-navy-100 text-navy-900 border border-navy-200'
     case 'accountant':
-      return 'bg-blue-100 text-blue-800 border border-blue-200'
     case 'staff':
-      return 'bg-green-100 text-green-800 border border-green-200'
     default:
-      return 'bg-slate-100 text-slate-700 border border-slate-200'
+      return 'bg-navy-50 text-navy-800 border border-navy-200'
   }
 }
 

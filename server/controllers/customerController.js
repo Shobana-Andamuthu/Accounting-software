@@ -33,7 +33,12 @@ const getCustomers = async (req, res, next) => {
         .sort({ createdAt: -1 })
         .skip(skip)
         .limit(limit)
-        .populate('createdBy', 'name email'),
+        .populate([
+          { path: 'createdBy', select: 'name email' },
+          { path: 'company', select: 'name companyCode' },
+          { path: 'ledgerAccount', select: 'code name' },
+          { path: 'defaultTax', select: 'code name rate' },
+        ]),
       Customer.countDocuments(filter),
       Customer.countDocuments({ isActive: true }),
       Customer.aggregate([
@@ -93,11 +98,15 @@ const createCustomer = async (req, res, next) => {
       creditLimit,
       openingBalance,
       balanceType,
+      paymentTermsDays,
+      company,
+      ledgerAccount,
+      defaultTax,
       isActive,
       notes,
     } = req.body;
 
-    const customer = await Customer.create({
+    const createDoc = {
       name,
       email: email || '',
       phone,
@@ -109,7 +118,13 @@ const createCustomer = async (req, res, next) => {
       isActive: isActive !== undefined ? isActive : true,
       notes: notes || '',
       createdBy: req.user._id,
-    });
+    };
+    if (paymentTermsDays !== undefined) createDoc.paymentTermsDays = paymentTermsDays;
+    if (company) createDoc.company = company;
+    if (ledgerAccount) createDoc.ledgerAccount = ledgerAccount;
+    if (defaultTax) createDoc.defaultTax = defaultTax;
+
+    const customer = await Customer.create(createDoc);
 
     return successResponse(res, 201, 'Customer created successfully.', { customer });
   } catch (error) {
@@ -131,6 +146,10 @@ const updateCustomer = async (req, res, next) => {
       'creditLimit',
       'openingBalance',
       'balanceType',
+      'paymentTermsDays',
+      'company',
+      'ledgerAccount',
+      'defaultTax',
       'isActive',
       'notes',
     ];
@@ -138,7 +157,11 @@ const updateCustomer = async (req, res, next) => {
     const updates = {};
     for (const field of allowedFields) {
       if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
+        if (['company', 'ledgerAccount', 'defaultTax'].includes(field) && req.body[field] === '') {
+          updates[field] = null;
+        } else {
+          updates[field] = req.body[field];
+        }
       }
     }
 
