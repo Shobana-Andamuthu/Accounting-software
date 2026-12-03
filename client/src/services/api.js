@@ -37,7 +37,10 @@ api.interceptors.response.use(
 
     const isAuthEndpoint =
       originalRequest.url?.includes('/auth/login') ||
-      originalRequest.url?.includes('/auth/refresh')
+      originalRequest.url?.includes('/auth/refresh') ||
+      originalRequest.url?.includes('/auth/register') ||
+      originalRequest.url?.includes('/auth/forgot-password') ||
+      originalRequest.url?.includes('/auth/reset-password')
 
     if (
       error.response?.status === 401 &&
@@ -64,8 +67,11 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError)
         isRefreshing = false
-        // Redirect to login on failed refresh
-        window.location.href = '/login'
+        // Redirect to login on failed refresh unless already on an auth/root route
+        const noRedirectRoutes = ['/', '/login', '/forgot-password', '/reset-password', '/register', '/unauthorized']
+        if (!noRedirectRoutes.includes(window.location.pathname)) {
+          window.location.href = '/login'
+        }
         return Promise.reject(refreshError)
       }
     }
