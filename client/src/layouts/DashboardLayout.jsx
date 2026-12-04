@@ -4,6 +4,7 @@ import {
   BookOpen,
   LayoutDashboard,
   FolderKanban,
+  Receipt,
   User,
   LogOut,
   Menu,
@@ -45,6 +46,20 @@ const navItems = [
       { label: 'Banking Management', path: '/masters?tab=banks', tab: 'banks' },
     ],
   },
+  {
+    key: 'sales',
+    label: 'Sales',
+    path: '/sales',
+    icon: Receipt,
+    defaultTab: 'enquiries',
+    subItems: [
+      { label: 'Enquiry Management', path: '/sales?tab=enquiries', tab: 'enquiries' },
+      { label: 'Quotation Management', path: '/sales?tab=quotations', tab: 'quotations' },
+      { label: 'Sales Order Management', path: '/sales?tab=orders', tab: 'orders' },
+      { label: 'Sales Invoice Management', path: '/sales?tab=invoices', tab: 'invoices' },
+      { label: 'Sales Returns Management', path: '/sales?tab=returns', tab: 'returns' },
+    ],
+  },
   { key: 'profile', label: 'Profile', path: '/profile', icon: User },
 ]
 
@@ -55,6 +70,7 @@ const DashboardLayout = ({ children }) => {
   const [expandedMenus, setExpandedMenus] = useState({
     dashboard: location.pathname === '/dashboard',
     masters: location.pathname === '/masters' || location.pathname === '/customers',
+    sales: location.pathname === '/sales',
   })
 
   const initials = getInitials(user?.name || user?.fullName || '')
