@@ -74,6 +74,10 @@ const supplierSchema = new mongoose.Schema(
       default: 0,
       min: [0, 'Opening balance cannot be negative'],
     },
+    outstandingBalance: {
+      type: Number,
+      default: 0,
+    },
     balanceType: {
       type: String,
       enum: {

@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   FolderKanban,
   Receipt,
+  ShoppingBag,
   User,
   LogOut,
   Menu,
@@ -60,6 +61,21 @@ const navItems = [
       { label: 'Sales Returns Management', path: '/sales?tab=returns', tab: 'returns' },
     ],
   },
+  {
+    key: 'purchase',
+    label: 'Purchase',
+    path: '/purchase',
+    icon: ShoppingBag,
+    defaultTab: 'requisitions',
+    subItems: [
+      { label: 'Purchase Requisitions', path: '/purchase?tab=requisitions', tab: 'requisitions' },
+      { label: 'RFQ Management', path: '/purchase?tab=rfqs', tab: 'rfqs' },
+      { label: 'Purchase Orders', path: '/purchase?tab=orders', tab: 'orders' },
+      { label: 'GRN Management', path: '/purchase?tab=grns', tab: 'grns' },
+      { label: 'Purchase Bills', path: '/purchase?tab=bills', tab: 'bills' },
+      { label: 'Purchase Returns', path: '/purchase?tab=returns', tab: 'returns' },
+    ],
+  },
   { key: 'profile', label: 'Profile', path: '/profile', icon: User },
 ]
 
@@ -71,6 +87,7 @@ const DashboardLayout = ({ children }) => {
     dashboard: location.pathname === '/dashboard',
     masters: location.pathname === '/masters' || location.pathname === '/customers',
     sales: location.pathname === '/sales',
+    purchase: location.pathname === '/purchase',
   })
 
   const initials = getInitials(user?.name || user?.fullName || '')
