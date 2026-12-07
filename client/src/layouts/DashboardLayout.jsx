@@ -6,6 +6,7 @@ import {
   FolderKanban,
   Receipt,
   ShoppingBag,
+  Landmark,
   User,
   LogOut,
   Menu,
@@ -76,6 +77,20 @@ const navItems = [
       { label: 'Purchase Returns', path: '/purchase?tab=returns', tab: 'returns' },
     ],
   },
+  {
+    key: 'accounting',
+    label: 'Accounting',
+    path: '/accounting',
+    icon: Landmark,
+    defaultTab: 'journals',
+    subItems: [
+      { label: 'Journal Management', path: '/accounting?tab=journals', tab: 'journals' },
+      { label: 'Payment Management', path: '/accounting?tab=payments', tab: 'payments' },
+      { label: 'Receipt Management', path: '/accounting?tab=receipts', tab: 'receipts' },
+      { label: 'Contra Management', path: '/accounting?tab=contras', tab: 'contras' },
+      { label: 'Ledger Management', path: '/accounting?tab=ledger', tab: 'ledger' },
+    ],
+  },
   { key: 'profile', label: 'Profile', path: '/profile', icon: User },
 ]
 
@@ -88,6 +103,7 @@ const DashboardLayout = ({ children }) => {
     masters: location.pathname === '/masters' || location.pathname === '/customers',
     sales: location.pathname === '/sales',
     purchase: location.pathname === '/purchase',
+    accounting: location.pathname === '/accounting',
   })
 
   const initials = getInitials(user?.name || user?.fullName || '')
