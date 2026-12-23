@@ -15,6 +15,7 @@ const stockMovementSchema = new mongoose.Schema(
     rate: { type: Number, default: 0 },
     totalValue: { type: Number, default: 0 },
     balanceAfter: { type: Number, default: 0 },
+    warehouse: { type: mongoose.Schema.Types.ObjectId, ref: 'Warehouse', default: null },
     location: { type: String, trim: true, default: 'Main Warehouse' },
     fromLocation: { type: String, trim: true, default: '' },
     toLocation: { type: String, trim: true, default: '' },

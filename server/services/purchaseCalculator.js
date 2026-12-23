@@ -189,6 +189,26 @@ const applyPurchaseStockMovement = async ({
       notes,
       createdBy: userId,
     });
+
+    if (process.env.NODE_ENV !== 'test') {
+      try {
+        const { resolveWarehouse } = require('./inventoryService');
+        const WarehouseStock = require('../models/WarehouseStock');
+        const wh = await resolveWarehouse({ locationName: location, userId });
+        if (wh) {
+          await WarehouseStock.findOneAndUpdate(
+            { warehouse: wh._id, product: prod._id },
+            {
+              $inc: { availableQty: round2(direction * qty) },
+              $set: { lastMovementAt: new Date() },
+            },
+            { upsert: true, setDefaultsOnInsert: true }
+          );
+        }
+      } catch (whErr) {
+        console.error('[PurchaseWarehouseSync]', whErr.message);
+      }
+    }
   }
 };
 

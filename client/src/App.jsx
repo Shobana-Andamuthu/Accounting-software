@@ -14,6 +14,8 @@ import MastersPage from './pages/MastersPage'
 import SalesPage from './pages/SalesPage'
 import PurchasePage from './pages/PurchasePage'
 import AccountingPage from './pages/AccountingPage'
+import InventoryPage from './pages/InventoryPage'
+import BankingPage from './pages/BankingPage'
 import ProfilePage from './pages/ProfilePage'
 import UnauthorizedPage from './pages/UnauthorizedPage'
 
@@ -96,6 +98,22 @@ const App = () => {
           element={
             <ProtectedRoute>
               <AccountingPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/inventory"
+          element={
+            <ProtectedRoute>
+              <InventoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/banking"
+          element={
+            <ProtectedRoute>
+              <BankingPage />
             </ProtectedRoute>
           }
         />

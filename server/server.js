@@ -15,6 +15,8 @@ const mastersRoutes = require('./routes/mastersRoutes');
 const salesRoutes = require('./routes/salesRoutes');
 const purchaseRoutes = require('./routes/purchaseRoutes');
 const accountingRoutes = require('./routes/accountingRoutes');
+const inventoryRoutes = require('./routes/inventoryRoutes');
+const bankingRoutes = require('./routes/bankingRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -41,8 +43,8 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 // ── Body parsers ──────────────────────────────────────────────────────────────
-app.use(express.json({ limit: '10kb' }));
-app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(cookieParser());
 
 // ── Health check ──────────────────────────────────────────────────────────────
@@ -64,6 +66,8 @@ app.use('/api/masters', mastersRoutes);
 app.use('/api/sales', salesRoutes);
 app.use('/api/purchase', purchaseRoutes);
 app.use('/api/accounting', accountingRoutes);
+app.use('/api/inventory', inventoryRoutes);
+app.use('/api/banking', bankingRoutes);
 
 // ── 404 handler ───────────────────────────────────────────────────────────────
 app.use((req, res) => {

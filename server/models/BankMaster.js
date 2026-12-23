@@ -11,6 +11,12 @@ const bankMasterSchema = new mongoose.Schema(
       minlength: [2, 'Account name must be at least 2 characters'],
       maxlength: [120, 'Account name must be at most 120 characters'],
     },
+    accountHolderName: {
+      type: String,
+      trim: true,
+      maxlength: [120, 'Account holder name must be at most 120 characters'],
+      default: '',
+    },
     accountKind: {
       type: String,
       enum: {

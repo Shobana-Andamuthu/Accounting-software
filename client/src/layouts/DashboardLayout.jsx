@@ -7,6 +7,8 @@ import {
   Receipt,
   ShoppingBag,
   Landmark,
+  Boxes,
+  Building2,
   User,
   LogOut,
   Menu,
@@ -91,6 +93,32 @@ const navItems = [
       { label: 'Ledger Management', path: '/accounting?tab=ledger', tab: 'ledger' },
     ],
   },
+  {
+    key: 'inventory',
+    label: 'Inventory',
+    path: '/inventory',
+    icon: Boxes,
+    defaultTab: 'stock',
+    subItems: [
+      { label: 'Stock Management', path: '/inventory?tab=stock', tab: 'stock' },
+      { label: 'Warehouse Management', path: '/inventory?tab=warehouses', tab: 'warehouses' },
+      { label: 'Stock Transfers', path: '/inventory?tab=transfers', tab: 'transfers' },
+      { label: 'Stock Adjustments', path: '/inventory?tab=adjustments', tab: 'adjustments' },
+      { label: 'Movement History', path: '/inventory?tab=movements', tab: 'movements' },
+    ],
+  },
+  {
+    key: 'banking',
+    label: 'Banking',
+    path: '/banking',
+    icon: Building2,
+    defaultTab: 'accounts',
+    subItems: [
+      { label: 'Bank Account Management', path: '/banking?tab=accounts', tab: 'accounts' },
+      { label: 'Bank Transactions', path: '/banking?tab=transactions', tab: 'transactions' },
+      { label: 'Bank Reconciliation', path: '/banking?tab=reconciliation', tab: 'reconciliation' },
+    ],
+  },
   { key: 'profile', label: 'Profile', path: '/profile', icon: User },
 ]
 
@@ -104,6 +132,8 @@ const DashboardLayout = ({ children }) => {
     sales: location.pathname === '/sales',
     purchase: location.pathname === '/purchase',
     accounting: location.pathname === '/accounting',
+    inventory: location.pathname === '/inventory',
+    banking: location.pathname === '/banking',
   })
 
   const initials = getInitials(user?.name || user?.fullName || '')

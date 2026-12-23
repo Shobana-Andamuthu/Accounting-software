@@ -761,7 +761,12 @@ const convertOrderToInvoice = async (req, res, next) => {
       createdBy: req.user._id,
     });
 
-    await adjustProductStock(itemsClean, -1);
+    await adjustProductStock(itemsClean, -1, {
+      voucherType: 'sales_invoice',
+      voucherId: invoice._id,
+      voucherNumber: invoice.invoiceNumber,
+      userId: req.user._id,
+    });
 
     order.status = 'Invoiced';
     order.convertedInvoiceId = invoice._id;
@@ -900,7 +905,12 @@ const createInvoice = async (req, res, next) => {
     });
 
     if (!isDraft) {
-      await adjustProductStock(calc.items, -1);
+      await adjustProductStock(calc.items, -1, {
+        voucherType: 'sales_invoice',
+        voucherId: record._id,
+        voucherNumber: invoiceNumber,
+        userId: req.user._id,
+      });
     }
 
     return successResponse(res, 201, `Sales invoice ${invoiceNumber} created.`, { record: serializeSaleDoc(record) });
@@ -933,7 +943,13 @@ const updateInvoice = async (req, res, next) => {
       const wantDraft = String(req.body.status).toLowerCase() === 'draft';
       updates.status = wantDraft ? 'draft' : 'issued';
       if (!wasIssued && !wantDraft && !req.body.items) {
-        await adjustProductStock(existing.items, -1);
+        await adjustProductStock(existing.items, -1, {
+      voucherType: 'sales_return_reversal',
+      voucherId: existing._id,
+      voucherNumber: existing.invoiceNumber,
+      notes: 'Reversed deleted sales return',
+      userId: req.user._id,
+    });
       } else if (wasIssued && wantDraft && !req.body.items) {
         await adjustProductStock(existing.items, +1);
       }
@@ -960,7 +976,12 @@ const issueDraftInvoice = async (req, res, next) => {
     invoice.status = 'issued';
     invoice.paymentStatus = 'unpaid';
     await invoice.save();
-    await adjustProductStock(invoice.items, -1);
+    await adjustProductStock(invoice.items, -1, {
+      voucherType: 'sales_invoice',
+      voucherId: invoice._id,
+      voucherNumber: invoice.invoiceNumber,
+      userId: req.user._id,
+    });
     return successResponse(res, 200, `Invoice ${invoice.invoiceNumber} issued to customer.`, {
       record: serializeSaleDoc(invoice),
     });
@@ -982,7 +1003,13 @@ const deleteInvoice = async (req, res, next) => {
     }
 
     if (String(existing.status || '').toLowerCase() !== 'draft') {
-      await adjustProductStock(existing.items, +1);
+      await adjustProductStock(existing.items, +1, {
+        voucherType: 'sales_invoice_reversal',
+        voucherId: existing._id,
+        voucherNumber: existing.invoiceNumber,
+        notes: 'Restored on deleted sales invoice',
+        userId: req.user._id,
+      });
     }
     if (existing.linkedOrderId) {
       await SalesOrder.findByIdAndUpdate(existing.linkedOrderId, {
@@ -1201,7 +1228,14 @@ const createReturn = async (req, res, next) => {
     });
 
     // Restore stock for returned goods
-    await adjustProductStock(calc.items, +1);
+    await adjustProductStock(calc.items, +1, {
+      voucherType: 'sales_return',
+      voucherId: record._id,
+      voucherNumber: returnNumber,
+      reason: req.body.returnReason,
+      notes: `Returned against ${orig.invoiceNumber}`,
+      userId: req.user._id,
+    });
 
     // If refunded via Bank/Cash, deduct bank balance; otherwise credit against pending invoice balance
     if (refundStatus === 'Refunded' && bankAccountId) {
@@ -1225,7 +1259,13 @@ const deleteReturn = async (req, res, next) => {
     const existing = await Sale.findOne({ _id: req.params.id, saleType: 'credit_note' });
     if (!existing) return errorResponse(res, 404, 'Sales return not found.');
 
-    await adjustProductStock(existing.items, -1);
+    await adjustProductStock(existing.items, -1, {
+      voucherType: 'sales_return_reversal',
+      voucherId: existing._id,
+      voucherNumber: existing.invoiceNumber,
+      notes: 'Reversed deleted sales return',
+      userId: req.user._id,
+    });
     if (existing.refundStatus === 'Refunded' && existing.bankAccount) {
       await adjustBankBalance(existing.bankAccount, existing.grandTotal);
     }
