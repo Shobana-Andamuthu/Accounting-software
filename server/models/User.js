@@ -21,6 +21,13 @@ const userSchema = new mongoose.Schema(
         'Please provide a valid email address',
       ],
     },
+    employeeId: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      maxlength: [32, 'Employee ID cannot exceed 32 characters'],
+      default: '',
+    },
     phone: {
       type: String,
       required: [true, 'Phone number is required'],
@@ -30,19 +37,40 @@ const userSchema = new mongoose.Schema(
         'Please provide a valid phone number',
       ],
     },
+    department: { type: String, trim: true, maxlength: 100, default: '' },
+    designation: { type: String, trim: true, maxlength: 100, default: '' },
+    branch: { type: String, trim: true, maxlength: 100, default: '' },
     password: {
       type: String,
-      required: [true, 'Password is required'],
+      required: [
+        function () {
+          return this.status !== 'Invited';
+        },
+        'Password is required',
+      ],
       minlength: [8, 'Password must be at least 8 characters'],
       select: false,
     },
     role: {
       type: String,
-      enum: {
-        values: ['super_admin', 'admin', 'accountant', 'staff'],
-        message: 'Role must be one of: super_admin, admin, accountant, staff',
-      },
+      trim: true,
+      lowercase: true,
       default: 'staff',
+    },
+    roleRef: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Role',
+      default: null,
+    },
+    baseTier: {
+      type: String,
+      enum: ['super_admin', 'admin', 'accountant', 'staff'],
+      default: 'staff',
+    },
+    status: {
+      type: String,
+      enum: ['Active', 'Inactive', 'Invited', 'Suspended'],
+      default: 'Active',
     },
     isActive: {
       type: Boolean,
@@ -51,6 +79,14 @@ const userSchema = new mongoose.Schema(
     emailVerified: {
       type: Boolean,
       default: false,
+    },
+    lastLoginAt: {
+      type: Date,
+      default: null,
+    },
+    tokenVersion: {
+      type: Number,
+      default: 0,
     },
     refreshTokenHash: {
       type: String,
@@ -67,15 +103,44 @@ const userSchema = new mongoose.Schema(
       default: null,
       select: false,
     },
+    inviteTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    inviteExpires: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+    invitedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
+    invitedAt: {
+      type: Date,
+      default: null,
+    },
+    inviteAcceptedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
   }
 );
 
+userSchema.index(
+  { employeeId: 1 },
+  { unique: true, partialFilterExpression: { employeeId: { $type: 'string', $gt: '' } } }
+);
+userSchema.index({ role: 1, status: 1, department: 1 });
+
 // Pre-save hook: hash password if modified
 userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password') || !this.password) return next();
   try {
     const salt = await bcrypt.genSalt(12);
     this.password = await bcrypt.hash(this.password, salt);
@@ -87,16 +152,14 @@ userSchema.pre('save', async function (next) {
 
 /**
  * Compare a candidate password against the stored hash
- * @param {string} candidatePassword
- * @returns {Promise<boolean>}
  */
 userSchema.methods.comparePassword = async function (candidatePassword) {
+  if (!this.password) return false;
   return bcrypt.compare(candidatePassword, this.password);
 };
 
 /**
- * Return a plain object without sensitive fields
- * @returns {Object}
+ * Return a plain object without sensitive authentication fields
  */
 userSchema.methods.toSafeObject = function () {
   const obj = this.toObject();
@@ -104,6 +167,8 @@ userSchema.methods.toSafeObject = function () {
   delete obj.refreshTokenHash;
   delete obj.passwordResetTokenHash;
   delete obj.passwordResetExpires;
+  delete obj.inviteTokenHash;
+  delete obj.inviteExpires;
   delete obj.__v;
   return obj;
 };

@@ -11,6 +11,8 @@ const {
   resetPassword,
   updateProfile,
   changePassword,
+  verifyInvitationToken,
+  acceptInvitation,
 } = require('../controllers/authController');
 
 const { authenticate } = require('../middleware/auth');
@@ -51,5 +53,11 @@ router.patch('/update-profile', authenticate, updateProfileValidator, updateProf
 
 // PATCH /api/auth/change-password
 router.patch('/change-password', authenticate, changePasswordValidator, changePassword);
+
+// GET /api/auth/invite/:token
+router.get('/invite/:token', verifyInvitationToken);
+
+// POST /api/auth/accept-invite
+router.post('/accept-invite', acceptInvitation);
 
 module.exports = router;

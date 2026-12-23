@@ -9,6 +9,7 @@ const cookieParser = require('cookie-parser');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
+const roleRoutes = require('./routes/roleRoutes');
 const customerRoutes = require('./routes/customerRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const mastersRoutes = require('./routes/mastersRoutes');
@@ -17,6 +18,13 @@ const purchaseRoutes = require('./routes/purchaseRoutes');
 const accountingRoutes = require('./routes/accountingRoutes');
 const inventoryRoutes = require('./routes/inventoryRoutes');
 const bankingRoutes = require('./routes/bankingRoutes');
+const receivablesRoutes = require('./routes/receivablesRoutes');
+const payablesRoutes = require('./routes/payablesRoutes');
+const gstRoutes = require('./routes/gstRoutes');
+const expenseRoutes = require('./routes/expenseRoutes');
+const fixedAssetRoutes = require('./routes/fixedAssetRoutes');
+const budgetCostingRoutes = require('./routes/budgetCostingRoutes');
+const reportsRoutes = require('./routes/reportsRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -43,8 +51,8 @@ if (process.env.NODE_ENV !== 'test') {
 }
 
 // ── Body parsers ──────────────────────────────────────────────────────────────
-app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(express.json({ limit: '6mb' }));
+app.use(express.urlencoded({ extended: true, limit: '6mb' }));
 app.use(cookieParser());
 
 // ── Health check ──────────────────────────────────────────────────────────────
@@ -60,6 +68,7 @@ app.get('/api/health', (req, res) => {
 // ── Routes ────────────────────────────────────────────────────────────────────
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/roles', roleRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/masters', mastersRoutes);
@@ -68,6 +77,13 @@ app.use('/api/purchase', purchaseRoutes);
 app.use('/api/accounting', accountingRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/banking', bankingRoutes);
+app.use('/api/receivables', receivablesRoutes);
+app.use('/api/payables', payablesRoutes);
+app.use('/api/gst', gstRoutes);
+app.use('/api/expenses', expenseRoutes);
+app.use('/api/fixed-assets', fixedAssetRoutes);
+app.use('/api/budgeting', budgetCostingRoutes);
+app.use('/api/reports', reportsRoutes);
 
 // ── 404 handler ───────────────────────────────────────────────────────────────
 app.use((req, res) => {

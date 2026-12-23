@@ -8,26 +8,45 @@ export const getRoleBadgeColor = (role) => {
       return 'bg-navy-800 text-white border border-navy-800'
     case 'admin':
       return 'bg-navy-100 text-navy-900 border border-navy-200'
+    case 'finance_manager':
     case 'accountant':
+      return 'bg-indigo-50 text-indigo-800 border border-indigo-200'
+    case 'sales_manager':
+    case 'sales_executive':
+      return 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+    case 'purchase_manager':
+    case 'purchase_executive':
+      return 'bg-amber-50 text-amber-800 border border-amber-200'
+    case 'hr_manager':
+      return 'bg-purple-50 text-purple-800 border border-purple-200'
+    case 'employee':
     case 'staff':
     default:
-      return 'bg-navy-50 text-navy-800 border border-navy-200'
+      return 'bg-slate-100 text-slate-700 border border-slate-200'
   }
 }
 
 export const getRoleLabel = (role) => {
-  switch (role) {
-    case 'super_admin':
-      return 'Super Admin'
-    case 'admin':
-      return 'Admin'
-    case 'accountant':
-      return 'Accountant'
-    case 'staff':
-      return 'Staff'
-    default:
-      return role ? role.charAt(0).toUpperCase() + role.slice(1) : 'User'
+  const map = {
+    super_admin: 'Super Admin',
+    admin: 'Admin',
+    finance_manager: 'Finance Manager',
+    accountant: 'Accountant',
+    sales_manager: 'Sales Manager',
+    sales_executive: 'Sales Executive',
+    purchase_manager: 'Purchase Manager',
+    purchase_executive: 'Purchase Executive',
+    hr_manager: 'HR Manager',
+    employee: 'Employee',
+    staff: 'Staff',
   }
+  if (map[role]) return map[role]
+  if (!role) return 'User'
+  return role
+    .split(/[_-]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
 }
 
 export const formatDate = (dateStr) => {

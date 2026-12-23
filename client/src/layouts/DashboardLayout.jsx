@@ -9,6 +9,14 @@ import {
   Landmark,
   Boxes,
   Building2,
+  HandCoins,
+  Wallet,
+  FileSpreadsheet,
+  WalletCards,
+  HardDrive,
+  PiggyBank,
+  BarChart3,
+  ShieldCheck,
   User,
   LogOut,
   Menu,
@@ -35,6 +43,7 @@ const navItems = [
   },
   {
     key: 'masters',
+    moduleKey: 'masters',
     label: 'Masters',
     path: '/masters',
     icon: FolderKanban,
@@ -52,6 +61,7 @@ const navItems = [
   },
   {
     key: 'sales',
+    moduleKey: 'sales',
     label: 'Sales',
     path: '/sales',
     icon: Receipt,
@@ -66,6 +76,7 @@ const navItems = [
   },
   {
     key: 'purchase',
+    moduleKey: 'purchase',
     label: 'Purchase',
     path: '/purchase',
     icon: ShoppingBag,
@@ -81,6 +92,7 @@ const navItems = [
   },
   {
     key: 'accounting',
+    moduleKey: 'accounting',
     label: 'Accounting',
     path: '/accounting',
     icon: Landmark,
@@ -95,6 +107,7 @@ const navItems = [
   },
   {
     key: 'inventory',
+    moduleKey: 'inventory',
     label: 'Inventory',
     path: '/inventory',
     icon: Boxes,
@@ -109,6 +122,7 @@ const navItems = [
   },
   {
     key: 'banking',
+    moduleKey: 'banking',
     label: 'Banking',
     path: '/banking',
     icon: Building2,
@@ -119,11 +133,119 @@ const navItems = [
       { label: 'Bank Reconciliation', path: '/banking?tab=reconciliation', tab: 'reconciliation' },
     ],
   },
+  {
+    key: 'receivables',
+    moduleKey: 'receivables',
+    label: 'Receivables',
+    path: '/receivables',
+    icon: HandCoins,
+    defaultTab: 'outstanding',
+    subItems: [
+      { label: 'Customer Outstanding', path: '/receivables?tab=outstanding', tab: 'outstanding' },
+      { label: 'Receivables Ageing', path: '/receivables?tab=ageing', tab: 'ageing' },
+      { label: 'Payment Collections', path: '/receivables?tab=collections', tab: 'collections' },
+      { label: 'Follow-ups & Reminders', path: '/receivables?tab=followups', tab: 'followups' },
+    ],
+  },
+  {
+    key: 'payables',
+    moduleKey: 'payables',
+    label: 'Payables',
+    path: '/payables',
+    icon: Wallet,
+    defaultTab: 'outstanding',
+    subItems: [
+      { label: 'Supplier Outstanding', path: '/payables?tab=outstanding', tab: 'outstanding' },
+      { label: 'Due Payments', path: '/payables?tab=due-payments', tab: 'due-payments' },
+    ],
+  },
+  {
+    key: 'gst',
+    moduleKey: 'gst',
+    label: 'GST & Tax',
+    path: '/gst',
+    icon: FileSpreadsheet,
+    defaultTab: 'gst',
+    subItems: [
+      { label: 'GST Management', path: '/gst?tab=gst', tab: 'gst' },
+      { label: 'E-Invoice', path: '/gst?tab=einvoice', tab: 'einvoice' },
+      { label: 'E-Way Bill', path: '/gst?tab=ewaybill', tab: 'ewaybill' },
+      { label: 'TDS Management', path: '/gst?tab=tds', tab: 'tds' },
+      { label: 'TCS Management', path: '/gst?tab=tcs', tab: 'tcs' },
+    ],
+  },
+  {
+    key: 'expenses',
+    moduleKey: 'expenses',
+    label: 'Expenses',
+    path: '/expenses',
+    icon: WalletCards,
+    defaultTab: 'expenses',
+    subItems: [
+      { label: 'Expenses Management', path: '/expenses?tab=expenses', tab: 'expenses' },
+      { label: 'Reimbursements', path: '/expenses?tab=reimbursements', tab: 'reimbursements' },
+      { label: 'Approvals', path: '/expenses?tab=approvals', tab: 'approvals' },
+    ],
+  },
+  {
+    key: 'fixedAssets',
+    moduleKey: 'fixed_assets',
+    label: 'Fixed Assets',
+    path: '/fixed-assets',
+    icon: HardDrive,
+    defaultTab: 'register',
+    subItems: [
+      { label: 'Asset Register', path: '/fixed-assets?tab=register', tab: 'register' },
+      { label: 'Depreciation', path: '/fixed-assets?tab=depreciation', tab: 'depreciation' },
+      { label: 'Asset Disposal', path: '/fixed-assets?tab=disposal', tab: 'disposal' },
+    ],
+  },
+  {
+    key: 'budgeting',
+    moduleKey: 'budgeting',
+    label: 'Budget & Costing',
+    path: '/budgeting',
+    icon: PiggyBank,
+    defaultTab: 'budgets',
+    subItems: [
+      { label: 'Budgets', path: '/budgeting?tab=budgets', tab: 'budgets' },
+      { label: 'Cost Centres', path: '/budgeting?tab=cost-centres', tab: 'cost-centres' },
+      { label: 'Cost Analysis', path: '/budgeting?tab=analysis', tab: 'analysis' },
+    ],
+  },
+  {
+    key: 'reports',
+    moduleKey: 'reports',
+    label: 'Reports & Analytics',
+    path: '/reports',
+    icon: BarChart3,
+    defaultTab: 'overview',
+    subItems: [
+      { label: 'Analytics Overview', path: '/reports?tab=overview', tab: 'overview' },
+      { label: 'Financial Reports', path: '/reports?tab=financial', tab: 'financial' },
+      { label: 'Sales Reports', path: '/reports?tab=sales', tab: 'sales' },
+      { label: 'Purchase Reports', path: '/reports?tab=purchase', tab: 'purchase' },
+    ],
+  },
+  {
+    key: 'usersRoles',
+    moduleKey: 'users_roles',
+    label: 'User & Role Mgmt',
+    path: '/users-roles',
+    icon: ShieldCheck,
+    defaultTab: 'users',
+    subItems: [
+      { label: 'Users', path: '/users-roles?tab=users', tab: 'users' },
+      { label: 'Roles', path: '/users-roles?tab=roles', tab: 'roles' },
+      { label: 'Permissions', path: '/users-roles?tab=permissions', tab: 'permissions' },
+      { label: 'Access Control', path: '/users-roles?tab=access', tab: 'access' },
+    ],
+  },
   { key: 'profile', label: 'Profile', path: '/profile', icon: User },
 ]
 
 const DashboardLayout = ({ children }) => {
-  const { user, logout } = useAuth()
+  const { user, logout, hasPermission } = useAuth()
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [expandedMenus, setExpandedMenus] = useState({
@@ -134,6 +256,14 @@ const DashboardLayout = ({ children }) => {
     accounting: location.pathname === '/accounting',
     inventory: location.pathname === '/inventory',
     banking: location.pathname === '/banking',
+    receivables: location.pathname === '/receivables',
+    payables: location.pathname === '/payables',
+    gst: location.pathname === '/gst',
+    expenses: location.pathname === '/expenses',
+    fixedAssets: location.pathname === '/fixed-assets',
+    budgeting: location.pathname === '/budgeting',
+    reports: location.pathname === '/reports',
+    usersRoles: location.pathname === '/users-roles',
   })
 
   const initials = getInitials(user?.name || user?.fullName || '')
@@ -147,9 +277,14 @@ const DashboardLayout = ({ children }) => {
     setExpandedMenus((prev) => ({ ...prev, [key]: !prev[key] }))
   }
 
+  const visibleNavItems = navItems.filter((item) => {
+    if (!item.moduleKey) return true
+    return hasPermission(item.moduleKey, 'view')
+  })
+
   const NavLinks = () => (
     <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-      {navItems.map(({ key, label, path, icon: Icon, subItems, defaultTab, matchPaths }) => {
+      {visibleNavItems.map(({ key, label, path, icon: Icon, subItems, defaultTab, matchPaths }) => {
         const active = matchPaths
           ? matchPaths.includes(location.pathname)
           : location.pathname === path

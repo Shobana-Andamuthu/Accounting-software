@@ -95,7 +95,45 @@ const sendPasswordResetEmail = async (to, resetUrl, name) => {
   await transporter.sendMail(mailOptions);
 };
 
+/**
+ * Send a secure employee invitation email (valid for 24 hours).
+ * Returns { emailSent, deliveryStatus, message } clearly when SMTP is not configured.
+ */
+const sendInvitationEmail = async (to, inviteUrl, name, roleLabel = 'Staff') => {
+  if (!process.env.EMAIL_HOST) {
+    console.log('--------------------------------------------------');
+    console.log('[DEV MODE] Employee invitation prepared (SMTP not configured)');
+    console.log(`To: ${to}`);
+    console.log(`Name: ${name} | Role: ${roleLabel}`);
+    console.log('--------------------------------------------------');
+    return {
+      emailSent: false,
+      deliveryStatus: 'not_configured',
+      message: 'SMTP email credentials are not configured; invitation token generated and ready for integration.',
+    };
+  }
+
+  const transporter = createTransporter();
+  const mailOptions = {
+    from: process.env.EMAIL_FROM || `"AccuBooks ERP" <no-reply@accounting.app>`,
+    to,
+    subject: `You're invited to AccuBooks ERP (${roleLabel})`,
+    html: `<p>Hi <strong>${name}</strong>,</p>
+      <p>You have been invited to join AccuBooks ERP with the role <strong>${roleLabel}</strong>.</p>
+      <p><a href="${inviteUrl}">Accept Invitation &amp; Set Password</a> (expires in 24 hours).</p>`,
+    text: `Hi ${name},\n\nYou have been invited to AccuBooks ERP (${roleLabel}). Visit the link below within 24 hours to activate your account:\n\n${inviteUrl}`,
+  };
+
+  await transporter.sendMail(mailOptions);
+  return {
+    emailSent: true,
+    deliveryStatus: 'sent',
+    message: `Invitation email sent to ${to}.`,
+  };
+};
+
 module.exports = {
   createTransporter,
   sendPasswordResetEmail,
+  sendInvitationEmail,
 };

@@ -12,7 +12,7 @@ const bankingTransactionSchema = new mongoose.Schema(
     transactionDate: { type: Date, default: Date.now },
     type: {
       type: String,
-      enum: ['deposit', 'withdrawal', 'transfer', 'receipt', 'payment', 'bank_charge', 'interest'],
+      enum: ['deposit', 'withdrawal', 'transfer', 'receipt', 'payment', 'expense', 'bank_charge', 'interest'],
       required: true,
     },
     account: {
@@ -76,6 +76,16 @@ const bankingTransactionSchema = new mongoose.Schema(
     linkedSupplierPaymentId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'SupplierPayment',
+      default: null,
+    },
+    linkedExpenseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Expense',
+      default: null,
+    },
+    linkedFixedAssetId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'FixedAsset',
       default: null,
     },
     createdBy: {

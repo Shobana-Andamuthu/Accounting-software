@@ -1,11 +1,44 @@
+const mongoose = require('mongoose');
 const { verifyAccessToken, verifyRefreshToken } = require('../utils/jwt');
 const { hashToken } = require('../utils/crypto');
 const { errorResponse } = require('../utils/response');
+const { DEFAULT_SYSTEM_ROLES } = require('../config/permissionsCatalog');
 const User = require('../models/User');
+const Role = require('../models/Role');
+
+const resolveUserPermissions = async (userObj) => {
+  const roleCode = String(userObj.role || 'staff').toLowerCase();
+  if (mongoose.connection?.readyState === 1) {
+    try {
+      const roleDoc = await Role.findOne({
+        $or: [
+          ...(userObj.roleRef ? [{ _id: userObj.roleRef }] : []),
+          { code: roleCode },
+        ],
+        isActive: { $ne: false },
+      }).lean();
+      if (roleDoc) {
+        return {
+          roleName: roleDoc.name,
+          baseTier: roleDoc.baseTier || userObj.baseTier || 'staff',
+          effectivePermissions: roleDoc.permissionKeys || [],
+        };
+      }
+    } catch {
+      // Fallback below
+    }
+  }
+  const sysDef = DEFAULT_SYSTEM_ROLES.find((r) => r.code === roleCode);
+  return {
+    roleName: sysDef?.name || userObj.role,
+    baseTier: sysDef?.baseTier || userObj.baseTier || 'staff',
+    effectivePermissions: sysDef?.permissionKeys || [],
+  };
+};
 
 /**
  * Authenticate middleware — validates the access token from cookie or Authorization header.
- * Attaches req.user = user.toSafeObject() on success.
+ * Enforces active status & tokenVersion revocation; attaches req.user & effectivePermissions.
  */
 const authenticate = async (req, res, next) => {
   try {
@@ -29,11 +62,22 @@ const authenticate = async (req, res, next) => {
       return errorResponse(res, 401, 'User not found. Please log in again.');
     }
 
-    if (!user.isActive) {
+    if (!user.isActive || (user.status && user.status !== 'Active')) {
       return errorResponse(res, 401, 'Your account has been deactivated. Contact an administrator.');
     }
 
-    req.user = user.toSafeObject();
+    if (decoded.tv !== undefined && user.tokenVersion !== undefined && decoded.tv !== user.tokenVersion) {
+      return errorResponse(res, 401, 'Session has been revoked. Please log in again.');
+    }
+
+    const safeUser = user.toSafeObject();
+    const permMeta = await resolveUserPermissions(safeUser);
+    req.user = {
+      ...safeUser,
+      roleName: permMeta.roleName,
+      baseTier: permMeta.baseTier,
+      effectivePermissions: permMeta.effectivePermissions,
+    };
     next();
   } catch (error) {
     return errorResponse(res, 401, 'Invalid or expired access token. Please log in again.');
@@ -42,8 +86,6 @@ const authenticate = async (req, res, next) => {
 
 /**
  * Authenticate refresh token middleware.
- * Reads refresh token from cookie, verifies it, and checks the hash against DB.
- * Attaches req.user and req.refreshTokenRaw on success.
  */
 const authenticateRefreshToken = async (req, res, next) => {
   try {
@@ -60,7 +102,7 @@ const authenticateRefreshToken = async (req, res, next) => {
       return errorResponse(res, 401, 'User not found. Please log in again.');
     }
 
-    if (!user.isActive) {
+    if (!user.isActive || (user.status && user.status !== 'Active')) {
       return errorResponse(res, 401, 'Your account has been deactivated. Contact an administrator.');
     }
 
@@ -70,7 +112,6 @@ const authenticateRefreshToken = async (req, res, next) => {
 
     const tokenHash = hashToken(token);
     if (tokenHash !== user.refreshTokenHash) {
-      // Possible token reuse — clear the stored hash (security measure)
       user.refreshTokenHash = null;
       await user.save({ validateBeforeSave: false });
       return errorResponse(res, 401, 'Invalid refresh token. Please log in again.');
@@ -78,7 +119,7 @@ const authenticateRefreshToken = async (req, res, next) => {
 
     req.user = user.toSafeObject();
     req.refreshTokenRaw = token;
-    req.userDoc = user; // expose the full doc for controllers that need it
+    req.userDoc = user;
     next();
   } catch (error) {
     return errorResponse(res, 401, 'Invalid or expired refresh token. Please log in again.');
@@ -88,4 +129,5 @@ const authenticateRefreshToken = async (req, res, next) => {
 module.exports = {
   authenticate,
   authenticateRefreshToken,
+  resolveUserPermissions,
 };

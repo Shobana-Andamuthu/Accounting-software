@@ -13,6 +13,17 @@ export const AuthProvider = ({ children }) => {
 
   const isAuthenticated = Boolean(user && (user._id || user.email))
 
+  const refreshAuth = useCallback(async () => {
+    try {
+      const { data } = await authService.getMe()
+      const freshUser = extractUser(data)
+      setUser(freshUser)
+      return freshUser
+    } catch {
+      return null
+    }
+  }, [])
+
   // Check auth status on mount
   useEffect(() => {
     const checkAuth = async () => {
@@ -27,6 +38,27 @@ export const AuthProvider = ({ children }) => {
     }
     checkAuth()
   }, [])
+
+  const hasPermission = useCallback(
+    (moduleKey, action = 'view', submoduleKey = null) => {
+      if (!user) return false
+      if (!moduleKey || moduleKey === 'profile') return true
+      if (user.role === 'super_admin' || user.baseTier === 'super_admin') return true
+      const perms = user.effectivePermissions
+      if (Array.isArray(perms)) {
+        if (perms.includes('*')) return true
+        if (submoduleKey && perms.includes(`${moduleKey}.${submoduleKey}:${action}`)) return true
+        if (perms.includes(`${moduleKey}:${action}`)) return true
+        if (perms.includes(`${moduleKey}:manage`)) return true
+        return false
+      }
+      // Graceful fallback if cached user payload lacks effectivePermissions array
+      if (user.role === 'admin') return true
+      if (moduleKey === 'users_roles') return false
+      return true
+    },
+    [user]
+  )
 
   const login = useCallback(async (email, password) => {
     const { data } = await authService.login({ email, password })
@@ -76,6 +108,8 @@ export const AuthProvider = ({ children }) => {
         logout,
         updateProfile,
         changePassword,
+        refreshAuth,
+        hasPermission,
       }}
     >
       {children}

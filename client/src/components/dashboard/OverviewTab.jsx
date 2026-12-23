@@ -381,6 +381,88 @@ const OverviewTab = ({ data, user, onSwitchTab }) => {
         </div>
       </div>
 
+      {/* Budget & Costing Summary */}
+      <div className="card p-4 sm:p-5 min-w-0">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
+            Budget &amp; Costing Summary
+          </h3>
+          <Link
+            to="/budgeting?tab=analysis"
+            className="text-xs font-semibold text-navy-800 hover:text-navy-900 flex items-center gap-1 flex-shrink-0"
+          >
+            Cost Analysis <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Approved Budget</p>
+            <p className="text-sm sm:text-base font-bold text-slate-900 mt-0.5 tabular-nums">
+              {formatINR(data?.budgetSummary?.approvedBudget ?? 0)}
+            </p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Actual Cost</p>
+            <p className="text-sm sm:text-base font-bold text-amber-700 mt-0.5 tabular-nums">
+              {formatINR(data?.budgetSummary?.actualCost ?? 0)}
+            </p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Utilization %</p>
+            <p className="text-sm sm:text-base font-bold text-navy-800 mt-0.5 tabular-nums">
+              {data?.budgetSummary?.utilizationPct ?? 0}%
+            </p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Active / Over-Budget</p>
+            <p className="text-sm sm:text-base font-bold text-rose-700 mt-0.5 tabular-nums">
+              {data?.budgetSummary?.activeBudgetsCount ?? 0} ({data?.budgetSummary?.overBudgetCount ?? 0} alerts)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Fixed Assets Snapshot */}
+      <div className="card p-4 sm:p-5 min-w-0">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
+            Fixed Assets Summary
+          </h3>
+          <Link
+            to="/fixed-assets"
+            className="text-xs font-semibold text-navy-800 hover:text-navy-900 flex items-center gap-1 flex-shrink-0"
+          >
+            Open Register <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Total Asset Cost</p>
+            <p className="text-sm sm:text-base font-bold text-slate-900 mt-0.5 tabular-nums">
+              {formatINR(data?.fixedAssetSummary?.totalAssetCost ?? 0)}
+            </p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Accumulated Depreciation</p>
+            <p className="text-sm sm:text-base font-bold text-amber-700 mt-0.5 tabular-nums">
+              {formatINR(data?.fixedAssetSummary?.accumulatedDepreciation ?? 0)}
+            </p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Net Book Value</p>
+            <p className="text-sm sm:text-base font-bold text-emerald-700 mt-0.5 tabular-nums">
+              {formatINR(data?.fixedAssetSummary?.currentNetBookValue ?? 0)}
+            </p>
+          </div>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 min-w-0">
+            <p className="text-[11px] text-slate-500 truncate">Assets / Disposed</p>
+            <p className="text-sm sm:text-base font-bold text-navy-900 mt-0.5 tabular-nums">
+              {data?.fixedAssetSummary?.totalAssetsCount ?? 0} ({data?.fixedAssetSummary?.disposedAssets ?? 0} disposed)
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Recent Customers Snapshot */}
       <div className="card p-4 sm:p-5 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-4">

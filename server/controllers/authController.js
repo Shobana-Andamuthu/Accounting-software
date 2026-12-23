@@ -1,4 +1,6 @@
+const mongoose = require('mongoose');
 const User = require('../models/User');
+const AuditLog = require('../models/AuditLog');
 const { generateAccessToken, generateRefreshToken, verifyRefreshToken } = require('../utils/jwt');
 const { generateSecureToken, hashToken } = require('../utils/crypto');
 const { successResponse, errorResponse } = require('../utils/response');
@@ -26,12 +28,25 @@ const register = async (req, res, next) => {
       role: 'staff', // always staff on public registration
     });
 
-    const payload = { userId: user._id.toString(), role: user.role };
+    const payload = { userId: user._id.toString(), role: user.role, tv: user.tokenVersion || 0 };
     const accessToken = generateAccessToken(payload);
     const refreshToken = generateRefreshToken({ userId: user._id.toString() });
 
     user.refreshTokenHash = hashToken(refreshToken);
+    user.lastLoginAt = new Date();
     await user.save({ validateBeforeSave: false });
+
+    if (mongoose.connection?.readyState === 1) {
+      AuditLog.create({
+        module: 'rbac',
+        action: 'login',
+        voucherType: 'auth_session',
+        voucherId: user._id,
+        voucherNumber: user.email,
+        details: `User logged in (${user.role})`,
+        performedBy: user._id,
+      }).catch(() => {});
+    }
 
     setAuthCookies(res, accessToken, refreshToken);
 
@@ -67,12 +82,25 @@ const login = async (req, res, next) => {
       return errorResponse(res, 403, 'Your account has been deactivated. Contact an administrator.');
     }
 
-    const payload = { userId: user._id.toString(), role: user.role };
+    const payload = { userId: user._id.toString(), role: user.role, tv: user.tokenVersion || 0 };
     const accessToken = generateAccessToken(payload);
     const refreshToken = generateRefreshToken({ userId: user._id.toString() });
 
     user.refreshTokenHash = hashToken(refreshToken);
+    user.lastLoginAt = new Date();
     await user.save({ validateBeforeSave: false });
+
+    if (mongoose.connection?.readyState === 1) {
+      AuditLog.create({
+        module: 'rbac',
+        action: 'login',
+        voucherType: 'auth_session',
+        voucherId: user._id,
+        voucherNumber: user.email,
+        details: `User logged in (${user.role})`,
+        performedBy: user._id,
+      }).catch(() => {});
+    }
 
     setAuthCookies(res, accessToken, refreshToken);
 
@@ -98,6 +126,17 @@ const logout = async (req, res, next) => {
         if (user) {
           user.refreshTokenHash = null;
           await user.save({ validateBeforeSave: false });
+        }
+        if (mongoose.connection?.readyState === 1) {
+          AuditLog.create({
+            module: 'rbac',
+            action: 'logout',
+            voucherType: 'auth_session',
+            voucherId: req.user._id,
+            voucherNumber: req.user.email || 'USER',
+            details: 'User logged out cleanly',
+            performedBy: req.user._id,
+          }).catch(() => {});
         }
       } catch (dbError) {
         // Log but do not rethrow — cookies are already cleared
@@ -159,7 +198,7 @@ const refresh = async (req, res, next) => {
     }
 
     // Issue new tokens (rotation)
-    const payload = { userId: user._id.toString(), role: user.role };
+    const payload = { userId: user._id.toString(), role: user.role, tv: user.tokenVersion || 0 };
     const newAccessToken = generateAccessToken(payload);
     const newRefreshToken = generateRefreshToken({ userId: user._id.toString() });
 
@@ -309,10 +348,103 @@ const changePassword = async (req, res, next) => {
 
     user.password = newPassword;
     user.refreshTokenHash = null; // invalidate all other sessions
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
 
     await user.save();
 
     return successResponse(res, 200, 'Password changed successfully. Please log in again on other devices.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * GET /api/auth/invite/:token
+ * Verify an invitation token without consuming it.
+ */
+const verifyInvitationToken = async (req, res, next) => {
+  try {
+    const rawToken = String(req.params.token || '').trim();
+    if (!rawToken) return errorResponse(res, 400, 'Invitation token is required.');
+
+    const tokenHash = hashToken(rawToken);
+    const user = await User.findOne({
+      inviteTokenHash: tokenHash,
+      inviteExpires: { $gt: new Date() },
+      status: 'Invited',
+    }).select('name email role employeeId department');
+
+    if (!user) {
+      return errorResponse(res, 400, 'Invitation link is invalid, expired, or has already been used.');
+    }
+
+    return successResponse(res, 200, 'Invitation is valid.', {
+      invitation: {
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        employeeId: user.employeeId,
+        department: user.department,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * POST /api/auth/accept-invite
+ * Single-use employee invitation acceptance: sets strong password, activates user, clears token.
+ */
+const acceptInvitation = async (req, res, next) => {
+  try {
+    const { token, password } = req.body;
+    const pw = String(password || '');
+    const strongPwRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).+$/;
+    if (!token || pw.length < 8 || !strongPwRegex.test(pw)) {
+      return errorResponse(
+        res,
+        400,
+        'Valid invitation token and strong password (min 8 chars with upper, lower, number, and symbol) are required.'
+      );
+    }
+
+    const tokenHash = hashToken(String(token).trim());
+    const user = await User.findOne({
+      inviteTokenHash: tokenHash,
+      inviteExpires: { $gt: new Date() },
+      status: 'Invited',
+    }).select('+inviteTokenHash +inviteExpires +password +refreshTokenHash');
+
+    if (!user) {
+      return errorResponse(res, 400, 'Invalid, expired, or already-used invitation token.');
+    }
+
+    user.password = password;
+    user.status = 'Active';
+    user.isActive = true;
+    user.emailVerified = true;
+    user.inviteTokenHash = null;
+    user.inviteExpires = null;
+    user.inviteAcceptedAt = new Date();
+    user.tokenVersion = (user.tokenVersion || 0) + 1;
+    await user.save();
+
+    if (mongoose.connection?.readyState === 1) {
+      await AuditLog.create({
+        module: 'rbac',
+        action: 'invite_accept',
+        voucherType: 'user_invitation',
+        voucherId: user._id,
+        voucherNumber: user.email,
+        details: `Employee ${user.name} accepted invitation and activated account`,
+        performedBy: user._id,
+      });
+    }
+
+    return successResponse(res, 200, 'Account activated successfully. You can now log in.', {
+      user: user.toSafeObject(),
+    });
   } catch (error) {
     next(error);
   }
@@ -328,4 +460,6 @@ module.exports = {
   resetPassword,
   updateProfile,
   changePassword,
+  verifyInvitationToken,
+  acceptInvitation,
 };

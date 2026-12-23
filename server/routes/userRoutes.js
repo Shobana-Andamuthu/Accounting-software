@@ -1,26 +1,29 @@
 const express = require('express');
 const router = express.Router();
 
-const {
-  getAllUsers,
-  getUserById,
-  updateUserRole,
-  updateUserStatus,
-} = require('../controllers/userController');
-
+const ctrl = require('../controllers/userController');
 const { authenticate } = require('../middleware/auth');
 const { authorize } = require('../middleware/authorize');
+const {
+  idParamValidator,
+  createUserValidator,
+  inviteUserValidator,
+  updateUserValidator,
+} = require('../validators/userRoleValidators');
 
-// GET /api/users
-router.get('/', authenticate, authorize('super_admin', 'admin'), getAllUsers);
+router.use(authenticate);
 
-// GET /api/users/:id
-router.get('/:id', authenticate, authorize('super_admin', 'admin'), getUserById);
+// User list & activity (Admin / Super Admin / HR Manager read)
+router.get('/', authorize('super_admin', 'admin', 'hr_manager'), ctrl.getAllUsers);
+router.get('/:id', authorize('super_admin', 'admin', 'hr_manager'), idParamValidator, ctrl.getUserById);
+router.get('/:id/activity', authorize('super_admin', 'admin', 'hr_manager'), idParamValidator, ctrl.getUserActivity);
 
-// PATCH /api/users/:id/role
-router.patch('/:id/role', authenticate, authorize('super_admin', 'admin'), updateUserRole);
-
-// PATCH /api/users/:id/status
-router.patch('/:id/status', authenticate, authorize('super_admin', 'admin'), updateUserStatus);
+// Create, Edit, Invite, Role Assignment & Status Management (Super Admin & Admin only)
+router.post('/', authorize('super_admin', 'admin'), createUserValidator, ctrl.createUser);
+router.post('/invite', authorize('super_admin', 'admin'), inviteUserValidator, ctrl.inviteUser);
+router.post('/:id/resend-invite', authorize('super_admin', 'admin'), idParamValidator, ctrl.resendInvite);
+router.put('/:id', authorize('super_admin', 'admin'), idParamValidator, updateUserValidator, ctrl.updateUser);
+router.patch('/:id/role', authorize('super_admin', 'admin'), idParamValidator, ctrl.updateUserRole);
+router.patch('/:id/status', authorize('super_admin', 'admin'), idParamValidator, ctrl.updateUserStatus);
 
 module.exports = router;

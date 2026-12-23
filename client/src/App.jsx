@@ -16,6 +16,15 @@ import PurchasePage from './pages/PurchasePage'
 import AccountingPage from './pages/AccountingPage'
 import InventoryPage from './pages/InventoryPage'
 import BankingPage from './pages/BankingPage'
+import ReceivablesPage from './pages/ReceivablesPage'
+import PayablesPage from './pages/PayablesPage'
+import GstTaxPage from './pages/GstTaxPage'
+import ExpensesPage from './pages/ExpensesPage'
+import FixedAssetsPage from './pages/FixedAssetsPage'
+import BudgetCostingPage from './pages/BudgetCostingPage'
+import ReportsPage from './pages/ReportsPage'
+import UsersRolesPage from './pages/UsersRolesPage'
+import AcceptInvitePage from './pages/AcceptInvitePage'
 import ProfilePage from './pages/ProfilePage'
 import UnauthorizedPage from './pages/UnauthorizedPage'
 
@@ -48,6 +57,14 @@ const App = () => {
           element={
             <PublicRoute>
               <ResetPasswordPage />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/accept-invite"
+          element={
+            <PublicRoute>
+              <AcceptInvitePage />
             </PublicRoute>
           }
         />
@@ -96,7 +113,7 @@ const App = () => {
         <Route
           path="/accounting"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requiredPermission={{ module: 'accounting', action: 'view' }}>
               <AccountingPage />
             </ProtectedRoute>
           }
@@ -104,7 +121,7 @@ const App = () => {
         <Route
           path="/inventory"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requiredPermission={{ module: 'inventory', action: 'view' }}>
               <InventoryPage />
             </ProtectedRoute>
           }
@@ -112,8 +129,75 @@ const App = () => {
         <Route
           path="/banking"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requiredPermission={{ module: 'banking', action: 'view' }}>
               <BankingPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/receivables"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'receivables', action: 'view' }}>
+              <ReceivablesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/payables"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'payables', action: 'view' }}>
+              <PayablesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/gst"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'gst', action: 'view' }}>
+              <GstTaxPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/expenses"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'expenses', action: 'view' }}>
+              <ExpensesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/fixed-assets"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'fixed_assets', action: 'view' }}>
+              <FixedAssetsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/budgeting"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'budgeting', action: 'view' }}>
+              <BudgetCostingPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'reports', action: 'view' }}>
+              <ReportsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/users-roles"
+          element={
+            <ProtectedRoute
+              roles={['super_admin', 'admin', 'hr_manager']}
+              requiredPermission={{ module: 'users_roles', action: 'view' }}
+            >
+              <UsersRolesPage />
             </ProtectedRoute>
           }
         />

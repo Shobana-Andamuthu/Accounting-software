@@ -1,4 +1,12 @@
 const Customer = require('../models/Customer');
+const Supplier = require('../models/Supplier');
+const Purchase = require('../models/Purchase');
+const Sale = require('../models/Sale');
+const GstTransaction = require('../models/GstTransaction');
+const TdsTcsTransaction = require('../models/TdsTcsTransaction');
+const Expense = require('../models/Expense');
+const FixedAsset = require('../models/FixedAsset');
+const { buildCostAnalysis } = require('../services/budgetCostingService');
 const User = require('../models/User');
 const DashboardAlertState = require('../models/DashboardAlertState');
 const { successResponse, errorResponse } = require('../utils/response');
@@ -237,21 +245,113 @@ const getDashboardOverview = async (req, res, next) => {
     const [
       allCustomers,
       periodCustomerCount,
+      allSuppliers,
+      openPurchaseBills,
+      gstTransactions,
+      activeSalesForTax,
+      activePurchasesForTax,
+      tdsTcsDocs,
+      allExpenses,
+      allFixedAssets,
       totalUsers,
       activeUsers,
       roleAgg,
       alerts,
+      budgetAnalysis,
     ] = await Promise.all([
       Customer.find({})
         .select('name phone email gstin billingAddress creditLimit openingBalance balanceType isActive createdAt updatedAt')
         .sort({ createdAt: -1 })
         .lean(),
       Customer.countDocuments(periodFilter),
+      Supplier.find({}).select('openingBalance balanceType isActive').lean(),
+      Purchase.find({ purchaseType: 'bill', status: { $nin: ['draft', 'cancelled', 'reversed'] }, balanceAmount: { $gt: 0 } })
+        .select('balanceAmount')
+        .lean(),
+      GstTransaction.find({ status: { $ne: 'Cancelled' } }).select('direction totalGst itcEligibility').lean(),
+      Sale.find({ saleType: { $in: ['invoice', 'credit_note'] }, status: { $nin: ['draft', 'cancelled', 'reversed'] } })
+        .select('saleType totalTax')
+        .lean(),
+      Purchase.find({ purchaseType: { $in: ['bill', 'debit_note'] }, status: { $nin: ['draft', 'cancelled', 'reversed'] } })
+        .select('purchaseType totalTax supplierGstin')
+        .lean(),
+      TdsTcsTransaction.find({ status: { $nin: ['Reversed', 'Deposited', 'Cancelled'] } })
+        .select('taxCategory taxAmount')
+        .lean(),
+      Expense.find({ status: { $nin: ['Cancelled'] } })
+        .select('recordType amount balanceAmount status expenseDate')
+        .lean(),
+      FixedAsset.find({})
+        .select('purchaseCost accumulatedDepreciation currentBookValue status')
+        .lean(),
       User.countDocuments({}),
       User.countDocuments({ isActive: true }),
       User.aggregate([{ $group: { _id: '$role', count: { $sum: 1 } } }]),
       buildLiveAlerts(req.user),
+      buildCostAnalysis({ periodType: 'yearly' }, req.user?._id).catch(() => null),
     ]);
+
+    let outputGst = 0;
+    let eligibleItc = 0;
+    if (gstTransactions.length > 0) {
+      for (const g of gstTransactions) {
+        if (g.direction === 'output') outputGst = roundMoney(outputGst + Number(g.totalGst || 0));
+        else if (g.itcEligibility === 'eligible') eligibleItc = roundMoney(eligibleItc + Number(g.totalGst || 0));
+      }
+    } else {
+      for (const s of activeSalesForTax) {
+        const sign = s.saleType === 'credit_note' ? -1 : 1;
+        outputGst = roundMoney(outputGst + Number(s.totalTax || 0) * sign);
+      }
+      for (const p of activePurchasesForTax) {
+        const sign = p.purchaseType === 'debit_note' ? -1 : 1;
+        if (p.supplierGstin) eligibleItc = roundMoney(eligibleItc + Number(p.totalTax || 0) * sign);
+      }
+    }
+    const netGst = roundMoney(outputGst - eligibleItc);
+    const tdsPayable = roundMoney(
+      tdsTcsDocs.filter((t) => t.taxCategory === 'TDS').reduce((s, t) => s + Number(t.taxAmount || 0), 0)
+    );
+    const tcsPayable = roundMoney(
+      tdsTcsDocs.filter((t) => t.taxCategory === 'TCS').reduce((s, t) => s + Number(t.taxAmount || 0), 0)
+    );
+
+    const nowDate = new Date();
+    const curYr = nowDate.getUTCFullYear();
+    const curMo = nowDate.getUTCMonth();
+    let totalExpenses = 0;
+    let monthlyExpenses = 0;
+    let pendingApprovals = 0;
+    let pendingReimbursements = 0;
+    for (const ex of allExpenses) {
+      if (['Approved', 'Paid'].includes(ex.status)) {
+        totalExpenses = roundMoney(totalExpenses + Number(ex.amount || 0));
+        const d = new Date(ex.expenseDate);
+        if (d.getUTCFullYear() === curYr && d.getUTCMonth() === curMo) {
+          monthlyExpenses = roundMoney(monthlyExpenses + Number(ex.amount || 0));
+        }
+      }
+      if (['Submitted', 'Pending Approval'].includes(ex.status)) pendingApprovals += 1;
+      if (ex.recordType === 'reimbursement' && ['Submitted', 'Pending Approval', 'Approved'].includes(ex.status)) {
+        pendingReimbursements = roundMoney(pendingReimbursements + Number(ex.balanceAmount || 0));
+      }
+    }
+
+    let faTotalCost = 0;
+    let faAccumulatedDep = 0;
+    let faNetBookValue = 0;
+    let faActiveCount = 0;
+    let faDisposedCount = 0;
+    for (const fa of allFixedAssets) {
+      if (fa.status === 'Disposed') {
+        faDisposedCount += 1;
+        continue;
+      }
+      faTotalCost = roundMoney(faTotalCost + Number(fa.purchaseCost || 0));
+      faAccumulatedDep = roundMoney(faAccumulatedDep + Number(fa.accumulatedDepreciation || 0));
+      faNetBookValue = roundMoney(faNetBookValue + Number(fa.currentBookValue || 0));
+      if (fa.status === 'Active') faActiveCount += 1;
+    }
 
     let activeCustomers = 0;
     let inactiveCustomers = 0;
@@ -276,12 +376,45 @@ const getDashboardOverview = async (req, res, next) => {
       }
     }
 
+    for (const s of allSuppliers) {
+      if (s.balanceType === 'payable') {
+        totalPayable += Number(s.openingBalance || 0);
+      }
+    }
+    for (const b of openPurchaseBills) {
+      totalPayable += Math.max(0, Number(b.balanceAmount || 0));
+    }
+
     totalReceivable = roundMoney(totalReceivable);
     totalPayable = roundMoney(totalPayable);
     totalCreditLimit = roundMoney(totalCreditLimit);
     const netPosition = roundMoney(totalReceivable - totalPayable);
 
-    const activeAlerts = alerts.filter((a) => a.status === 'active');
+    const budgetSummary = {
+      approvedBudget: budgetAnalysis?.summary?.plannedAmount ?? 0,
+      actualCost: budgetAnalysis?.summary?.actualAmount ?? 0,
+      remainingBudget: budgetAnalysis?.summary?.remainingBudget ?? 0,
+      utilizationPct: budgetAnalysis?.summary?.utilizationPct ?? 0,
+      activeBudgetsCount: budgetAnalysis?.summary?.activeBudgetsCount ?? 0,
+      overBudgetCount: budgetAnalysis?.summary?.overBudgetCount ?? 0,
+    };
+
+    const overspendAlerts = (budgetAnalysis?.overBudgetCostCentres || []).slice(0, 3).map((cc) => ({
+      alertKey: `budget-overspend-${cc.costCentreId}`,
+      severity: 'critical',
+      category: 'Budget Overspend',
+      title: `Over budget: ${cc.code} - ${cc.name}`,
+      description: `Actual cost ₹${cc.actualAmount.toLocaleString('en-IN')} exceeds approved ₹${cc.plannedAmount.toLocaleString('en-IN')} (${cc.utilizationPct}% utilized).`,
+      entityType: 'cost_centre',
+      entityId: String(cc.costCentreId),
+      entityLabel: cc.name,
+      actionPath: '/budgeting?tab=analysis',
+      metricValue: cc.variance,
+      status: 'active',
+      timestamp: new Date(),
+    }));
+
+    const activeAlerts = [...overspendAlerts, ...alerts.filter((a) => a.status === 'active')];
     const criticalAlerts = activeAlerts.filter((a) => a.severity === 'critical').length;
     const warningAlerts = activeAlerts.filter((a) => a.severity === 'warning').length;
 
@@ -360,6 +493,29 @@ const getDashboardOverview = async (req, res, next) => {
         criticalAlertCount: criticalAlerts,
         warningAlertCount: warningAlerts,
       },
+      gstSummary: {
+        outputGst,
+        eligibleItc,
+        netGstPayable: Math.max(0, netGst),
+        netGstReceivable: netGst < 0 ? roundMoney(Math.abs(netGst)) : 0,
+        tdsPayable,
+        tcsPayable,
+      },
+      expenseSummary: {
+        totalExpenses,
+        monthlyExpenses,
+        pendingApprovals,
+        pendingReimbursements,
+      },
+      fixedAssetSummary: {
+        totalAssetCost: faTotalCost,
+        accumulatedDepreciation: faAccumulatedDep,
+        currentNetBookValue: faNetBookValue,
+        totalAssetsCount: allFixedAssets.length,
+        activeAssets: faActiveCount,
+        disposedAssets: faDisposedCount,
+      },
+      budgetSummary,
       usersByRole,
       recentCustomers,
       monthlyTrend: buildMonthlyTrend(allCustomers),
@@ -387,9 +543,15 @@ const getFinancialSummary = async (req, res, next) => {
       query.balanceType = balanceFilter;
     }
 
-    const customers = await Customer.find(query)
-      .select('name gstin billingAddress creditLimit openingBalance balanceType isActive createdAt')
-      .lean();
+    const [customers, suppliersForSummary, openBillsForSummary] = await Promise.all([
+      Customer.find(query)
+        .select('name gstin billingAddress creditLimit openingBalance balanceType isActive createdAt')
+        .lean(),
+      Supplier.find({}).select('openingBalance balanceType isActive').lean(),
+      Purchase.find({ purchaseType: 'bill', status: { $nin: ['draft', 'cancelled', 'reversed'] }, balanceAmount: { $gt: 0 } })
+        .select('balanceAmount')
+        .lean(),
+    ]);
 
     let totalReceivable = 0;
     let activeReceivable = 0;
@@ -466,6 +628,21 @@ const getFinancialSummary = async (req, res, next) => {
     }
 
     exposures.sort((a, b) => b.openingBalance - a.openingBalance);
+
+    if (balanceFilter !== 'receivable') {
+      for (const s of suppliersForSummary) {
+        if (s.balanceType === 'payable') {
+          const bal = roundMoney(s.openingBalance);
+          totalPayable = roundMoney(totalPayable + bal);
+          if (s.isActive) activePayable = roundMoney(activePayable + bal);
+        }
+      }
+      for (const b of openBillsForSummary) {
+        const bal = roundMoney(Math.max(0, Number(b.balanceAmount || 0)));
+        totalPayable = roundMoney(totalPayable + bal);
+        activePayable = roundMoney(activePayable + bal);
+      }
+    }
 
     const stateBreakdown = Array.from(stateMap.values())
       .map((s) => ({ ...s, net: roundMoney(s.receivable - s.payable) }))
