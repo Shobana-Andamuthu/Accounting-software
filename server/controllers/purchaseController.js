@@ -75,7 +75,7 @@ const getPurchaseLookups = async (req, res, next) => {
         .sort({ name: 1 })
         .lean(),
       Company.find({ isActive: { $ne: false } })
-        .select('companyCode name businessName tradeName gstin pan phone email address isDefault')
+        .select('companyCode name businessName tradeName registrationNumber gstin pan tan phone email address billingAddress shippingAddress logo taxConfig numberFormat isDefault')
         .sort({ isDefault: -1, name: 1 })
         .lean(),
       BankMaster.find({ isActive: { $ne: false } })

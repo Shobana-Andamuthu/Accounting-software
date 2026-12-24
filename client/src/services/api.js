@@ -8,7 +8,7 @@ const api = axios.create({
   },
 })
 
-// Request interceptor – passthrough
+// Request interceptor – passthrough (avoid non-safelisted custom CORS headers across modules)
 api.interceptors.request.use(
   (config) => config,
   (error) => Promise.reject(error)

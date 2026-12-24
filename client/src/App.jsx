@@ -24,6 +24,7 @@ import FixedAssetsPage from './pages/FixedAssetsPage'
 import BudgetCostingPage from './pages/BudgetCostingPage'
 import ReportsPage from './pages/ReportsPage'
 import UsersRolesPage from './pages/UsersRolesPage'
+import SettingsPage from './pages/SettingsPage'
 import AcceptInvitePage from './pages/AcceptInvitePage'
 import ProfilePage from './pages/ProfilePage'
 import UnauthorizedPage from './pages/UnauthorizedPage'
@@ -198,6 +199,14 @@ const App = () => {
               requiredPermission={{ module: 'users_roles', action: 'view' }}
             >
               <UsersRolesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute requiredPermission={{ module: 'settings', action: 'view' }}>
+              <SettingsPage />
             </ProtectedRoute>
           }
         />

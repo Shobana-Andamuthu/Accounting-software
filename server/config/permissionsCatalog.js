@@ -91,6 +91,12 @@ const MODULE_CATALOG = [
     submodules: ['users', 'roles', 'permissions', 'access_control'],
     actions: ['view', 'create', 'edit', 'delete', 'manage'],
   },
+  {
+    key: 'settings',
+    label: 'Settings',
+    submodules: ['company', 'financial_year', 'preferences'],
+    actions: ['view', 'create', 'edit', 'delete', 'approve', 'manage'],
+  },
 ];
 
 const buildAllPermissions = () => {
@@ -160,6 +166,7 @@ const DEFAULT_SYSTEM_ROLES = [
       fixed_assets: ['view', 'create', 'edit', 'approve', 'export', 'manage'],
       budgeting: ['view', 'create', 'edit', 'approve', 'reject', 'export', 'print'],
       reports: ['view', 'export', 'print'],
+      settings: ['view', 'approve'],
     }),
   },
   {

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Customer = require('../models/Customer');
 const Product = require('../models/Product');
 const BankMaster = require('../models/BankMaster');
@@ -63,11 +64,48 @@ const resolveCustomerSnapshot = async (customerId) => {
   };
 };
 
+const PREFIX_TO_SEQ_KEY = {
+  'INV-2627-': 'salesInvoice',
+  'BILL-2627-': 'purchaseBill',
+  'QTN-2627-': 'quotation',
+  'SO-2627-': 'salesOrder',
+  'PO-2627-': 'purchaseOrder',
+  'RCPT-2627-': 'receiptVoucher',
+  'PMT-2627-': 'paymentVoucher',
+};
+
 /**
- * Generate sequential unique document numbers, e.g. INV-2627-001.
+ * Generate sequential unique document numbers, honoring configured Settings numbering sequences on live DB.
  */
-const generateNextDocNumber = async (Model, field, prefix, extraFilter = {}) => {
-  const regex = new RegExp(`^${prefix}(\\d+)$`, 'i');
+const generateNextDocNumber = async (Model, field, prefix, extraFilter = {}, companyId = null) => {
+  let effectivePrefix = prefix;
+  let minNextNum = 1;
+  let padWidth = 3;
+
+  const seqKey = PREFIX_TO_SEQ_KEY[prefix];
+  if (seqKey && mongoose.connection?.readyState === 1) {
+    try {
+      const ErpSetting = mongoose.models.ErpSetting;
+      const Company = mongoose.models.Company;
+      if (ErpSetting) {
+        let targetCid = companyId || extraFilter?.company || null;
+        if (!targetCid && Company) {
+          const defComp = await Company.findOne({ isActive: { $ne: false } }).sort({ isDefault: -1, createdAt: 1 }).select('_id').lean();
+          targetCid = defComp?._id || null;
+        }
+        const cfg = await ErpSetting.findOne({ company: targetCid }).select('documents.sequences').lean();
+        const seq = cfg?.documents?.sequences?.[seqKey];
+        if (seq?.prefix) effectivePrefix = String(seq.prefix).trim().toUpperCase();
+        if (seq?.nextNumber) minNextNum = Math.max(1, Number(seq.nextNumber) || 1);
+        if (seq?.padding) padWidth = Math.min(6, Math.max(2, Number(seq.padding) || 3));
+      }
+    } catch {
+      // Fallback to caller defaults
+    }
+  }
+
+  const escaped = String(effectivePrefix).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`^${escaped}(\\d+)$`, 'i');
   const docs = await Model.find({ ...extraFilter, [field]: regex })
     .select(field)
     .lean();
@@ -81,8 +119,9 @@ const generateNextDocNumber = async (Model, field, prefix, extraFilter = {}) => 
       if (n > maxNum) maxNum = n;
     }
   }
-  const next = String(maxNum + 1).padStart(3, '0');
-  return `${prefix}${next}`;
+  const nextVal = Math.max(maxNum + 1, minNextNum);
+  const next = String(nextVal).padStart(padWidth, '0');
+  return `${effectivePrefix}${next}`;
 };
 
 /**

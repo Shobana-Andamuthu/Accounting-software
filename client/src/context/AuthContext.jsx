@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import authService from '../services/authService'
+import settingsService from '../services/settingsService'
 
 const AuthContext = createContext(null)
 
@@ -9,9 +10,52 @@ const extractUser = (payload) => payload?.data?.user || payload?.user || payload
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [erpContext, setErpContext] = useState(null)
+  const [selectedCompanyId, setSelectedCompanyId] = useState(() => {
+    try {
+      return window?.sessionStorage?.getItem('accubooks_company_id') || ''
+    } catch {
+      return ''
+    }
+  })
   const navigate = useNavigate()
 
   const isAuthenticated = Boolean(user && (user._id || user.email))
+
+  const refreshErpContext = useCallback(
+    async (explicitCompanyId = null) => {
+      const cid = explicitCompanyId !== null ? explicitCompanyId : selectedCompanyId
+      try {
+        const { data } = await settingsService.getContext(cid || undefined)
+        const ctx = data?.data || data || null
+        setErpContext(ctx)
+        if (ctx?.activeCompany?._id) {
+          const activeCid = String(ctx.activeCompany._id)
+          setSelectedCompanyId(activeCid)
+          try {
+            window?.sessionStorage?.setItem('accubooks_company_id', activeCid)
+          } catch {}
+        }
+        return ctx
+      } catch {
+        return null
+      }
+    },
+    [selectedCompanyId]
+  )
+
+  const switchCompany = useCallback(
+    async (companyId) => {
+      const nextCid = String(companyId || '')
+      setSelectedCompanyId(nextCid)
+      try {
+        if (nextCid) window?.sessionStorage?.setItem('accubooks_company_id', nextCid)
+        else window?.sessionStorage?.removeItem('accubooks_company_id')
+      } catch {}
+      return refreshErpContext(nextCid)
+    },
+    [refreshErpContext]
+  )
 
   const refreshAuth = useCallback(async () => {
     try {
@@ -29,7 +73,11 @@ export const AuthProvider = ({ children }) => {
     const checkAuth = async () => {
       try {
         const { data } = await authService.getMe()
-        setUser(extractUser(data))
+        const u = extractUser(data)
+        setUser(u)
+        if (u) {
+          refreshErpContext()
+        }
       } catch {
         setUser(null)
       } finally {
@@ -64,8 +112,11 @@ export const AuthProvider = ({ children }) => {
     const { data } = await authService.login({ email, password })
     const loggedInUser = extractUser(data)
     setUser(loggedInUser)
+    if (loggedInUser) {
+      refreshErpContext()
+    }
     return loggedInUser
-  }, [])
+  }, [refreshErpContext])
 
   const register = useCallback(async (formData) => {
     const { data } = await authService.register(formData)
@@ -110,6 +161,10 @@ export const AuthProvider = ({ children }) => {
         changePassword,
         refreshAuth,
         hasPermission,
+        erpContext,
+        selectedCompanyId,
+        switchCompany,
+        refreshErpContext,
       }}
     >
       {children}

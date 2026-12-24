@@ -17,6 +17,7 @@ import {
   PiggyBank,
   BarChart3,
   ShieldCheck,
+  Settings,
   User,
   LogOut,
   Menu,
@@ -241,11 +242,25 @@ const navItems = [
       { label: 'Access Control', path: '/users-roles?tab=access', tab: 'access' },
     ],
   },
+  {
+    key: 'settings',
+    moduleKey: 'settings',
+    label: 'Settings',
+    path: '/settings',
+    icon: Settings,
+    defaultTab: 'company',
+    subItems: [
+      { label: 'Company Settings', path: '/settings?tab=company', tab: 'company' },
+      { label: 'Financial Year', path: '/settings?tab=financial-year', tab: 'financial-year' },
+      { label: 'Preferences', path: '/settings?tab=preferences', tab: 'preferences' },
+      { label: 'Audit History', path: '/settings?tab=audit', tab: 'audit' },
+    ],
+  },
   { key: 'profile', label: 'Profile', path: '/profile', icon: User },
 ]
 
 const DashboardLayout = ({ children }) => {
-  const { user, logout, hasPermission } = useAuth()
+  const { user, logout, hasPermission, erpContext } = useAuth()
   const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [expandedMenus, setExpandedMenus] = useState({
@@ -264,6 +279,7 @@ const DashboardLayout = ({ children }) => {
     budgeting: location.pathname === '/budgeting',
     reports: location.pathname === '/reports',
     usersRoles: location.pathname === '/users-roles',
+    settings: location.pathname === '/settings',
   })
 
   const initials = getInitials(user?.name || user?.fullName || '')
@@ -437,7 +453,20 @@ const DashboardLayout = ({ children }) => {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {erpContext?.currentFinancialYear?.code && (
+              <Link
+                to="/settings?tab=financial-year"
+                className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-200 text-xs font-semibold hover:bg-navy-100"
+                title="Active Company & Financial Year"
+              >
+                <span className="truncate max-w-[140px]">
+                  {erpContext?.activeCompany?.name || 'Company'}
+                </span>
+                <span className="text-slate-400">·</span>
+                <span className="font-mono">{erpContext.currentFinancialYear.code}</span>
+              </Link>
+            )}
             {/* User pill */}
             <div className="hidden sm:flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5">
               <div className="h-6 w-6 rounded-full bg-navy-800 flex items-center justify-center text-white text-xs font-semibold">

@@ -25,6 +25,7 @@ const expenseRoutes = require('./routes/expenseRoutes');
 const fixedAssetRoutes = require('./routes/fixedAssetRoutes');
 const budgetCostingRoutes = require('./routes/budgetCostingRoutes');
 const reportsRoutes = require('./routes/reportsRoutes');
+const settingsRoutes = require('./routes/settingsRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -41,7 +42,7 @@ app.use(
     origin: process.env.CLIENT_URL || 'http://localhost:5173',
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Company-Id'],
   })
 );
 
@@ -84,6 +85,7 @@ app.use('/api/expenses', expenseRoutes);
 app.use('/api/fixed-assets', fixedAssetRoutes);
 app.use('/api/budgeting', budgetCostingRoutes);
 app.use('/api/reports', reportsRoutes);
+app.use('/api/settings', settingsRoutes);
 
 // ── 404 handler ───────────────────────────────────────────────────────────────
 app.use((req, res) => {
